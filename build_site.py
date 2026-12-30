@@ -52,7 +52,24 @@ ZETTELS = {
 
 
 def format_wikilink(target: str) -> str:
-    t = target.strip()
+    raw = target.strip()
+    alias: str | None = None
+    if "|" in raw:
+        raw, alias = raw.split("|", 1)
+        raw = raw.strip()
+        alias = alias.strip()
+    if alias is not None:
+        if raw.startswith("Цикл — "):
+            return html.escape(alias)
+        if raw in CHARACTERS:
+            return html.escape(alias)
+        if raw in ZETTELS:
+            return f'<span class="idea">«{html.escape(alias)}»</span>'
+        if re.match(r"^\d{4}\s*-\s*", raw):
+            return f'<cite class="work">{html.escape(alias)}</cite>'
+        return html.escape(alias)
+
+    t = raw
     if t in SPECIAL_LINKS:
         return SPECIAL_LINKS[t]
     if t.startswith("Цикл — "):
@@ -70,18 +87,22 @@ def format_wikilink(target: str) -> str:
     return html.escape(t)
 
 
-def build_svg_chart() -> str:
-    """Clean, dependency-free SVG chart for Stratum A trends across 4 epochs."""
-    epochs = ["1939–1949", "1950–1959", "1960–1979", "1980–1995"]
-    ethics = [50.67, 62.89, 79.74, 102.35]
-    earth = [8.87, 15.55, 19.08, 21.50]
-    science = [6.87, 3.37, 3.62, 1.53]
+def _fmt_ru(val: float) -> str:
+    return f"{val:.1f}".replace(".", ",")
 
-    w, h = 680, 290
-    pad_l, pad_r, pad_t, pad_b = 50, 28, 24, 44
+
+def _render_panel(
+    panel_title: str,
+    panel_subtitle: str,
+    epochs: list[str],
+    ticks: list[int],
+    max_y: float,
+    series: list[tuple[str, list[float], str, list[int], bool]],
+) -> str:
+    w, h = 360, 240
+    pad_l, pad_r, pad_t, pad_b = 38, 22, 26, 40
     pw = w - pad_l - pad_r
     ph = h - pad_t - pad_b
-    max_y = 110.0
 
     def x_pos(i: int) -> float:
         return pad_l + (pw * i / (len(epochs) - 1))
@@ -92,62 +113,99 @@ def build_svg_chart() -> str:
     def polyline(vals: list[float]) -> str:
         return " ".join(f"{x_pos(i):.1f},{y_pos(v):.1f}" for i, v in enumerate(vals))
 
-    grid_lines = []
-    for tick in (0, 25, 50, 75, 100):
+    grid = []
+    for tick in ticks:
         y = y_pos(tick)
-        grid_lines.append(
+        dash = ' stroke-dasharray="3,4"' if tick > 0 else ""
+        stroke_w = "1" if tick > 0 else "1.2"
+        grid.append(
             f'<line x1="{pad_l}" y1="{y:.1f}" x2="{w - pad_r}" y2="{y:.1f}" '
-            f'stroke="var(--border)" stroke-dasharray="3,4" stroke-width="1"/>'
-            f'<text x="{pad_l - 10}" y="{y + 4:.1f}" text-anchor="end" '
-            f'font-size="11" fill="var(--ink-muted)">{tick}</text>'
+            f'stroke="var(--border)"{dash} stroke-width="{stroke_w}"/>'
+            f'<text x="{pad_l - 8}" y="{y + 3.5:.1f}" text-anchor="end" '
+            f'font-size="10.5" fill="var(--ink-muted)">{tick}</text>'
         )
 
+    short_labels = ["1939–49", "1950–59", "1960–79", "1980–95"]
     x_labels = [
-        f'<text x="{x_pos(i):.1f}" y="{h - 16}" text-anchor="middle" '
-        f'font-size="11.5" font-weight="600" fill="var(--ink-soft)">{lbl}</text>'
-        for i, lbl in enumerate(epochs)
+        f'<text x="{x_pos(i):.1f}" y="{h - 14}" text-anchor="middle" '
+        f'font-size="10.5" font-weight="600" fill="var(--ink-soft)">{lbl}</text>'
+        for i, lbl in enumerate(short_labels)
     ]
 
-    def series_nodes(vals: list[float], color: str, dy_overrides: list[int]) -> str:
-        out = [
-            f'<polyline fill="none" stroke="{color}" stroke-width="2.6" '
+    layers = []
+    for _name, vals, color, dys, fill_area in series:
+        if fill_area:
+            area_pts = (
+                f"{x_pos(0):.1f},{y_pos(0):.1f} "
+                + polyline(vals)
+                + f" {x_pos(len(epochs) - 1):.1f},{y_pos(0):.1f}"
+            )
+            layers.append(f'<polygon points="{area_pts}" fill="{color}" opacity="0.10"/>')
+        layers.append(
+            f'<polyline fill="none" stroke="{color}" stroke-width="2.5" '
             f'stroke-linecap="round" stroke-linejoin="round" points="{polyline(vals)}"/>'
-        ]
+        )
         for i, v in enumerate(vals):
             cx, cy = x_pos(i), y_pos(v)
-            dy = dy_overrides[i]
-            out.append(
-                f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4.2" fill="{color}" stroke="var(--surface-elev)" stroke-width="1.8"/>'
+            dy = dys[i]
+            layers.append(
+                f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4" fill="{color}" stroke="var(--surface-elev)" stroke-width="1.6"/>'
                 f'<text x="{cx:.1f}" y="{cy + dy:.1f}" text-anchor="middle" '
-                f'font-size="10.5" font-weight="700" fill="{color}">{v:.1f}</text>'
+                f'font-size="10.5" font-weight="700" fill="{color}">{_fmt_ru(v)}</text>'
             )
-        return "\n".join(out)
 
-    # Subtle area fill under humanity_ethics
-    area_pts = (
-        f"{x_pos(0):.1f},{y_pos(0):.1f} "
-        + polyline(ethics)
-        + f" {x_pos(len(epochs) - 1):.1f},{y_pos(0):.1f}"
+    return f"""<div class="chart-panel">
+      <div class="panel-title">{panel_title}</div>
+      <div class="panel-subtitle">{panel_subtitle}</div>
+      <svg viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(panel_title)}">
+        {''.join(grid)}
+        {''.join(layers)}
+        {''.join(x_labels)}
+      </svg>
+    </div>"""
+
+
+def build_svg_chart() -> str:
+    """Two-panel SVG chart so cluster scale and single-word scale stay honest and readable."""
+    epochs = ["1939–1949", "1950–1959", "1960–1979", "1980–1995"]
+    ethics = [50.67, 62.89, 79.74, 102.35]
+    earth = [8.87, 15.55, 19.08, 21.50]
+    science = [6.87, 3.37, 3.62, 1.53]
+
+    panel_a = _render_panel(
+        "Кластер этики и человечности",
+        "humanity_ethics (шкала 0–110 на 10 тыс. слов)",
+        epochs,
+        [0, 25, 50, 75, 100],
+        115.0,
+        [("humanity_ethics", ethics, "var(--series-ethics)", [-10, -10, -10, -10], True)],
+    )
+    panel_b = _render_panel(
+        "Одиночные маркеры: earth vs science",
+        "Частота на 10 тыс. слов (шкала 0–25)",
+        epochs,
+        [0, 5, 10, 15, 20, 25],
+        25.0,
+        [
+            ("earth", earth, "var(--series-earth)", [-10, -10, -10, -10], False),
+            ("science", science, "var(--series-science)", [-10, -10, -10, -10], False),
+        ],
     )
 
     return f"""
 <figure class="chart-card" aria-label="Динамика ключевых концептов в сольном каноне Азимова (Страта A)">
   <figcaption>
     <div class="chart-title">Эволюция смысловых акцентов в сольном каноне Азимова (Страта A)</div>
-    <div class="chart-subtitle">Частота на 10 000 слов по четырём эпохам публикации (95 произведений, без сборников и эпигонов)</div>
+    <div class="chart-subtitle">95 произведений, 1939–1995 гг. Раздельные шкалы для кластера и одиночных слов, без сборников и эпигонов</div>
   </figcaption>
-  <svg viewBox="0 0 {w} {h}" role="img" aria-label="График роста humanity_ethics и earth при снижении science">
-    {''.join(grid_lines)}
-    <polygon points="{area_pts}" fill="var(--series-ethics)" opacity="0.09"/>
-    {series_nodes(ethics, "var(--series-ethics)", [-10, -10, -10, -10])}
-    {series_nodes(earth, "var(--series-earth)", [-10, -10, -10, -10])}
-    {series_nodes(science, "var(--series-science)", [16, 16, 16, 16])}
-    {''.join(x_labels)}
-  </svg>
+  <div class="chart-grid">
+    {panel_a}
+    {panel_b}
+  </div>
   <div class="chart-legend">
-    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-ethics);"></span>кластер <code>humanity_ethics</code> (50,7 → 102,4)</span>
-    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-earth);"></span>слово <code>earth</code> (8,9 → 21,5)</span>
-    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-science);"></span>слово <code>science</code> (6,9 → 1,5)</span>
+    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-ethics);"></span><code>humanity_ethics</code> (50,7 → 102,4; ×2,0)</span>
+    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-earth);"></span><code>earth</code> (8,9 → 21,5; ×2,4)</span>
+    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-science);"></span><code>science</code> (6,9 → 1,5; ÷4,5)</span>
   </div>
 </figure>
 """
@@ -219,9 +277,15 @@ def main() -> None:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(title)}</title>
   <meta name="description" content="Глубокое корпусное и литературно-философское исследование библиотеки Айзека Азимова (1939–1995): 167 произведений, более 10 млн слов, эволюция идей от рационализма к космическому патернализму.">
+  <link rel="canonical" href="https://fraq.github.io/asimov-philosophical-analysis/">
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="Корпусный NLP-анализ и близкое чтение канона Азимова и 27 межавторских продолжений.">
   <meta property="og:type" content="article">
+  <meta property="og:url" content="https://fraq.github.io/asimov-philosophical-analysis/">
+  <meta property="og:image" content="https://fraq.github.io/asimov-philosophical-analysis/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
