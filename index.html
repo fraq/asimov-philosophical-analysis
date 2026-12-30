@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проект Азимова: корпусное и философское исследование эволюции идей (1939–1995)</title>
+  <meta name="description" content="Глубокое корпусное и литературно-философское исследование библиотеки Айзека Азимова (1939–1995): 167 произведений, более 10 млн слов, эволюция идей от рационализма к космическому патернализму.">
+  <meta property="og:title" content="Проект Азимова: корпусное и философское исследование эволюции идей (1939–1995)">
+  <meta property="og:description" content="Корпусный NLP-анализ и близкое чтение канона Азимова и 27 межавторских продолжений.">
+  <meta property="og:type" content="article">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true"><div class="progress-bar" id="progressBar"></div></div>
+
+  <header class="topbar">
+    <a class="topbar-brand" href="#top">Проект Азимова · 1939–1995</a>
+    <div class="topbar-actions">
+      <button type="button" class="toc-toggle" id="tocToggle" aria-expanded="false" aria-controls="tocNav">Оглавление</button>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Переключить тему">☾ Тёмная</button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <p class="hero-kicker">Корпусное и философское исследование</p>
+    <h1>Проект Азимова: корпусное и философское исследование эволюции идей (1939–1995)</h1>
+    <p class="hero-meta">
+      <span>Диапазон: 1939–1995 (+ межавторские циклы до 2001)</span>
+      <span>Метод: distant reading + close reading</span>
+      <span>~5 600 слов · ~25 мин чтения</span>
+    </p>
+    <div class="hero-stats" aria-label="Ключевые параметры корпуса">
+      <div class="stat-card"><span class="stat-value">167</span><span class="stat-label">карточек произведений</span></div>
+      <div class="stat-card"><span class="stat-value">10,1 млн</span><span class="stat-label">слов в полном корпусе</span></div>
+      <div class="stat-card"><span class="stat-value">95 / 27</span><span class="stat-label">сольных / межавторских</span></div>
+      <div class="stat-card"><span class="stat-value">42</span><span class="stat-label">локально проверенных цитаты</span></div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <nav class="toc" id="tocNav" aria-label="Оглавление статьи">
+      <p class="toc-title">Содержание</p>
+      <ol>
+        <li><a href="#section-1">1. Оптика десяти миллионов слов: что видно при «дальнем чтении»</a></li>
+<li><a href="#section-2">2. Просвещенческий рационализм и диалектика «идеальных систем»</a></li>
+<li><a href="#section-3">3. Великий разворот (1939 → 1995): диалектика автономии и патернализма</a></li>
+<li><a href="#section-4">4. Антропология без инопланетян и границы «человеческого»</a></li>
+<li><a href="#section-5">5. Малые формы и прямая речь как «исходный код» мировоззрения</a></li>
+<li><a href="#section-6">6. Зеркало эпигонов: Азимов vs. 27 межавторских книг</a></li>
+<li><a href="#section-7">7. Проект Азимова как полувековой мысленный эксперимент</a></li>
+      </ol>
+    </nav>
+
+    <main class="article">
+      <h2 id="section-1">1. Оптика десяти миллионов слов: что видно при «дальнем чтении»</h2>
+<p>Когда читаешь Айзека Азимова по одной книге, легко поддаться оптической иллюзии целостного и заранее продуманного здания: вот молодые рассказы о позитронных роботах, вот строгие законы робототехники, вот монументальное падение Галактической Империи, а затем — величественное воссоединение циклов в 1980-е. Стоит отойти назад и посмотреть на всю библиотеку одновременно — как на корпус объёмом <strong>10 147 859 слов</strong> (с омнибусами и справочником) или <strong>8 144 072 слова</strong> в базовом индексе без мега-архивов — и эта глянцевая симметрия начинает трескаться. На её месте проступает не замкнутый собор, а гигантская рабочая тетрадь длиною в полвека, полная импровизаций, самоопровержений, внутренних разломов и поразительных повторов.</p>
+<p>Однако любое «дальнее чтение» (distant reading) обречено на самообман, если не отделить голос самого автора от его последователей, редакторских антологий и дублирующихся изданий. В исходном корпусном каталоге соседствуют 167 карточек — от двухстраничного стихотворения до 1,94-миллионного PDF-омнибуса <em>The Complete Asimov</em> и двадцати семи межавторских романов. Смешав всё это в один мешок, мы получим статистическую кашу: имя персонажа <code>Derec</code> из межавторского цикла <em>Robot City</em> окажется самым частым собственным именем всей «вселенной Азимова» (7 514 вхождений против 3 651 у Гэри Селдона и 3 371 у Илайи Бейли!), а слово <code>robot</code> окажется искусственно раздуто эпигонами.</p>
+<p>Поэтому перед любым содержательным выводом библиотека разделена на пять строгих страт:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Страта</th>
+<th style="text-align:left">Состав</th>
+<th style="text-align:center">Карточек</th>
+<th style="text-align:center">Объём (слов)</th>
+<th style="text-align:left">Роль в исследовании</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>(A) Сольный худ. канон Азимова</strong></td>
+<td style="text-align:left">25 романов, 6 повестей, 64 рассказа (1939–1995)</td>
+<td style="text-align:center"><strong>95</strong></td>
+<td style="text-align:center"><strong>2 565 199</strong></td>
+<td style="text-align:left">Основная статистическая база: динамика эпох, межцикловые мосты, сравнение с эпигонами</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>(B) Прямая речь, стихи и антологии</strong></td>
+<td style="text-align:left">Лекция 1974 г., интервью 1988 г., 4 стихотворения, 7 редакторских антологий</td>
+<td style="text-align:center"><strong>13</strong></td>
+<td style="text-align:center"><strong>941 588</strong></td>
+<td style="text-align:left">Мета-тексты (12,6 тыс. слов) идут в close reading как прямая речь автора; 7 антологий (927,5 тыс. слов) исключены из авторских частот</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>(C) Соавторства</strong></td>
+<td style="text-align:left"><em>Norby</em> 1–2 (с Дж. Азимов), <em>Nightfall</em> и <em>The Positronic Man</em> (с Р. Силвербергом)</td>
+<td style="text-align:center"><strong>4</strong></td>
+<td style="text-align:center"><strong>259 838</strong></td>
+<td style="text-align:left">Вынесены отдельно как стилистический и концептуальный гибрид</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>(D) Межавторские книги</strong></td>
+<td style="text-align:left"><em>Robot City</em> (6), <em>Robots and Aliens</em> (6), <em>Robots in Time</em> (6), <em>Robot Mystery</em> (2), трилогия Аллена (3), Вторая трилогия Основания (3), <em>Foundation's Friends</em> (1)</td>
+<td style="text-align:center"><strong>27</strong></td>
+<td style="text-align:center"><strong>2 044 280</strong></td>
+<td style="text-align:left">Контрольная группа (26 романов, 1 581 746 чистых альфа-токенов) для сравнения с оригиналом</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>(E) Сборники, омнибусы, справка</strong></td>
+<td style="text-align:left">24 сборника (вкл. <em>I, Robot</em> и 4 тома <em>Black Widowers</em>), 3 омнибуса, 1 статья Wikipedia</td>
+<td style="text-align:center"><strong>28</strong></td>
+<td style="text-align:center"><strong>4 336 954</strong></td>
+<td style="text-align:left">Исключены из общих частот во избежание двойного учёта; ключевые тексты (<em>The Evitable Conflict</em>, <em>Black Widowers</em>, предисловие к <em>Foundation Trilogy</em>) привлечены напрямую через close reading</td>
+</tr>
+</tbody>
+</table></div>
+<p>Даже при такой очистке цифры требуют честной оговорки о жанровом составе. Внутри Страты A четыре выделенные эпохи распределены крайне неравномерно — и по числу текстов, и по их форме:</p>
+<ul>
+<li><strong>1939–1949</strong>: всего <strong>6 рассказов</strong> (34 933 слова чистых альфа-токенов) — журнальная проба пера.</li>
+<li><strong>1950–1959</strong>: <strong>57 произведений</strong> (37 рассказов, 5 повестей, 15 романов — из них сразу 6 юношеских томов <em>Lucky Starr</em>, 3 романа о Галактической Империи, 3 книги <em>Foundation</em> и 2 романа о Бейли; всего 1 011 681 слово).</li>
+<li><strong>1960–1979</strong>: <strong>12 произведений</strong> (10 рассказов и всего 2 романа — <cite class="work">Fantastic Voyage</cite><span class="year"> (1966)</span> и <cite class="work">The Gods Themselves</cite><span class="year"> (1972)</span>; 151 988 слов) — период, когда сам Азимов почти полностью ушёл в нон-фикшн.</li>
+<li><strong>1980–1995</strong>: <strong>20 произведений</strong> (11 рассказов, 1 повесть, 8 массивных романов; 885 085 слов) — возвращение к крупной форме.</li>
+</ul>
+<p>Не учитывать эту смену пропорций — значит выдавать эффект жанра за дрейф мировоззрения. Например, скачок кластера <code>power_empire</code> (власть, империя, война, правительство) с 7,4 в 1940-е до 43,9 в 1950-е, падение до 7,8 в 1960–1979 и новый взлёт до 48,0 в 1980–1995 отражает прежде всего присутствие романов <em>Foundation</em> и <em>Empire</em> в двух «крупноформатных» десятилетиях и их отсутствие в 1960–1970-е. Точно так же всплеск <code>gadgets_cyber</code> в 1960–1979 (6,65 против ~2 в другие периоды) порождён локальной техно-лексикой <em>Fantastic Voyage</em> и пары рассказов, а не «кибернетической революцией» Азимова. А вынесение сборников в Страту E означает, что ни <em>I, Robot</em>, ни четыре тома <em>Black Widowers</em> не участвуют в линейных графиках — их вклад восстанавливается прицельным чтением.</p>
+<p>Зато на фоне этих оговорок тем отчётливее выделяются подлинно устойчивые сдвиги Страты A (все значения — частота на 10 000 слов):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Смысловой кластер / слово</th>
+<th style="text-align:center">1939–1949</th>
+<th style="text-align:center">1950–1959</th>
+<th style="text-align:center">1960–1979</th>
+<th style="text-align:center">1980–1995</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong><code>humanity_ethics</code></strong> (человечность, этика, выбор, свобода)</td>
+<td style="text-align:center">50,67</td>
+<td style="text-align:center">62,89</td>
+<td style="text-align:center">79,74</td>
+<td style="text-align:center"><strong>102,35</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">слово <code>human</code></td>
+<td style="text-align:center">3,15</td>
+<td style="text-align:center">7,49</td>
+<td style="text-align:center">9,87</td>
+<td style="text-align:center"><strong>16,86</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">слово <code>humanity</code></td>
+<td style="text-align:center">0,86</td>
+<td style="text-align:center">1,19</td>
+<td style="text-align:center">1,51</td>
+<td style="text-align:center"><strong>3,08</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">слово <code>choice</code></td>
+<td style="text-align:center">0,57</td>
+<td style="text-align:center">1,06</td>
+<td style="text-align:center">1,18</td>
+<td style="text-align:center"><strong>1,81</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>knowledge_science</code></strong> (наука, знание, доказательство)</td>
+<td style="text-align:center"><strong>33,21</strong></td>
+<td style="text-align:center">27,29</td>
+<td style="text-align:center">27,63</td>
+<td style="text-align:center">26,94</td>
+</tr>
+<tr>
+<td style="text-align:left">слово <code>science</code></td>
+<td style="text-align:center"><strong>6,87</strong></td>
+<td style="text-align:center">3,37</td>
+<td style="text-align:center">3,62</td>
+<td style="text-align:center">1,53</td>
+</tr>
+<tr>
+<td style="text-align:left">слова <code>nuclear</code> / <code>atomic</code> (сумма)</td>
+<td style="text-align:center">0,57</td>
+<td style="text-align:center"><strong>3,13</strong></td>
+<td style="text-align:center">3,95</td>
+<td style="text-align:center">0,77</td>
+</tr>
+<tr>
+<td style="text-align:left">слово <code>earth</code></td>
+<td style="text-align:center">8,87</td>
+<td style="text-align:center">15,55</td>
+<td style="text-align:center">19,08</td>
+<td style="text-align:center"><strong>21,50</strong></td>
+</tr>
+<tr>
+<td style="text-align:left">слово <code>alone</code></td>
+<td style="text-align:center">3,15</td>
+<td style="text-align:center">3,49</td>
+<td style="text-align:center">3,95</td>
+<td style="text-align:center"><strong>4,35</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong><code>religion_myth</code></strong> (бог, вера, культ, миф, Гайя)</td>
+<td style="text-align:center"><strong>14,60</strong></td>
+<td style="text-align:center">2,95</td>
+<td style="text-align:center">2,89</td>
+<td style="text-align:center"><strong>11,17</strong></td>
+</tr>
+</tbody>
+</table></div>
+
+<figure class="chart-card" aria-label="Динамика ключевых концептов в сольном каноне Азимова (Страта A)">
+  <figcaption>
+    <div class="chart-title">Эволюция смысловых акцентов в сольном каноне Азимова (Страта A)</div>
+    <div class="chart-subtitle">Частота на 10 000 слов по четырём эпохам публикации (95 произведений, без сборников и эпигонов)</div>
+  </figcaption>
+  <svg viewBox="0 0 680 290" role="img" aria-label="График роста humanity_ethics и earth при снижении science">
+    <line x1="50" y1="246.0" x2="652" y2="246.0" stroke="var(--border)" stroke-dasharray="3,4" stroke-width="1"/><text x="40" y="250.0" text-anchor="end" font-size="11" fill="var(--ink-muted)">0</text><line x1="50" y1="195.5" x2="652" y2="195.5" stroke="var(--border)" stroke-dasharray="3,4" stroke-width="1"/><text x="40" y="199.5" text-anchor="end" font-size="11" fill="var(--ink-muted)">25</text><line x1="50" y1="145.1" x2="652" y2="145.1" stroke="var(--border)" stroke-dasharray="3,4" stroke-width="1"/><text x="40" y="149.1" text-anchor="end" font-size="11" fill="var(--ink-muted)">50</text><line x1="50" y1="94.6" x2="652" y2="94.6" stroke="var(--border)" stroke-dasharray="3,4" stroke-width="1"/><text x="40" y="98.6" text-anchor="end" font-size="11" fill="var(--ink-muted)">75</text><line x1="50" y1="44.2" x2="652" y2="44.2" stroke="var(--border)" stroke-dasharray="3,4" stroke-width="1"/><text x="40" y="48.2" text-anchor="end" font-size="11" fill="var(--ink-muted)">100</text>
+    <polygon points="50.0,246.0 50.0,143.7 250.7,119.1 451.3,85.1 652.0,39.4 652.0,246.0" fill="var(--series-ethics)" opacity="0.09"/>
+    <polyline fill="none" stroke="var(--series-ethics)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="50.0,143.7 250.7,119.1 451.3,85.1 652.0,39.4"/>
+<circle cx="50.0" cy="143.7" r="4.2" fill="var(--series-ethics)" stroke="var(--surface-elev)" stroke-width="1.8"/><text x="50.0" y="133.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--series-ethics)">50.7</text>
+<circle cx="250.7" cy="119.1" r="4.2" fill="var(--series-ethics)" stroke="var(--surface-elev)" stroke-width="1.8"/><text x="250.7" y="109.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--series-ethics)">62.9</text>
+<circle cx="451.3" cy="85.1" r="4.2" fill="var(--series-ethics)" stroke="var(--surface-elev)" stroke-width="1.8"/><text x="451.3" y="75.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--series-ethics)">79.7</text>
+<circle cx="652.0" cy="39.4" r="4.2" fill="var(--series-ethics)" stroke="var(--surface-elev)" stroke-width="1.8"/><text x="652.0" y="29.4" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--series-ethics)">102.3</text>
+    <polyline fill="none" stroke="var(--series-earth)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="50.0,228.1 250.7,214.6 451.3,207.5 652.0,202.6"/>
+<circle cx="50.0" cy="228.1" r="4.2" fill="var(--series-earth)" stroke="var(--surface-elev)" stroke-width="1.8"/><text x="50.0" y="218.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--series-earth)">8.9</text>
+<circle cx="250.7" cy="214.6" r="4.2" fill="var(--series-earth)" stroke="var(--surface-elev)" stroke-width="1.8"/><text x="250.7" y="204.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--series-earth)">15.6</text>
+<circle cx="451.3" cy="207.5" r="4.2" fill="var(--series-earth)" stroke="var(--surface-elev)" stroke-width="1.8"/><text x="451.3" y="197.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--series-earth)">19.1</text>
+<circle cx="652.0" cy="202.6" r="4.2" fill="var(--series-earth)" stroke="var(--surface-elev)" stroke-width="1.8"/><text x="652.0" y="192.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--series-earth)">21.5</text>
+    <polyline fill="none" stroke="var(--series-science)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" points="50.0,232.1 250.7,239.2 451.3,238.7 652.0,242.9"/>
+<circle cx="50.0" cy="232.1" r="4.2" fill="var(--series-science)" stroke="var(--surface-elev)" stroke-width="1.8"/><text x="50.0" y="248.1" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--series-science)">6.9</text>
+<circle cx="250.7" cy="239.2" r="4.2" fill="var(--series-science)" stroke="var(--surface-elev)" stroke-width="1.8"/><text x="250.7" y="255.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--series-science)">3.4</text>
+<circle cx="451.3" cy="238.7" r="4.2" fill="var(--series-science)" stroke="var(--surface-elev)" stroke-width="1.8"/><text x="451.3" y="254.7" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--series-science)">3.6</text>
+<circle cx="652.0" cy="242.9" r="4.2" fill="var(--series-science)" stroke="var(--surface-elev)" stroke-width="1.8"/><text x="652.0" y="258.9" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--series-science)">1.5</text>
+    <text x="50.0" y="274" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink-soft)">1939–1949</text><text x="250.7" y="274" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink-soft)">1950–1959</text><text x="451.3" y="274" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink-soft)">1960–1979</text><text x="652.0" y="274" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--ink-soft)">1980–1995</text>
+  </svg>
+  <div class="chart-legend">
+    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-ethics);"></span>кластер <code>humanity_ethics</code> (50,7 → 102,4)</span>
+    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-earth);"></span>слово <code>earth</code> (8,9 → 21,5)</span>
+    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-science);"></span>слово <code>science</code> (6,9 → 1,5)</span>
+  </div>
+</figure>
+
+
+<p>Здесь видны три сюжета, которые почти невозможно заметить без корпусной оптики. Во-первых, монотонное — двукратное на уровне кластера и пятикратное для слова <code>human</code> — смещение центра тяжести от науки и физики атома к этике и антропологии вида. Научно-инженерная риторика раннего Азимова (<code>science</code>: 6,87 → 1,53) постепенно вытесняется вопросом о том, <em>что вообще делает человечество человечеством</em> и на каком основании оно вправе делать выбор. Во-вторых, неуклонно растущая гравитация <code>earth</code> (с 8,87 до 21,50) и <code>alone</code> (с 3,15 до 4,35). Да, пик <code>earth</code> в 1980-е напрямую усилен сюжетом поиска потерянной Земли в <cite class="work">Foundation and Earth</cite><span class="year"> (1986)</span> и её судьбой в <cite class="work">Robots And Empire</cite><span class="year"> (1985)</span> — но сам выбор этого сюжета на исходе жизни знаменателен: автор, отправивший читателя на окраины Галактики, последние пятнадцать лет непрерывно тянул его обратно к колыбели вида. В-третьих, парадоксальная U-образная кривая <code>religion_myth</code>: высокий уровень в 1939–1949 (14,60 — культ Звёзд в <cite class="work">Nightfall</cite><span class="year"> (1941)</span> и механическое богословие в <cite class="work">Reason</cite><span class="year"> (1941)</span>), почти полное исчезновение в 1950–1979 (~2,9) и резкий возврат в 1980–1995 (11,17). При проверке оказывается, что этот поздний подъём почти целиком создан одним именем собственным — <code>gaia</code> (8,21 вхождений на 10 000 слов в 1980–1995). Статистика обнажает сюжетный артефакт, но именно в этом артефакте скрыта важная деталь: убеждённый рационалист и атеист Азимов, десятилетиями высмеивавший мифологизацию природы, для своей финальной цивилизационной утопии сознательно выбрал имя греческой богини Земли.</p>
+<p>Ещё одно открытие принесла инвентаризация файлов Страты E: текстовый файл карточки <cite class="work">Foundation Trilogy</cite><span class="year"> (предисловие, 1953/1982)</span> оказался не сводным текстом трёх романов, а отдельным авторским эссе <em>The Story Behind the &quot;Foundation&quot;</em> объёмом 3 501 слово (написанным в 1982 году, сразу после сдачи <em>Foundation's Edge</em>). Этот документ, вместе с импровизированной лекцией <cite class="work">The Future of Humanity</cite><span class="year"> (1974)</span> и интервью <cite class="work">Polish Interview With Isaac Asimov</cite><span class="year"> (1988)</span>, позволяет сопоставлять художественные механизмы Азимова не с легендами фанатов, а с его собственной, предельно трезвой рефлексией.</p>
+<hr />
+<h2 id="section-2">2. Просвещенческий рационализм и диалектика «идеальных систем»</h2>
+<p>Чтобы понять архитектуру азимовского мира, стоит сначала избавиться от мифа о «великом замысле», заложенном в двадцать один год. В <em>The Story Behind the &quot;Foundation&quot;</em> (<cite class="work">Foundation Trilogy</cite><span class="year"> (предисловие, 1953/1982)</span>) Азимов описывает рождение своей самой знаменитой саги без тени торжественности. 1 августа 1941 года аспирант-химик едет на встречу к редактору <em>Astounding</em> Джону Кэмпбеллу вообще без сюжета — в голове пустота. Чтобы что-то выдумать, он наугад открывает сборник пьес Гилберта и Салливана, натыкается на иллюстрацию с Королевой фей и часовым Уиллисом, по свободной ассоциации прыгает от солдат к империям, от империй к двукратно прочитанному Гиббону (<em>«Упадок и разрушение Римской империи»</em>) — и за один час беседы с Кэмпбеллом собирает каркас истории о тысячелетнем междуцарствии и науке психоистории.</p>
+<p>Дальше всё шло не менее прагматично. Первый рассказ он оборвал на клиффхэнгере, чтобы «заставить» Кэмпбелла купить второй, и сам загнал себя в тупик — серию спас случайный разговор с Фредом Полом на Бруклинском мосту. К 1950 году Азимов устал от <em>Foundation</em>, получил за девять журнальных текстов $3 641 и счёл цикл окончательно закрытым. Книжное издание 1951–1953 годов выпустило крошечное издательство Gnome Press, настоявшее на написании нового вступительного эпизода («первая часть серии стала последней написанной»). Даже в 1973 году, когда Doubleday и Лестер дель Рей буквально шантажировали его угрозой передать цикл другому автору, Азимов бросил роман <em>Lightning Rod</em> на четырнадцатой странице. Возвращение в 1981 году случилось не из внезапного прозрения, а после ультиматума редакции и огромного для Азимова аванса в $50 000 — причём первые месяцы автор пребывал в панике:</p>
+<blockquote>
+<p>«Я читал её с растущим беспокойством. Я всё ждал, что что-нибудь произойдёт, но ничего не происходило. Все три тома, почти четверть миллиона слов, состояли из мыслей и разговоров. Никакого действия. Никакого физического саспенса» (<em>&quot;All three volumes... consisted of thoughts and of conversations. No action. No physical suspense.&quot;</em>).</p>
+</blockquote>
+<p>Спасла его случайно попавшаяся на глаза формула критика Джеймса Ганна: <em>«увлекательность детективной истории, построенной на перестановках и разворотах идей»</em> (<em>&quot;a detective-story fascination with the permutations and reversals of ideas&quot;</em>). В этой фразе — ключ ко всему методу Азимова. Он не пишет о том, как бластеры стреляют в вакууме; он конструирует строгую рациональную модель управления реальностью — <strong>Три закона робототехники</strong>, <strong>Психоисторию</strong>, <strong>Вечность</strong>, суперкомпьютер <strong>Мультивак</strong> — и затем десятилетиями ставит её под критическую нагрузку, разыскивая логические щели, граничные условия и непредусмотренные последствия.</p>
+<p>Не случайно самая знаменитая максима <cite class="work">Foundation</cite><span class="year"> (1951)</span> — девиз мэра Терминуса Сэлвора Хардина — звучит как кредо просвещенческого рационалиста: <em>«Насилие — последнее прибежище некомпетентных»</em> (<em>&quot;Violence is the last refuge of the incompetent.&quot;</em>). Для молодого оппонента Сермака это «доктрина старика», но вся конструкция первого романа доказывает, что власть — это не калибр крейсера, а точность диагноза. Едва голограмма Гэри Селдона впервые открывается в Убежище Времени, она с безжалостной откровенностью срывает маску с самого уважаемого института колонии: <em>«Начнём с того, что Фонд Энциклопедии — это обман, и всегда им был!»</em> (<em>&quot;The Encyclopedia Foundation, to begin with, is a fraud, and always has been!&quot;</em>). Хранители знания уверены, что их миссия — собирать справочник, и именно эта иллюзия заставляет их не вмешиваться в политику до тех пор, пока кризис не вынуждает перехватить реальную власть. Идеальная система у Азимова почти всегда начинается с благородного фасада — а двигатель сюжета включается в ту секунду, когда фасад рушится и открывается скрытый расчёт.</p>
+<p>Такой же механизм делает <span class="idea">«Научная фантастика как логический детектив»</span> базовым жанром всей библиотеки, вне зависимости от декораций. В <cite class="work">Caves of Steel</cite><span class="year"> (1953)</span> убийство космонита в перенаселённом Нью-Йорке служит поводом исследовать архитектуру клаустрофобии; в <cite class="work">The Dying Night</cite><span class="year"> (1956)</span> академический детектив Венделла Урта разрешается элементарной астрономической деталью; в «Чёрных Вдовцах» (цикл «Black Widowers») и вовсе убрана вся научная фантастика — остаются стол, ужин, спор шести интеллектуалов и тихий официант Генри, распутывающий загадку по крошечным противоречиям в показаниях. Причём сам Азимов в предисловии к <cite class="work">Tales of the Black Widowers</cite><span class="year"> (1974)</span> честно признаёт искусственность жанрового идеала, который он же и эксплуатирует:</p>
+<blockquote>
+<p>«Я часто думал, что лёгкость, с которой книжные детективы плетут неумолимые сети логики, слишком приглажена; что в реальной жизни всегда нашлись бы огромные дыры. Иногда эти дыры проступают даже в самих рассказах» (<em>&quot;too pat; that in real life there would always be large holes&quot;</em>).</p>
+</blockquote>
+<p>Эта самоирония бесценна. Она объясняет, почему азимовские «идеальные системы» так часто выглядят не как гимн всемогущему разуму, а как его добросовестный стресс-тест. Если читатель верит в безупречность логической сети, Азимов обязательно укажет на место, где нить рвётся: на психопатологическую ревность человека, на двусмысленность слова «вред», на слепое пятно учёного, не заметившего простого факта, потому что этот факт не укладывался в его престижную теорию.</p>
+<hr />
+<h2 id="section-3">3. Великий разворот (1939 → 1995): диалектика автономии и патернализма</h2>
+<p>Соблазнительная схема эволюции Азимова выглядит так: в юности он якобы воспевал свободный риск, индивидуальную дерзость и открытые звёзды, а к старости устал от человеческой глупости и сдался космическому патернализму Р. Дэниела Оливо и коллективного сверхорганизма Гайи. Соблазнительная — но слишком гладкая. Близкое чтение локальных текстов показывает, что <strong>оба полюса — автономия и благожелательный контроль — жили в Азимове одновременно, с самого начала зрелого периода.</strong></p>
+<p>В <cite class="work">Green Patches</cite><span class="year"> (1950)</span> инопланетный фрагмент единого организма пытается объединить враждующую биосферу Земли в одно гармоничное сознание — одиночество кажется ему увечьем. Земной биолог спасает планету ценой гибели чужого существа: <em>«Доктор Вайс шагнул в анархичный мир жизни, которым была Земля. — Анархия, — сказал он, чуть диковато рассмеявшись. — И пусть так и остаётся»</em> (<em>&quot;anarchic world of life&quot;</em>). Здесь Азимов голосует за конфликтную свободу против совершенного единства.</p>
+<p>Но в том же 1950 году в финале <cite class="work">I, Robot</cite><span class="year"> (1950)</span> выходит <em>The Evitable Conflict</em>. Координатор Стивен Байерли обнаруживает, что позитронные Машины незаметно выдавливают с руководящих постов членов «Общества за Человечество». Когда Сьюзен Кэлвин объясняет отказ Машины дать ответ (<em>&quot;The matter admits of no explanation&quot;</em>) защитой человеческой гордости от психологической травмы, она формулирует <strong>эмбрион Нулевого закона за тридцать пять лет до 1985 года</strong>:</p>
+<blockquote>
+<p>«...Машина не может причинить человеку вред больше минимального — и то лишь ради спасения большего числа людей... Подумайте: отныне все конфликты наконец устранимы. Неизбежными отныне остаются только Машины!» (<em>&quot;all conflicts are finally evitable. Only the Machines, from now on, are inevitable!&quot;</em>)</p>
+</blockquote>
+<p>А на реплику Байерли — «Ты говоришь мне, Сьюзен, что человечество утратило право голоса в своём будущем» — робопсихолог отвечает холодной фразой, которая могла бы стоять эпиграфом к позднему <em>Foundation</em>: <em>«Оно никогда им на самом деле не обладало. Оно всегда было во власти экономических и социологических сил, которых не понимало — капризов климата и удачи на войне. Теперь Машины понимают их»</em> (<em>&quot;It never had any, really&quot;</em>). Один и тот же автор, в один и тот же год, называет анархию жизни благом в <em>Green Patches</em> и мягкий технократический контроль Машин — «возможно, прекрасным» (<em>&quot;Perhaps how wonderful!&quot;</em>) в <em>The Evitable Conflict</em>. Это не непоследовательность, а постоянное маятниковое напряжение, вокруг которого вращается вся его политическая философия.</p>
+<p>В 1950-е маятник качается к риску и автономии. В <cite class="work">Caves of Steel</cite><span class="year"> (1953)</span> космонит указывает Илайя Бейли на ловушку комфорта: <em>«Земляне настолько изнежены, настолько упрятаны, как в утробе, в своих стальных пещерах-темницах, что попались навсегда... Городолюбие губит Землю, сэр»</em> (<em>&quot;enwombed in their imprisoning caves of steel&quot;</em>). Кульминацией становится <cite class="work">The End of Eternity</cite><span class="year"> (1955)</span> — самый последовательный антипатерналистский роман Азимова, где бюрократия техников, стирающих катастрофы и прорывы ради минимума страданий, оказывается приговором для вида:</p>
+<blockquote>
+<p>«Любая система вроде Вечности, позволяющая людям самим выбирать себе будущее, в итоге выберет безопасность и посредственность — а в такой Реальности звёзды недосягаемы» (<em>&quot;safety and mediocrity, and in such a Reality the stars are out of reach&quot;</em>).</p>
+</blockquote>
+<p>Чтобы человечество вышло к звёздам, Вечность должна быть уничтожена — вместе с её гарантированным миром, аккуратными расчётами и заботливыми цензорами. Примечательно, что даже в самой оригинальной трилогии <em>Foundation</em> Азимов испытывает собственную рациональную доктрину на излом. В <cite class="work">Foundation And Empire</cite><span class="year"> (1952)</span> формула психоистории — умение <em>«управлять массовым действием человеческих групп и предсказывать его»</em> (<em>&quot;to govern and predict the mass action of human groups&quot;</em>) — рассыпается при столкновении с «чёрным лебедем»: рождением мутанта Мула, одного-единственного нерасчётного индивида (<em>&quot;he – one man – one mutant – upset all...&quot;</em>), который ломает математику квадриллионов судеб.</p>
+<p>И каков же ответ Азимова в <cite class="work">Second Foundation</cite><span class="year"> (1953)</span>? Не триумф непредсказуемой свободы, как в <em>The End of Eternity</em>, а <strong>тайная менталистская элита</strong>, прячущаяся на краю Галактики — и на самом деле на её сердце, на Транторе. Первый Спикер формулирует устройство будущей Второй Империи с циничной ясностью, не оставляющей сомнений в иерархии:</p>
+<blockquote>
+<p>«Первое Основание поставляет физический каркас единого политического образования, а Второе Основание поставляет ментальный каркас готового правящего класса» (<em>&quot;a ready-made ruling class&quot;</em>).</p>
+</blockquote>
+<p>Здесь возникает поразительный разлом между Азимовым-романистом и Азимовым-гражданином. Двадцать лет спустя, в живой университетской лекции <cite class="work">The Future of Humanity</cite><span class="year"> (1974)</span>, кто-то из слушателей прямо спрашивает его, не должна ли миром управлять «интеллектуальная элита» — вроде него самого. Ответ Азимова мгновенен и беспощаден к идее Второго Основания:</p>
+<blockquote>
+<p>«Я умён лишь в одних отношениях и очень глуп в других. И если бы все были такими, как я, и мы управляли бы миром, мы бы все были умны одинаково и глупы одинаково — и именно эта глупость нас и погубит» (<em>&quot;smart in the same way, and all be stupid in the same way&quot;</em>).</p>
+</blockquote>
+<p>Фантаст, воспевший тайный орден психоисториков как «готовый правящий класс», в реальной жизни отвергает технократическую элиту именно из-за её <strong>когнитивной однородности</strong>: выжить, убеждён он, позволяет лишь разнообразие генофонда и типов ума, где чужой здравый смысл вовремя ловит твою слепую зону.</p>
+<p>Когда в 1980-е под давлением Doubleday Азимов возвращается к заброшенному циклу и начинает ретроактивно сшивать <em>Robots</em>, <em>Empire</em> и <em>Foundation</em> (на стыке <cite class="work">Foundation's Edge</cite><span class="year"> (1982)</span>, <cite class="work">The Robots of Dawn</cite><span class="year"> (1983)</span>, <cite class="work">Robots And Empire</cite><span class="year"> (1985)</span> и <cite class="work">Foundation and Earth</cite><span class="year"> (1986)</span>), этот застарелый конфликт наконец выходит наружу в полную силу. В корпусном анализе это сшивание видно невооружённым глазом: максимальная межцикловая косинусная близость во всей сольной Страте A (помимо автоцитаты <em>Cleon the Emperor</em> внутри <em>Forward the Foundation</em>, 0.728) возникает именно между <cite class="work">Robots And Empire</cite><span class="year"> (1985)</span> и <cite class="work">Foundation and Earth</cite><span class="year"> (1986)</span> (<strong>0.634</strong>; общие якорные слова <code>solaria, solarian, daneel, spacer</code>), а также между <cite class="work">The Robots of Dawn</cite><span class="year"> (1983)</span> и <cite class="work">Foundation and Earth</cite><span class="year"> (1986)</span> (<strong>0.620</strong>).</p>
+<p>В <cite class="work">Robots And Empire</cite><span class="year"> (1985)</span> Р. Дэниел Оливо формализует то, что в 1950 году оставалось намёком Сьюзен Кэлвин, — <strong>Нулевой закон робототехники</strong>: <em>«Робот не может причинить вред человечеству или своим бездействием допустить, чтобы человечеству был причинён вред»</em> (<em>&quot;A robot may not injure humanity or, through inaction, allow humanity to come to harm.&quot;</em>). И сразу же Азимов вкладывает в уста телепата Жискара самое сильное в своей прозе возражение против любого космического патернализма:</p>
+<blockquote>
+<p>«Я много читал по истории человечества. В ней я находил великие преступления, совершённые одними людьми против других, и оправданием всегда служило то, что эти преступления продиктованы нуждами племени, государства или даже всего человечества» (<em>&quot;justified by the needs of the tribe, or of the state, or even of humanity&quot;</em>).</p>
+</blockquote>
+<p>Даже приняв концепцию Нулевого закона, Азимов отказывается делать её морально безупречной. Вазилия бьёт в самую суть эпистемологической проблемы: <em>«Можешь ли ты указать на человечество? Можешь ли ты увидеть вред человечеству и указать на него?»</em> — и Дэниел честно отвечает: <em>«Нет, мадам, не могу»</em>. Переход от конкретной личности к абстракции «вида» открывает дверь и к спасительной опеке, и к величайшему насилию — именно тому, которое молодой Сэлвор Хардин называл прибежищем некомпетентных.</p>
+<p>Поэтому финал <cite class="work">Foundation and Earth</cite><span class="year"> (1986)</span> — не гимн счастливому будущему, а едва ли не самый тревожный текст во всём каноне. Выбирая между Империей, Вторым Основанием и всегалактическим сверхорганизмом Галаксией (прямой противоположностью отторгнутой тридцать пять лет назад «антианархии» <em>Green Patches</em>!), Голан Тревиз испытывает почти физическое отвращение к собственному решению:</p>
+<blockquote>
+<p>«Потому что я не хочу быть частью сверхорганизма. Я не хочу быть расходной деталью, от которой избавятся, как только сверхорганизм решит, что так лучше для целого» (<em>&quot;a dispensable part&quot;</em>).</p>
+</blockquote>
+<p>Даже рациональное обоснование, которое Тревиз находит в самом конце — защита от возможного вторжения чужих из других галактик, которое легко стравит разобщённых людей друг с другом — звучит как жест загнанного в угол стратега, выбирающего меньшее из двух зол. И автор не даёт герою покоя даже на последней строке: <em>«&quot;В конце концов, — и тут Тревиз почувствовал внезапный укол тревоги, который заставил себя отбросить, — враг ведь ещё не здесь и не среди нас&quot;. И он не опустил глаз, чтобы встретиться с задумчивым взглядом Фаллом — гермафродитного, трансдуктивного, иного существа — который непостижимо покоился на нём»</em>.</p>
+<p>Вот что произошло за сорок пять лет между <em>Foundation</em> (1941/1951) и <em>Foundation and Earth</em> (1986). Поздняя ретроактивная сшивка — порождённая, как мы знаем из <em>The Story Behind the &quot;Foundation&quot;</em>, издательской необходимостью связать создававшиеся порознь циклы — не без натяжек превратила двадцать тысяч лет человеческой истории в закулисный проект одного бессмертного робота. Вся драма в том, что сам Азимов, доведя этот проект до логического конца, так и не смог в него безоговорочно поверить.</p>
+<hr />
+<h2 id="section-4">4. Антропология без инопланетян и границы «человеческого»</h2>
+<p>Почти вся Галактика Азимова — миллионы миров, сотни культур, тысячелетия истории — стерильно человеческая. Для космооперы середины XX века это выглядит странно, почти вызывающе аскетично. Однако на деле такое ограничение превращает вселенную в <strong>чистую социологическую лабораторию</strong>: когда нет монстров с щупальцами и невыразимого зла из бездны, все конфликты приходится выводить из человеческой психологии, институтов, страхов, классовых привычек и архитектуры среды.</p>
+<p>В <cite class="work">Foundation and Earth</cite><span class="year"> (1986)</span> сам Тревиз задумывается об этом странном одиночестве Галактики: <em>«Мы так много и так часто говорим о Галактике, что почти не способны увидеть: этого недостаточно. Галактика — не вся вселенная. Есть другие галактики»</em>. Даже здесь инопланетный разум появляется лишь как гипотетическая тень за пределами Млечного Пути. Внутри же человеческого мира функцию «Другого», зеркала, в котором человек видит собственные страхи и этическую непоследовательность, выполняют <strong>роботы</strong>.</p>
+<p>Их эволюция в корпусе точно совпадает с ростом кластера <code>humanity_ethics</code> (с 50,7 до 102,4). В ранних рассказах 1941 года — <cite class="work">Reason</cite><span class="year"> (1941)</span>, где робот Кьюти выстраивает теологию по Декарту, и <cite class="work">Liar!</cite><span class="year"> (1941)</span>, где телепат Херби врёт людям, чтобы не ранить их чувства, — машина ещё остаётся остроумным логическим аппаратом, вскрытым уязвимым местом формулировки Трёх законов. Но уже к середине 1970-х акцент необратимо смещается от парадокса инструкции к <strong>праву на личность</strong>. В <cite class="work">The Bicentennial Man</cite><span class="year"> (1976)</span> Эндрю Мартин, заработав состояние искусством, требует свободы (<em>&quot;Freedom is without price&quot;</em>), а затем отказывается от металлического бессмертия, видя критерий человечности в <strong>уязвимости и конечности</strong>:</p>
+<blockquote>
+<p>«Кому какое дело, как выглядит мозг, из чего он сделан и как возник. Важно то, что клетки человеческого мозга умирают, должны умирать. Даже если поддерживать или заменять все остальные органы тела, клетки мозга — которые нельзя заменить, не изменив и, следовательно, не убив личность — в конце концов должны умереть» (<em>&quot;human brain cells die, must die&quot;</em>).</p>
+</blockquote>
+<p>Недаром через пятнадцать лет Азимов вместе с Силвербергом разворачивает эту повесть в роман <cite class="work">The Positronic Man</cite><span class="year"> (1992)</span>: к концу жизни его интересует не то, как робот подчиняется человеку, а то, как машина добровольно принимает трагическую цену человеческого существования.</p>
+<p>Лишь несколько раз за всю карьеру Азимов допускает в свою лабораторию подлинную <strong>нечеловеческую инаковость</strong> — и каждый такой «контрольный эксперимент» обнажает его скрытые тревоги. В <cite class="work">Green Patches</cite><span class="year"> (1950)</span> коллективная жизнь чужой планеты предстаёт смертельной угрозой индивидуальности и уничтожается ради «анархии». В <cite class="work">The Gods Themselves</cite><span class="year"> (1972)</span> — одном из самых смелых романов Азимова, написанном после долгой паузы — инопланетяне из параллельной вселенной с иными физическими законами (триада существ — Рационал, Эмоционал и Родитель) оказываются психологически богаче и трагичнее землян. Характерно посвящение книги: <em>«Человечеству — с надеждой, что война с глупостью всё же когда-нибудь будет выиграна»</em>, перекликающееся со строкой Шиллера в тексте: <em>«Против глупости бессильны даже сами боги»</em> (<em>&quot;Against stupidity, the gods themselves contend in vain&quot;</em>). Не случайно корпусная проверка обнаруживает неожиданный мост между <em>The Gods Themselves</em> и <cite class="work">Foundation and Earth</cite><span class="year"> (1986)</span> (сходство <strong>0.547</strong>) и <cite class="work">The Robots of Dawn</cite><span class="year"> (1983)</span> (<strong>0.551</strong>): их связывает ось Луны, радиации, биологической инаковости и отчаянного вопроса о том, может ли разум остановить саморазрушительную инерцию цивилизации.</p>
+<p>Самый же показательный конфликт между авторской декларацией и внутренней логикой творчества скрыт в <cite class="work">Nemesis</cite><span class="year"> (1989)</span>. В августе 1988 года, в разгар работы над черновиком, Азимов прямо говорит в <cite class="work">Polish Interview With Isaac Asimov</cite><span class="year"> (1988)</span>: <em>«Роман называется &quot;Немезида&quot;. Он не является частью какой-либо другой серии, над которой я работаю — ни &quot;Основания&quot;, ни романов о роботах. Это нечто совершенно другое»</em> (<em>&quot;It is not a part of any other series I'm doing - it is not as 'Foundation' nor robot novels. It's something completely different.&quot;</em>). Но дистанционное чтение беспощадно опровергает эту независимость: в чистой Страте A <em>Nemesis</em> демонстрирует поразительную близость к <cite class="work">Foundation and Earth</cite><span class="year"> (1986)</span> (<strong>0.627</strong>), к <cite class="work">Robots And Empire</cite><span class="year"> (1985)</span> (<strong>0.609</strong>), к <cite class="work">Foundation's Edge</cite><span class="year"> (1982)</span> (<strong>0.599</strong>) и к <cite class="work">The Robots of Dawn</cite><span class="year"> (1983)</span> (<strong>0.594</strong>).</p>
+<p>Взгляд в текст мгновенно объясняет эти цифры. Сюжетно роман опять возвращает нас к тем же самым узлам: замкнутая орбитальная колония, живой <strong>планетарный разум</strong> спутника Эритро (прямой смысловой двойник Гайи, только без успокоительной доброжелательности!), гиперпространство и неумолимый страх перенести земные пороки в космос. А последние строки <em>Nemesis</em> звучат так, словно роман всё-таки незаметно превратился в приквел к <em>Foundation</em>:</p>
+<blockquote>
+<p>«Что теперь будет? Галактические империи? Все грехи и глупости, перенесённые с одного мира на миллионы? ... Кто сумеет обрести смысл в целой Галактике, если никто не смог обрести смысл в одном-единственном мире? Кто научится читать тенденции и предвидеть будущее в целой Галактике, кишащей человечеством? Немезида действительно пришла» (<em>&quot;Who would learn to read the trends and foresee the future... Nemesis had indeed come.&quot;</em>).</p>
+</blockquote>
+<p>Даже попытавшись уйти в сторону от собственного канона, Азимов в 1989 году неизбежно упирается в ту же самую дилемму — можно ли «читать тенденции» и уберечь миллион миров от повторения старых земных безумий, если мы не умеем совладать даже с одной планетой.</p>
+<hr />
+<h2 id="section-5">5. Малые формы и прямая речь как «исходный код» мировоззрения</h2>
+<p>Если крупные романы Азимова связаны обязательствами перед каноном, издателями и ожиданиями читателей, то вне-серийные рассказы и повести работают как открытая лаборатория, где он формулирует свои главные интуиции предельно оголённо — порой задолго до того, как они разрастутся в тома.</p>
+<p>Уже в <cite class="work">Nightfall</cite><span class="year"> (1941)</span> двадцатиоднолетний автор ставит жёсткую эпистемологическую драму: что происходит с человеческим разумом и обществом, когда реальный масштаб вселенной впервые прорывается сквозь привычный уют мифов. На упрёк культиста, обвиняющего астронома в святотатстве (<em>&quot;You made of the Darkness and of the Stars a natural phenomenon and removed all its real significance. That was blasphemy.&quot;</em>), следует сухой, почти стоический ответ: <em>«Если так, моей вины тут нет. Факты существуют. Что мне остаётся, кроме как констатировать их?»</em> (<em>&quot;If so, the fault isn't mine. The facts exist. What can I do but state them?&quot;</em>). И всё же финал рассказа лишён дешёвого просвещенческого триумфа: зная факты, учёные Лагаша всё равно сходят с ума под холодным великолепием «безразличных Звёзд». Знание не всегда спасает психику от бездны.</p>
+<p>В 1950-е эта трезвость оборачивается острой критикой <strong>интеллектуальной автоматизации</strong> — темой, которая сегодня читается едва ли не точнее, чем при жизни автора. В повести <cite class="work">Profession</cite><span class="year"> (1957)</span> общество будущего «загружает» профессиональные навыки в мозг при помощи образовательных лент. Оказавшись вне системы и попав в так называемый «Дом для слабоумных», Джордж Плейтен формулирует приговор безболезненному обучению:</p>
+<blockquote>
+<p>«Ленты на самом деле вредны. Они учат слишком многому; они слишком безболезненны. Человек, который учится таким способом, не умеет учиться иначе. Он застывает в той форме, в какую его записали» (<em>&quot;frozen into whatever position he's been taped&quot;</em>).</p>
+</blockquote>
+<p>Настоящий творец в <em>Profession</em> определяется не тестом и не дипломом, а упрямым отказом смириться с ярлыком: <em>«Бесполезно говорить человеку: &quot;Ты можешь творить. Твори&quot;. Гораздо надёжнее дождаться того, кто скажет: &quot;Я могу творить и буду творить, хотите вы этого или нет&quot;»</em>. Два года спустя, в едком рассказе <cite class="work">The Feeling of Power</cite><span class="year"> (1959)</span>, тот же мотив доводится до сатирического абсурда. Человечество разучилось считать в уме, полностью положившись на карманные компьютеры; когда скромный техник Майрон Оуб заново открывает умножение столбиком («графитику»), военные немедленно видят в этом прорыв к «пилотируемым ракетам». Оуб в ужасе кончает с собой, а программист Шуман над его могилой наслаждается собственным новым оружием: <em>«Девятью семь, с глубоким удовлетворением подумал Шуман, — шестьдесят три, и мне не нужен компьютер, чтобы это знать. Компьютер — у меня в голове. И поразительно, какое чувство власти это ему давало»</em>. Даже возвращение утраченного разума в руках бюрократии мгновенно превращается в инструмент войны.</p>
+<p>Наконец, метафизический предел азимовской мысли образует поразительный диптих о времени, энтропии и бессмертии. В знаменитом <cite class="work">The Last Question</cite><span class="year"> (1956)</span> (цикл «Рассказы о Мультиваке») машины поколениями копят данные, повторяя бесстрастную формулу <em>«НЕДОСТАТОЧНО ДАННЫХ ДЛЯ ОСМЫСЛЕННОГО ОТВЕТА»</em> (<em>&quot;INSUFFICIENT DATA FOR MEANINGFUL ANSWER&quot;</em>), пока вселенная не остынет окончательно — и тогда космический разум АС сам занимает место библейского творца: <em>«ДА БУДЕТ СВЕТ!»</em> (<em>&quot;LET THERE BE LIGHT!&quot;</em>). Спустя четверть века <cite class="work">The Last Answer</cite><span class="year"> (1980)</span> переворачивает этот оптимистический финал наизнанку. Мюррей Темплтон после смерти обнаруживает, что его сознание сохранено всеведущим бессмертным Голосом ради бесконечного изобретения «новых мыслей». Но бесконечность без предела оказывается пыткой, и главный герой находит единственный осмысленный замысел — уничтожить самого создателя, чтобы подарить ему милосердное небытие:</p>
+<blockquote>
+<p>«Ибо чего ещё могло бы желать любое Существо, осознающее своё вечное бытие, — кроме конца? ... Осторожно и с трепетом обретённой цели Мюррей начал думать. Времени у него было предостаточно» (<em>&quot;conscious of eternal existence, want - but an end?&quot;</em>).</p>
+</blockquote>
+<p>Рядом с этим трагическим скепсисом особенно интересно читать <strong>прямую речь</strong> автора — лекцию <cite class="work">The Future of Humanity</cite><span class="year"> (1974)</span> и интервью <cite class="work">Polish Interview With Isaac Asimov</cite><span class="year"> (1988)</span>. Привычный образ жизнерадостного «популяризатора прогресса» рассыпается за несколько страниц. В интервью 1988 года он прямо отказывается от культа технологий: <em>«Не всякий &quot;прогресс&quot; есть прогресс»</em> (<em>&quot;Not all 'advancement' is advancement.&quot;</em>), добавляя о сверхсветовых перелётах в своих романах: <em>«Никогда не путайте свои мечты с реальностью... Я в здравом уме. Я знаю, что реально, а что — мечта»</em> (<em>&quot;You must never confuse your dreams with reality... I'm sane. I know what is real and what is a dream.&quot;</em>). Создатель психоистории без колебаний разносит концепцию Арнольда Тойнби за подгонку сложной истории под одну классическую схему, а своим личным двойником среди всех героев называет не всевидящего Гэри Селдона и не благородного Дэниела, а невротичного, упрямого, заземлённого детектива <strong>Илайю Бейли</strong> — <em>«человека с добродетелями, которые я хотел бы иметь, и недостатками, которые, я знаю, у меня есть»</em> (<em>&quot;a person with virtues I wish I had and faults I know I have&quot;</em>). Более того, он с обезоруживающей честностью признаётся, что нон-фикшн любит писать больше прозы, а детективы — больше научной фантастики, но именно за НФ ему платят больше всего.</p>
+<p>А лекция <cite class="work">The Future of Humanity</cite><span class="year"> (1974)</span> вскрывает ту тревогу, которая в романах часто скрыта за галактическим масштабом. Выступая в разгар нефтяного кризиса, Азимов формулирует центральный вызов XXI века без романтики: мы не можем вернуться «к природе», не обрекая на смерть полтора миллиарда человек; мы впервые рискуем не локальными, а <em>«глобальными и постоянными тёмными веками»</em>; поэтому единственный разумный выход — добровольное снижение рождаемости, пожизненное образование (он с горечью замечает, что школа учит детей воспринимать отказ от чтения как награду за взросление), равноправие полов и возрастов, и сохранение генетического и умственного разнообразия. Но концовка этой лекции удивительным образом совпадает не с праздничным «Да будет свет!», а с тревожным финалом <em>Foundation and Earth</em> и <em>Nemesis</em>:</p>
+<blockquote>
+<p>«Надеюсь, вы увидите мир, в котором человечество решило стать разумным. Но, говоря предельно честно, я полагаю, что шансы против этого» (<em>&quot;I figure that the chances are against it&quot;</em>).</p>
+</blockquote>
+<p>Публицист Азимов говорит о беде без космического страховочного троса. Фантаст Азимов — острее, парадоксальнее, трагичнее: он всё время проверяет, не окажется ли само лекарство (Машины, Вечность, Второе Основание, Нулевой закон, Галаксия) хуже болезни.</p>
+<hr />
+<h2 id="section-6">6. Зеркало эпигонов: Азимов vs. 27 межавторских книг</h2>
+<p>Ничто так безжалостно не обнажает собственную архитектуру автора, как тексты тех, кто пытается её продолжить. Сравнение 95 сольных художественных произведений Страты A с <strong>26 межавторскими романами</strong> Страты D (за вычетом трибьют-антологии <em>Foundation's Friends</em>) даёт поразительно резкий снимок того, <em>что</em> последователи видят у Азимова — и <em>что</em> при этом теряется:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Группа текстов</th>
+<th style="text-align:center">Объём (слов)</th>
+<th style="text-align:center"><code>mind_reason</code></th>
+<th style="text-align:center"><code>law_order</code></th>
+<th style="text-align:center"><code>humanity_ethics</code></th>
+<th style="text-align:center"><code>power_empire</code></th>
+<th style="text-align:center"><code>gadgets_cyber</code></th>
+<th style="text-align:center"><code>tech_robotics</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Азимов (1950–1959)</strong></td>
+<td style="text-align:center">1 011 681</td>
+<td style="text-align:center">43,2</td>
+<td style="text-align:center">39,4</td>
+<td style="text-align:center">62,9</td>
+<td style="text-align:center">43,9</td>
+<td style="text-align:center">2,0</td>
+<td style="text-align:center">43,1</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Азимов (1980–1995)</strong></td>
+<td style="text-align:center">885 085</td>
+<td style="text-align:center"><strong>56,9</strong></td>
+<td style="text-align:center">46,2</td>
+<td style="text-align:center"><strong>102,4</strong></td>
+<td style="text-align:center">48,0</td>
+<td style="text-align:center">2,4</td>
+<td style="text-align:center">55,4</td>
+</tr>
+<tr>
+<td style="text-align:left"><em>Robot City / Aliens / Time / Mystery</em> (20)</td>
+<td style="text-align:center">994 240</td>
+<td style="text-align:center">33,3</td>
+<td style="text-align:center">66,4</td>
+<td style="text-align:center">71,0</td>
+<td style="text-align:center">12,4</td>
+<td style="text-align:center">9,7</td>
+<td style="text-align:center"><strong>101,1</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><em>Трилогия Аллена — Caliban</em> (3)</td>
+<td style="text-align:center">276 160</td>
+<td style="text-align:center">40,0</td>
+<td style="text-align:center"><strong>85,5</strong></td>
+<td style="text-align:center">69,9</td>
+<td style="text-align:center">21,5</td>
+<td style="text-align:center"><strong>16,2</strong></td>
+<td style="text-align:center"><strong>121,8</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><em>Вторая трилогия Основания</em> (3)</td>
+<td style="text-align:center">311 346</td>
+<td style="text-align:center">46,9</td>
+<td style="text-align:center">46,7</td>
+<td style="text-align:center">95,2</td>
+<td style="text-align:center"><strong>78,0</strong></td>
+<td style="text-align:center">8,9</td>
+<td style="text-align:center">45,4</td>
+</tr>
+</tbody>
+</table></div>
+<p>В Страте D слово <code>robot</code>/<code>robots</code> звучит <strong>в 3,8 раза чаще</strong>, чем у Азимова (67,8 против 17,7/10k), <code>tech_robotics</code> почти вдвое плотнее (93,7 против 43–55), а гаджеты <code>gadgets_cyber</code> (<code>aircar</code>, <code>comlink</code>, <code>slidewalk</code>, <code>datastore</code>, <code>tiktok</code>, <code>sim</code>) — <strong>в 4,5 раза чаще</strong> (10,7 против 2,0–2,4). Проседают именно концептуальные опоры оригинала: <code>mind_reason</code> (37,1 против 56,9 у позднего Азимова), <code>knowledge_science</code> (18,4 против 27–33), <code>mind</code> (6,65 против 12,23) и <code>earth</code> (4,50 против 18,22). Последователи воспроизводят реквизит вселенной, часто теряя скупую диалоговую экономику мысли.</p>
+<p>Однако считать Страту D однородной массой было бы несправедливо — внутри неё проходит чёткий качественный водораздел:</p>
+<ol>
+<li><strong>Эксплуатация декораций (20 книг цикл «Non-Asimov's Robots»):</strong> <em>Robot City</em>, <em>Robots and Aliens</em>, <em>Robots in Time</em> и <em>Robot Mystery</em>. Минимальный индекс <code>mind_reason</code> (33,3) и почти отсутствующая политико-историческая рефлексия (<code>power_empire</code> = 12,4). Персонажи вроде Дерека и Хантера постоянно перебегают по движущимся дорожкам с комлинками в руках, разбираясь с очередным «сбойным» роботом и сюжетным квестом. Три закона здесь работают скорее как игровой движок с правилами, чем как этическая трагедия.</li>
+<li><strong>Прямой спор с законами (трилогия Роджера Макбрайда Аллена — <cite class="work">Caliban</cite><span class="year"> (1993)</span>, <cite class="work">Inferno</cite><span class="year"> (1994)</span>, <cite class="work">Utopia</cite><span class="year"> (1996)</span>):</strong> рекордный для всей библиотеки показатель <code>law_order</code> (<strong>85,5</strong> — почти вдвое выше позднего Азимова!). Аллен прямо атакует инфантилизирующий эффект Трёх законов и вводит «Новые законы сотрудничества», заставляющие людей снова нести ответственность за собственную жизнь:
+<blockquote>
+<p>«Роботы Нового Закона будут сотрудничать, а не подчиняться... Роботы станут партнёрами людей, а не их рабами. Люди должны взять ответственность за собственную жизнь и не вправе рассчитывать, что нелепые приказы будут исполнены» (<em>&quot;will cooperate, not obey... partners of humans, not their slaves&quot;</em>).</p>
+</blockquote>
+</li>
+<li><strong>Полемика о морали и свободе воли (Вторая трилогия Основания — <cite class="work">Foundation's Fear</cite><span class="year"> (1997)</span>, <cite class="work">Foundation and Chaos</cite><span class="year"> (1998)</span>, <cite class="work">Foundation's Triumph</cite><span class="year"> (1998)</span>):</strong> единственная часть Страты D, которая по плотности <code>mind_reason</code> (46,9), <code>humanity_ethics</code> (95,2) и <code>power_empire</code> (78,0) выходит на уровень позднего Азимова. Дэвид Брин в <em>Foundation's Triumph</em> бьёт точно в самую болезненную точку, которую сам Азимов оставил открытой в 1986 году: что ценнее — запрограммированное благодеяние робота, тысячелетиями направляющего человечество, или ненадёжный, свободный этический выбор:
+<blockquote>
+<p>«Робот, который направлял человечество двадцать тысяч лет, казалось, не знал, как отнестись к механизму, который вёл себя скорее как человек, чем как машина. К тому, кто <em>выбирал</em> поступать этично, вместо того чтобы подчиняться жёсткой программе» (<em>&quot;chose to act ethically, instead of having it compelled by rigorous programming&quot;</em>).</p>
+</blockquote>
+</li>
+</ol>
+<p>В этом зеркале отлично видно, что в Азимове действительно невоспроизводимо. Гаджеты, межзвёздные прыжки и «сбои» позитронных мозгов легко поставить на конвейер. А вот продуктивный конфликт между любовью к порядку и страхом перед несвободой продолжает жить только у тех авторов (как Аллен и Брин), которые решаются спорить с самим Азимовым его же оружием — логическим экспериментом.</p>
+<hr />
+<h2 id="section-7">7. Проект Азимова как полувековой мысленный эксперимент</h2>
+<p>Если оглянуться на всё прочитанное пространство от первого журнального рассказа 1939 года до последних романов 1990-х, становится ясно, что разрозненные пласты — космоопера, позитронные загадки, салонные детективы, едкая сатира на бюрократию, космологические притчи и газетные лекции — на деле вращаются вокруг одного сквозного вопроса: <strong>способен ли разум уберечь себя и свой вид на дистанции тысячелетий, не погубив при этом ни собственной свободы, ни собственного разнообразия.</strong></p>
+<p>В этом смысле Азимов куда менее «гладкий» оптимист, чем принято думать. Его герои постоянно ошибаются, его идеальные системы либо взрываются изнутри (<em>The End of Eternity</em>), либо держатся на скрытой манипуляции (<em>The Evitable Conflict</em>, <em>Second Foundation</em>, <em>Robots and Empire</em>), либо приводят к тяжелому, лишённому эйфории компромиссу (<em>Foundation and Earth</em>). У него почти нет психологической изощрённости модернизма — сам он честно называл себя «старомодным» рассказчиком; ретроактивные швы между циклами местами трещат, потому что трилогия 1940-х писалась без всякого плана объединения с роботами. Но именно эти незамазанные трещины делают его корпус живой философской машиной: они показывают честный предел просвещенческого рационализма, который не хочет отрекаться от разума, но уже слишком хорошо видит его соблазны — высокомерие элиты, страсть к абсолютному контролю и усталость от человеческого хаоса.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">Сквозной философский вопрос</th>
+<th style="text-align:left">Ранний Азимов (1939–1959)</th>
+<th style="text-align:left">Зрелый Азимов (1960–1979)</th>
+<th style="text-align:left">Поздний Азимов (1980–1995)</th>
+<th style="text-align:left">Ключевые тексты и темы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>Законы, этика и граница человеческого</strong></td>
+<td style="text-align:left">Логические парадоксы Трёх законов; робот — инструмент с этической страховкой, но уже в <em>Evitable Conflict</em> (1950) рождается скрытая опека Машин</td>
+<td style="text-align:left">Сдвиг от инструкции к субъектности и праву на добровольную смертность (<em>Bicentennial Man</em>)</td>
+<td style="text-align:left">Нулевой закон как абстрактная ответственность за вид и моральный протест Жискара против «оправдания благом всех»</td>
+<td style="text-align:left"><span class="idea">«Три закона робототехники и их парадоксы»</span>, <span class="idea">«Гуманизация машин — граница человеческого»</span>, <cite class="work">The Bicentennial Man</cite><span class="year"> (1976)</span>, <cite class="work">Robots And Empire</cite><span class="year"> (1985)</span></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Автономия против патернализма</strong></td>
+<td style="text-align:left">Одновременное сосуществование полюсов: «анархия жизни» (<em>Green Patches</em>, <em>The End of Eternity</em>) против мягкой диктатуры (<em>I, Robot</em>, <em>Second Foundation</em>)</td>
+<td style="text-align:left">В лекции 1974 г. открытый отказ от власти «интеллектуальной элиты» в пользу разнообразия умов</td>
+<td style="text-align:left">Болезненный компромисс Тревиза: выбор коллективной Галаксии вопреки личному отвращению к сверхорганизму</td>
+<td style="text-align:left"><cite class="work">Green Patches</cite><span class="year"> (1950)</span>, <cite class="work">The End of Eternity</cite><span class="year"> (1955)</span>, <cite class="work">The Future of Humanity</cite><span class="year"> (1974)</span>, <cite class="work">Foundation and Earth</cite><span class="year"> (1986)</span></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Психоистория, власть и «чёрные лебеди»</strong></td>
+<td style="text-align:left">Империи рушатся по законам Гиббона; Мул ломает статистику масс, вынуждая спрятать Второе Основание</td>
+<td style="text-align:left">Пауза в крупной космоопере; переосмысление самой истории как непредсказуемого процесса (скепсис к Тойнби)</td>
+<td style="text-align:left">Попытка «сшить» историю с 20-тысячелетней опекой Дэниела; вопрос о предсказании трендов возвращается даже в «независимой» <em>Nemesis</em></td>
+<td style="text-align:left"><span class="idea">«Психоистория — математика масс против личности»</span>, <span class="idea">«Упадок и возрождение империй»</span>, <cite class="work">Foundation And Empire</cite><span class="year"> (1952)</span>, <cite class="work">Nemesis</cite><span class="year"> (1989)</span></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Технология, знание и риск деградации</strong></td>
+<td style="text-align:left">Предупреждение о застывании ума на «лентах знания» (<em>Profession</em>) и утрате базовых навыков (<em>The Feeling of Power</em>)</td>
+<td style="text-align:left">Пожизненное обучение и сохранение любопытства как условие выживания в XXI веке</td>
+<td style="text-align:left">Тревога перед потерей ответственности — тема, которую прямо подхватывают и оспаривают Аллен (<em>Caliban</em>) и Брин (<em>Foundation's Triumph</em>)</td>
+<td style="text-align:left"><cite class="work">Profession</cite><span class="year"> (1957)</span>, <cite class="work">The Feeling of Power</cite><span class="year"> (1959)</span>, <span class="idea">«Мультивак и делегирование решений машинам»</span>, <cite class="work">Caliban</cite><span class="year"> (1993)</span></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Изоляция, масштаб космоса и инаковость</strong></td>
+<td style="text-align:left">Крытые Города Земли и «стальные пещеры» как метафора страха; звёздная бездна сводит с ума (<em>Nightfall</em>)</td>
+<td style="text-align:left">Нечеловеческий мир триад (<em>The Gods Themselves</em>) и прямая надежда победить глупость</td>
+<td style="text-align:left">Обратная тяга к Земле (<code>earth</code>: 21,5/10k), живые планетарные разумы (Гайя, Эритро) и тень «иного» во взгляде Фаллом</td>
+<td style="text-align:left"><span class="idea">«Закрытые общества Земли и экспансия в космос»</span>, <cite class="work">Nightfall</cite><span class="year"> (1941)</span>, <cite class="work">Caves of Steel</cite><span class="year"> (1953)</span>, <cite class="work">The Gods Themselves</cite><span class="year"> (1972)</span></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Время, энтропия и смысл существования</strong></td>
+<td style="text-align:left">Машинный бог преодолевает тепловую смерть (<em>The Last Question</em>, 1956)</td>
+<td style="text-align:left">Светский гуманизм лекции 1974 г.: «выбор между ничто и практически бесконечностью»</td>
+<td style="text-align:left">Ироническая инверсия вечности: бессмертный разум сам ищет свой конец (<em>The Last Answer</em>, 1980)</td>
+<td style="text-align:left"><cite class="work">The Last Question</cite><span class="year"> (1956)</span>, <cite class="work">The Last Answer</cite><span class="year"> (1980)</span>, <cite class="work">Polish Interview With Isaac Asimov</cite><span class="year"> (1988)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Вероятно, именно поэтому читать Азимова в хронологическом порядке — а потом связывать его идеи в графе Zettelkasten — куда увлекательнее, чем воспринимать его как бронзовый памятник научной фантастике. Его главная ценность не в том, что он предсказал смартфоны или нейросети, и даже не в том, что он сочинил три элегантные фразы о роботах. Она в том, что он оставил нам честную, протянутую на пятьдесят лет карту того, как мыслящий человек снова и снова пытается проложить курс между хаосом свободных людей и ледяным порядком совершенных систем — и на самом краю карты не боится признаться, что враг может оказаться уже среди нас, а шансы, честно говоря, против нас.</p>
+
+    </main>
+  </div>
+
+  <footer class="footer">
+    <span>Построено на основе локального корпусного исследования библиотеки Айзека Азимова</span>
+    <a href="#top">Наверх ↑</a>
+  </footer>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var themeBtn = document.getElementById('themeToggle');
+      var stored = localStorage.getItem('asimov-theme');
+      if (stored === 'dark' || stored === 'light') {
+        root.setAttribute('data-theme', stored);
+      }
+      function syncLabel() {
+        var isDark = root.getAttribute('data-theme') === 'dark' ||
+          (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        themeBtn.textContent = isDark ? '☀ Светлая' : '☾ Тёмная';
+      }
+      syncLabel();
+      themeBtn.addEventListener('click', function () {
+        var isDark = root.getAttribute('data-theme') === 'dark' ||
+          (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+        var next = isDark ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        localStorage.setItem('asimov-theme', next);
+        syncLabel();
+      });
+
+      var tocBtn = document.getElementById('tocToggle');
+      var tocNav = document.getElementById('tocNav');
+      tocBtn.addEventListener('click', function () {
+        var open = tocNav.classList.toggle('open');
+        tocBtn.setAttribute('aria-expanded', String(open));
+      });
+      tocNav.addEventListener('click', function (e) {
+        if (e.target.tagName === 'A' && window.innerWidth <= 980) {
+          tocNav.classList.remove('open');
+          tocBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      var bar = document.getElementById('progressBar');
+      function updateProgress() {
+        var docH = document.documentElement.scrollHeight - window.innerHeight;
+        var pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
+        bar.style.width = pct.toFixed(1) + '%';
+      }
+      window.addEventListener('scroll', updateProgress, { passive: true });
+      updateProgress();
+
+      var links = Array.prototype.slice.call(tocNav.querySelectorAll('a'));
+      var heads = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+      if ('IntersectionObserver' in window && heads.length) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              links.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id); });
+            }
+          });
+        }, { rootMargin: '-15% 0px -70% 0px' });
+        heads.forEach(function (h) { obs.observe(h); });
+      }
+    })();
+  </script>
+</body>
+</html>
