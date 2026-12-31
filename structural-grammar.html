@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Грамматика мышления Айзека Азимова: структурный анализ 157 произведений (1939–2001)</title>
-  <meta name="description" content="Структурный анализ 157 произведений корпуса Айзека Азимова (1939–2001): двухшаговая матрица переходов с пермутационным стресс-тестом, противофаза формы и мысли, парадокс невидимой прозы и сравнение с 26 межавторскими романами.">
+  <meta name="description" content="Структурный анализ 157 произведений корпуса Айзека Азимова (1939–2001): свобода выбора инструмента, противофаза формы и мысли, парадокс невидимой прозы и зеркало 26 межавторских романов.">
   <link rel="canonical" href="https://fraq.github.io/asimov-philosophical-analysis/structural-grammar.html">
   <meta property="og:title" content="Грамматика мышления Айзека Азимова: структурный анализ 157 произведений (1939–2001)">
-  <meta property="og:description" content="От словаря к архитектуре сюжета: метрики формы, закрытый кодебук v1.0-frozen, пермутационный стресс-тест переходов и точный тест Фишера.">
+  <meta property="og:description" content="От словаря к архитектуре сюжета: как устроен творческий метод Азимова и чем он отличается от коммерческих продолжений.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://fraq.github.io/asimov-philosophical-analysis/structural-grammar.html">
   <meta property="og:image" content="https://fraq.github.io/asimov-philosophical-analysis/og-structural.png">
@@ -25,6 +25,7 @@
       <nav class="series-switch" aria-label="Статьи цикла">
         <a href="index.html">Часть 1<span class="switch-sub"> · Эволюция идей</span></a>
         <a href="structural-grammar.html" class="current">Часть 2<span class="switch-sub"> · Грамматика</span></a>
+        <a href="structural-appendix.html">Приложение<span class="switch-sub"> · Методология</span></a>
       </nav>
     </div>
     <div class="topbar-actions">
@@ -38,14 +39,14 @@
     <h1>Грамматика мышления Айзека Азимова: структурный анализ 157 произведений (1939–2001)</h1>
     <p class="hero-meta">
       <span>Корпус v1.1: 157 уникальных произведений (0 дублей TF-IDF &gt; 0,85)</span>
-      <span>Метод: форма A2 + закрытый кодебук v1.0-frozen + пермутационный стресс-тест</span>
-      <span>~25 мин чтения</span>
+      <span>Метод: метрики формы + закрытая сюжетная анкета (детали — в Приложении)</span>
+      <span>~18 мин чтения</span>
     </p>
     <div class="hero-stats" aria-label="Ключевые параметры корпуса">
       <div class="stat-card"><span class="stat-value">157</span><span class="stat-label">уникальных произведений</span></div>
-      <div class="stat-card"><span class="stat-value">5,09 млн</span><span class="stat-label">слов полного контекста</span></div>
-      <div class="stat-card"><span class="stat-value">−8,1 / +33,4</span><span class="stat-label">ΔU входа P→R (N=19), п.п.</span></div>
-      <div class="stat-card"><span class="stat-value">0 / 48</span><span class="stat-label">краевых искажений внимания</span></div>
+      <div class="stat-card"><span class="stat-value">104 → 79</span><span class="stat-label">аскеза словаря (MTLD)</span></div>
+      <div class="stat-card"><span class="stat-value">14% → 42%</span><span class="stat-label">смена порядка в 80-е (×3)</span></div>
+      <div class="stat-card"><span class="stat-value">0% / 26,9%</span><span class="stat-label">подвешенных финалов</span></div>
     </div>
   </section>
 
@@ -54,324 +55,123 @@
       <p class="toc-title">Содержание</p>
       <ol>
         <li><a href="#section-1">1. От словаря к архитектуре: как починить корпус и победить эффект Симпсона</a></li>
-<li><a href="#section-2">2. Как измерить структуру текста и не обмануть себя</a></li>
-<li><a href="#section-3">3. Грамматика мышления Азимова: двухшаговая матрица переходов и стресс-тест асимметрии</a></li>
+<li><a href="#section-2">2. Двухступенчатый рентген сюжета</a></li>
+<li><a href="#section-3">3. Как Азимов строит сюжет — и чем его метод отличается от франшизы</a></li>
 <li><a href="#section-4">4. Противофаза формы и мысли: полувековая эволюция (1939–1995)</a></li>
-<li><a href="#section-5">5. Ядро формулы, структурные бунтари и парадокс «невидимой прозы»</a></li>
-<li><a href="#section-6">6. Структурное зеркало эпигонов: реквизит вместо движка</a></li>
-<li><a href="#section-7">7. Границы прибора и новая карта чтения Азимова</a></li>
+<li><a href="#section-5">5. Ядро, бунтари и парадокс «невидимой прозы»</a></li>
+<li><a href="#section-6">6. Зеркало продолжателей: реквизит вместо движка</a></li>
+<li><a href="#section-7">7. Чего не видит схема — и зачем теперь перечитывать Азимова</a></li>
       </ol>
     </nav>
 
     <main class="article">
       <h2 id="section-1">1. От словаря к архитектуре: как починить корпус и победить эффект Симпсона</h2>
-<p>Частотный анализ словаря, на котором держалась <a href="index.html">первая часть этого исследования</a>, отлично схватывает смену декораций и тем — двукратный рост этического кластера <code>humanity_ethics</code>, пятикратный подъём слова <code>human</code>, возвращение к имени Гайи в 1980-е, лавину гаджетов у продолжателей. Но у словаря есть неустранимая слепота: он не различает, <em>как</em> устроен конфликт. Два текста с одинаковой плотностью слов <code>robot</code>, <code>law</code> и <code>human</code> могут быть устроены противоположно: в одном логический парадокс вскрывается через спрятанное допущение, в другом — преступник обезвреживается погоней и бластером, а в третьем — робот добровольно принимает смертность. Чтобы увидеть не словарь, а <strong>механику азимовской мысли</strong>, пришлось спуститься на уровень формы и сюжетной грамматики — и сначала вылечить сам корпус.</p>
-<p>В первой итерации 1940-е годы выглядели пустыней: всего <strong>6 рассказов</strong> в сольном каноне, потому что классические вещи про роботов и ранняя журнальная проза лежали запертыми внутри сборников <cite class="work">I, Robot</cite><span class="year"> (1950)</span> и <cite class="work">The Early Asimov - Volume 01</cite><span class="year"> (1972)</span>. Вдобавок прямое сравнение «всего Азимова» с 26 межавторскими романами таило классический <strong><button aria-expanded="false" class="glossary-term" data-term="simpson_paradox" type="button">эффект Симпсона</button></strong>: когда в одной корзине лежат рассказы на шесть тысяч слов и толстые романы на девяносто тысяч, более бедный граф персонажей и высокая плотность диалогов у автора могут оказаться не стилем, а банальной разницей объёма.</p>
-<p>Корпусная гигиена (реестр корпуса версии <code>1.1</code>) пересобрала библиотеку в <strong>201 запись</strong>, из которых отобраны <strong>157 уникальных произведений</strong> для первичного анализа (<strong>5 085 089 слов</strong> очищенного текста; <strong>0 пар</strong> с <button aria-expanded="false" class="glossary-term" data-term="tfidf_cosine" type="button">косинусным сходством TF-IDF</button> выше <code>0,85</code>):</p>
-<ul>
-<li>Из трёх базовых непересекающихся сборников распакованы <strong>34 недостающих уникальных текста</strong>: 7 рассказов из <cite class="work">I, Robot</cite><span class="year"> (1950)</span>, 25 ранних вещей из <cite class="work">The Early Asimov - Volume 01</cite><span class="year"> (1972)</span>, а также повесть <em>The Martian Way</em> и рассказ <em>The Deep</em> (<code>7 292</code> слова) из сборника <cite class="work">The Martian Way and Other Stories</cite><span class="year"> (1955)</span>. В результате 1939–1949 годы выросли с 6 до <strong>34 произведений</strong> (33 рассказа и 1 повесть).</li>
-<li>Весь основной слой <code>canon_core</code> составил <strong>131 произведение</strong> (<strong>124 сольных</strong> текста Азимова — 19 романов, 11 повестей, 94 рассказа — и <strong>7 соавторств</strong>), а контрольная группа <code>shared_universe</code> — <strong>26 межавторских романов</strong>.</li>
-<li>Попутно аудит поймал три архивные ловушки, способные тихо отравить хронологию: файл, подписанный как повесть <em>The Ugly Little Boy</em> 1958 года, оказался полным романом Роберта Силверберга и Азимова 1992 года (<code>108 192</code> слова, <cite class="work">The Ugly Little Boy</cite><span class="year"> (роман, 1992)</span>); EPUB-файл «повести» <em>The Martian Way</em> 1952 года содержал весь сборник 1955 года; а рассказ <em>Cleon the Emperor</em> (1992) целиком входил третьей частью в <cite class="work">Forward the Foundation</cite><span class="year"> (1993)</span>.</li>
-</ul>
-<p>Самый показательный урок гигиены дали <strong>мемуарные послесловия 1972 года</strong> в сборнике <cite class="work">The Early Asimov - Volume 01</cite><span class="year"> (1972)</span>. Азимов сопровождал каждый ранний рассказ подробным автобиографическим комментарием — и если не обрезать этот хвост строго по маркеру <code>THE END</code>, публицистика тридцатилетней давности ломает и форму текста, и правило запрета анахронизмов. В короткой шутке <cite class="work">Time Pussy</cite><span class="year"> (1942)</span> послесловие 1972 года (<code>3 115</code> слов о псевдониме George E. Dale, Джоне Кэмпбелле, Спрэге де Кампе, Роберте Хайнлайне и серии о Поле Френче) оказалось почти <strong>втрое длиннее самого рассказа</strong> (<code>1 078</code> слов): оно обрушивало долю диалога с <strong><code>68,5%</code> до <code>22,0%</code></strong>, снижало лексическое разнообразие <button aria-expanded="false" class="glossary-term" data-term="mtld" type="button">MTLD</button> с <strong><code>92,5</code> до <code>80,1</code></strong> и раздувало граф персонажей с <strong>одного узла (<code>Mac</code>) до семи</strong>, во главе с <code>Campbell</code>, <code>Camp</code> и <code>Robert Heinlein</code>. В повести <cite class="work">Mother Earth</cite><span class="year"> (1949)</span> <code>1 635</code>-словный хвост начинался прямым <button aria-expanded="false" class="glossary-term" data-term="retcon_anti_retcon" type="button">реткон-спойлером</button> (<em>«явные предвестия романов "Стальные пещеры" и "Обнажённое солнце", которые я напишу в 1950-е»</em> / <em>"seems to show clear premonitions of the novels Caves of Steel and The Naked Sun, which I was to write in the 1950s"</em>); обрезка уменьшила объём с <code>16 188</code> до <code>14 555</code> слов, убрала лишние узлы графа (<code>23 → 16</code>) и подняла MTLD с <code>88,4</code> до <code>90,3</code>. В среднем по всем 33 сольным рассказам 1940-х чистка подняла MTLD с <code>102,6</code> до <strong><code>104,3</code></strong>.</p>
-<p>Лишь после этого имеет смысл проверять формальные метрики слоя A2 — строго <strong>романы против романов</strong>, при равном формате:</p>
+<p>Частотный анализ словаря, на котором держалась <a href="index.html">первая часть этого исследования</a>, хорошо схватывает смену декораций и тем — двукратный рост этической лексики, пятикратный подъём слова <em>human</em>, возвращение к имени Гайи в 1980-е, лавину гаджетов у продолжателей. Но у словаря есть неустранимая слепота: он не различает, <em>как</em> устроен конфликт. Два текста с одинаковой плотностью слов «робот», «закон» и «человек» могут работать противоположно: в одном логический парадокс вскрывается через спрятанное допущение, в другом — преступник обезвреживается погоней и бластером, а в третьем — робот добровольно принимает смертность. Чтобы увидеть не словарь, а <strong>механику азимовской мысли</strong>, пришлось спуститься на уровень формы и сюжетной грамматики — и сначала вылечить сам корпус.</p>
+<p>В первом проходе 1940-е годы выглядели пустыней: всего <strong>6 рассказов</strong>, потому что классические вещи о роботах и ранняя журнальная проза лежали запертыми внутри сборников <cite class="work">I, Robot</cite><span class="year"> (1950)</span> и <cite class="work">The Early Asimov - Volume 01</cite><span class="year"> (1972)</span>. Вдобавок прямое сравнение «всего Азимова» с 26 межавторскими романами таило классический <strong><button aria-expanded="false" class="glossary-term" data-term="simpson_paradox" type="button">эффект Симпсона</button></strong>: когда в одной корзине лежат рассказы на шесть тысяч слов и толстые романы на девяносто тысяч, бедный граф персонажей и высокая доля диалогов могут оказаться не стилем, а разницей объёма.</p>
+<p>После распаковки трёх базовых сборников и очистки дублей в основном корпусе оказалось <strong>157 уникальных произведений</strong> (<strong>5,09 млн слов</strong> очищенного текста; <strong>131</strong> работа Азимова — <code>124</code> сольных и <code>7</code> соавторских — и <strong>26</strong> межавторских романов). Раннее десятилетие выросло с 6 до <strong>34 текстов</strong>. Попутно отсеялись архивные ловушки и — самый яркий урок гигиены — <strong>мемуарные послесловия 1972 года</strong> в <cite class="work">The Early Asimov - Volume 01</cite><span class="year"> (1972)</span>. В короткой шутке <cite class="work">Time Pussy</cite><span class="year"> (1942)</span> автобиографический хвост о Джоне Кэмпбелле, Спрэге де Кампе и Роберте Хайнлайне оказался почти <strong>втрое длиннее самого рассказа</strong> (<code>3 115</code> слов против <code>1 078</code>). Если не отрезать его, доля диалога обрушивается с <strong><code>68,5%</code> до <code>22,0%</code></strong>, а граф персонажей раздувается с одного узла (<code>Mac</code>) до семи реальных знакомых автора.</p>
+<p>Лишь после такой уборки имеет смысл сравнивать форму <strong>романов против романов</strong>:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th style="text-align:left">Группа текстов</th>
 <th style="text-align:center">N</th>
-<th style="text-align:center">Ср. объём (слов)</th>
-<th style="text-align:center">Диалог (среднее)</th>
+<th style="text-align:center">Диалог</th>
 <th style="text-align:center">Мед. реплика (слов)</th>
-<th style="text-align:center">MTLD (среднее)</th>
-<th style="text-align:center">Ср. предл. (слов)</th>
-<th style="text-align:center">Узлы графа</th>
-<th style="text-align:center">Централ.</th>
-<th style="text-align:center"><button aria-expanded="false" class="glossary-term" data-term="betweenness_centrality" type="button">Betweenness</button></th>
+<th style="text-align:center">Богатство словаря (<button aria-expanded="false" class="glossary-term" data-term="mtld" type="button">MTLD</button>)</th>
+<th style="text-align:center"><button aria-expanded="false" class="glossary-term" data-term="graph_centralization" type="button">Централизация графа</button></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong><code>canon_solo</code> novels</strong></td>
+<td style="text-align:left"><strong>Сольные романы Азимова</strong></td>
 <td style="text-align:center"><strong>19</strong></td>
-<td style="text-align:center">98 139</td>
 <td style="text-align:center"><strong>46,4%</strong></td>
 <td style="text-align:center"><strong>9,0</strong></td>
 <td style="text-align:center"><strong>86,1</strong></td>
-<td style="text-align:center">11,7</td>
-<td style="text-align:center">36,3</td>
 <td style="text-align:center"><strong>0,482</strong></td>
-<td style="text-align:center"><strong>0,130</strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>shared_universe</code> novels</strong></td>
+<td style="text-align:left"><strong>Межавторские романы</strong></td>
 <td style="text-align:center"><strong>26</strong></td>
-<td style="text-align:center">75 624</td>
 <td style="text-align:center"><strong>39,6%</strong></td>
 <td style="text-align:center"><strong>7,8</strong></td>
 <td style="text-align:center"><strong>105,3</strong></td>
-<td style="text-align:center">11,7</td>
-<td style="text-align:center">32,3</td>
 <td style="text-align:center"><strong>0,393</strong></td>
-<td style="text-align:center"><strong>0,080</strong></td>
-</tr>
-<tr>
-<td style="text-align:left"><code>coauthored</code> (все форматы)</td>
-<td style="text-align:center">7</td>
-<td style="text-align:center">55 573</td>
-<td style="text-align:center">45,2%</td>
-<td style="text-align:center">7,1</td>
-<td style="text-align:center">94,5</td>
-<td style="text-align:center">11,6</td>
-<td style="text-align:center">26,6</td>
-<td style="text-align:center">0,378</td>
-<td style="text-align:center">0,097</td>
-</tr>
-<tr>
-<td style="text-align:left"><code>canon_core</code> (все форматы)</td>
-<td style="text-align:center">131</td>
-<td style="text-align:center">23 830</td>
-<td style="text-align:center">44,6%</td>
-<td style="text-align:center">8,5</td>
-<td style="text-align:center">92,7</td>
-<td style="text-align:center">11,6</td>
-<td style="text-align:center">14,5</td>
-<td style="text-align:center">0,267</td>
-<td style="text-align:center">0,098</td>
 </tr>
 </tbody>
 </table></div>
-<p>Эффект Симпсона повержен: при сопоставимой длине предложения (<code>11,7</code> слова у обеих групп!) и меньшем среднем объёме романов у продолжателей (<code>75,6</code> против <code>98,1</code> тыс. слов) разрыв остаётся резким по каждой оси стиля. Сольные романы Азимова <strong>на <code>6,8</code> процентного пункта диалоговее</strong> (<code>46,4%</code>, медиана <code>45,7%</code> против <code>39,6%</code>, медиана <code>38,9%</code>), держат <strong>более длинную реплику</strong> (<code>9,0</code> против <code>7,8</code> слова — у Азимова герои спорят абзацами, а не обмениваются репликами на бегу), написаны <strong>более аскетичным словарём</strong> (MTLD <strong><code>86,1</code> против <code>105,3</code></strong> — минус <code>19,2</code> пункта, то есть почти на пятую часть меньше лексической пестроты) и собираются вокруг <strong>значительно более централизованного узла</strong> (<button aria-expanded="false" class="glossary-term" data-term="graph_centralization" type="button">централизация степени</button> <code>0,482</code> против <code>0,393</code>; максимальная центральность по посредничеству <code>0,130</code> против <code>0,080</code>). Космос Азимова даже на уровне графа совместного появления устроен как сцена, сходящаяся к одному уму — детективу, учёному или арбитру.</p>
+<p>При совершенно одинаковой средней длине предложения (<code>11,7</code> слова у обеих групп!) разрыв держится по каждой оси стиля. Сольные романы Азимова <strong>на 6,8 пункта диалоговее</strong>, держат <strong>более длинную реплику</strong> (у него спорят абзацами, а не обмениваются фразами на бегу), написаны <strong>более аскетичным словарём</strong> (почти на пятую часть меньше лексической пестроты) и собираются вокруг <strong>одного центрального ума</strong> — детектива, учёного или арбитра.</p>
+<p><em>Подробный манифест распаковки, все 3 архивные аномалии, цифры по Mother Earth и полная таблица метрик формы вынесены в <a href="structural-appendix.html#section-1">Методологическое приложение (§1–2)</a>.</em></p>
 <hr/>
-<h2 id="section-2">2. Как измерить структуру текста и не обмануть себя</h2>
-<p>Если отдать 157 книг языковой модели с открытым вопросом «выдели главные идеи», результат заранее известен: она перескажет википедийные штампы о Трёх законах и психоистории, размоет теги в необозримый зоопарк и неизбежно втянет Нулевой закон 1985 года в рассказы 1941-го. Чтобы превратить модель из эссеиста-импровизатора в измерительный прибор, в исследовательском протоколе разведены два слоя измерения и введён двухфазный регламент кодирования.</p>
+<h2 id="section-2">2. Двухступенчатый рентген сюжета</h2>
+<p>Если просто попросить языковую модель «выделить главные идеи» в 157 книгах, она предсказуемо перескажет википедийные штампы о Трёх законах и неизбежно занесёт Нулевой закон 1985 года в рассказы 1941-го. Чтобы превратить её в аккуратный измерительный прибор, разбор развели на два шага.</p>
+<p>Первый шаг — <strong>чисто механический подсчёт</strong> без языковых моделей: доля прямой речи, длина реплик и предложений, устойчивое к объёму богатство словаря (<button aria-expanded="false" class="glossary-term" data-term="mtld" type="button">MTLD</button>) и графы совместного появления персонажей. Второй шаг — <strong>закрытая сюжетная анкета</strong>, собранная по мотивам классической нарратологии (<button aria-expanded="false" class="glossary-term" data-term="actantial_model" type="button">актантная модель</button> Греймаса, функции сюжета Барта и Проппа, точка зрения Женетта). Для каждого произведения фиксируются семь характеристик — роль героя, природа оппонента, тип задачи, способ её решения, исход для системы, режим подачи информации и масштаб сцены — плюс до трёх бинарных ценностных осей.</p>
+<p>Чтобы прибор не фантазировал, в него встроили три предохранителя:</p>
 <ul>
-<li><strong>Слой A2 (детерминированный Python, без LLM):</strong> всё, что считается механически — доля прямой речи, длина реплик и предложений, устойчивое к объёму лексическое разнообразие <button aria-expanded="false" class="glossary-term" data-term="mtld" type="button">MTLD</button>, децильные профили и графы персонажей (<code>networkx</code>) со склейкой алиасов.</li>
-<li><strong>Слой A3 (закрытый кодебук версии <code>1.0-frozen</code>):</strong> индуктивно собранная на стратифицированном пилоте (<code>16</code> основных текстов + <code>2</code> жанровых стресс-теста — сатира <cite class="work">The Feeling of Power</cite><span class="year"> (1959)</span> и юношеская космоопера <cite class="work">Lucky Starr and the Pirates of the Asteroids</cite><span class="year"> (1953)</span>) нарратологическая схема на трёх опорах. От <button aria-expanded="false" class="glossary-term" data-term="actantial_model" type="button">актантной модели</button> А. Греймаса взяты функциональная роль субъекта (<code>subject_role</code>), природа препятствия (<code>opponent_nature</code>) и системный исход (<code>system_outcome</code>); от нарратологии Р. Барта и В. Проппа — рамка проблемы (<code>problem_frame</code>) и механизм разрешения (<code>resolution_mechanism</code>); от Ж. Женетта — режим доступа к информации (<code>focalization</code>) и геометрия сцены (<code>spatial_topology</code>). Сверху добавлен семиотический слой из <strong>11 <button aria-expanded="false" class="glossary-term" data-term="binary_oppositions" type="button">бинарных оппозиций</button></strong> (<code>binary_axes</code>, от 0 до 3 на текст) с пятью нормативными позициями (<code>affirms_a</code>, <code>affirms_b</code>, <code>synthesis</code>, <code>subverts_both</code>, <code>unresolved</code>).</li>
+<li><strong>Дословная опора:</strong> каждое решение обязано ссылаться на конкретную сцену или цитату из текста.</li>
+<li><strong>Запрет на ретконы (<button aria-expanded="false" class="glossary-term" data-term="retcon_anti_retcon" type="button">Anti-Retcon</button>):</strong> кодировать можно только то, что есть внутри самой книги, без оглядки на поздние романы.</li>
+<li><strong>Право на пустой ответ:</strong> лёгким головоломкам и приключениям вроде <cite class="work">Runaround</cite><span class="year"> (1942)</span> или <cite class="work">David Starr, Space Ranger</cite><span class="year"> (1952)</span> запрещено приписывать «великую философскую дилемму». В результате <strong><code>39,7%</code> (<code>52/131</code>)</strong> работ Азимова честно остались без ценностных осей.</li>
 </ul>
-<p>Для каждого кода прописаны жёсткие критерии включения и исключения (<code>inclusion</code>/<code>exclusion</code>), <strong>запрет на <button aria-expanded="false" class="glossary-term" data-term="retcon_anti_retcon" type="button">ретроактивный перенос</button></strong> (правило Anti-Retcon: кодировать исключительно то, что есть внутри данного текста) и <strong>обязательное заземление</strong> (<code>evidence</code> с конкретным эпизодом или цитатой на каждом решении). Пустой массив осей <code>[]</code> был не ошибкой, а сознательным предохранителем: лёгким головоломкам и чистым приключениям вроде <cite class="work">Runaround</cite><span class="year"> (1942)</span> или <cite class="work">David Starr, Space Ranger</cite><span class="year"> (1952)</span> запрещено насильно приписывать «великую философскую дилемму». В результате <strong><code>39,7%</code> (<code>52/131</code>)</strong> работ в <code>canon_core</code> и <strong><code>33,8%</code> (<code>53/157</code>)</strong> во всём корпусе честно получили <code>[]</code>.</p>
-<p>Прежде чем запускать массовый прогон, прибор прошёл <strong>две независимые проверки надёжности</strong>. Первая — слепая двойная калибровка на 18 пилотных текстах с каноническим и перемешанным порядком кодов в промпте:</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th style="text-align:left">Категориальное поле</th>
-<th style="text-align:center">Совпадение (%)</th>
-<th style="text-align:center"><button aria-expanded="false" class="glossary-term" data-term="cohens_kappa" type="button">κ Коэна</button></th>
-<th style="text-align:center">Макс. доля одного кода</th>
-<th style="text-align:center">Статус</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left"><code>subject_role</code></td>
-<td style="text-align:center"><strong>100,0%</strong></td>
-<td style="text-align:center"><strong>1,000</strong></td>
-<td style="text-align:center">27,8%</td>
-<td style="text-align:center">OK</td>
-</tr>
-<tr>
-<td style="text-align:left"><code>focalization</code></td>
-<td style="text-align:center"><strong>100,0%</strong></td>
-<td style="text-align:center"><strong>1,000</strong></td>
-<td style="text-align:center">38,9%</td>
-<td style="text-align:center">OK</td>
-</tr>
-<tr>
-<td style="text-align:left"><code>spatial_topology</code></td>
-<td style="text-align:center"><strong>100,0%</strong></td>
-<td style="text-align:center"><strong>1,000</strong></td>
-<td style="text-align:center">50,0%</td>
-<td style="text-align:center">OK</td>
-</tr>
-<tr>
-<td style="text-align:left"><code>opponent_nature</code></td>
-<td style="text-align:center"><strong>94,4%</strong></td>
-<td style="text-align:center"><strong>0,936</strong></td>
-<td style="text-align:center">19,4%</td>
-<td style="text-align:center">OK</td>
-</tr>
-<tr>
-<td style="text-align:left"><code>problem_frame</code></td>
-<td style="text-align:center"><strong>94,4%</strong></td>
-<td style="text-align:center"><strong>0,928</strong></td>
-<td style="text-align:center">41,7%</td>
-<td style="text-align:center">OK</td>
-</tr>
-<tr>
-<td style="text-align:left"><code>system_outcome</code></td>
-<td style="text-align:center"><strong>88,9%</strong></td>
-<td style="text-align:center"><strong>0,860</strong></td>
-<td style="text-align:center">30,6%</td>
-<td style="text-align:center">OK</td>
-</tr>
-<tr>
-<td style="text-align:left"><code>resolution_mechanism</code></td>
-<td style="text-align:center"><strong>83,3%</strong></td>
-<td style="text-align:center"><strong>0,801</strong></td>
-<td style="text-align:center">33,3%</td>
-<td style="text-align:center">OK</td>
-</tr>
-</tbody>
-</table></div>
-<p>По бинарным осям средний <button aria-expanded="false" class="glossary-term" data-term="jaccard_index" type="button">индекс Jaccard</button> составил <strong><code>0,937</code></strong>, совпадение позиций <code>text_stance</code> на общих осях — <strong><code>86,2%</code> (<code>25/29</code>)</strong>, ни один код не превысил порог размытости <code>60%</code>. Все 7 единичных расхождений свелись к трём пограничным случаям, которые и были закреплены хирургическими правилами перед заморозкой <code>v1.0-frozen</code>: (1) <code>text_stance</code> кодирует <em>нормативную</em> позицию текста, а не физическую победу хаоса или безумия (закрывает спор на <cite class="work">Nightfall</cite><span class="year"> (1941)</span>); (2) в <code>resolution_mechanism</code> операционный механизм (<code>rule_override_or_redefinition</code> или <code>hidden_premise_exposure</code>) имеет приоритет над личной эмоциональной ценой (закрывает <cite class="work">Robots And Empire</cite><span class="year"> (1985)</span> и <cite class="work">Foundation and Earth</cite><span class="year"> (1986)</span>); (3) строго разведены <code>rule_patched</code> (патч аксиом внутри живой системы), <code>order_superseded</code> (смена политического порядка) и <code>norm_restored</code> (технический обход при неизменных институтах, как в <cite class="work">The Gods Themselves</cite><span class="year"> (1972)</span>).</p>
-<p>Вторая проверка коснулась самого чтения <strong>длинных романов</strong>. Чтобы исключить усечение текста на входе и потерю финальных глав — риск, который выявился ещё при тестовом запуске на <cite class="work">Lucky Starr and the Pirates of the Asteroids</cite><span class="year"> (1953)</span> — от нарезок и выдержек отказались полностью: все крупные романы (вплоть до <code>148 930</code> слов в <cite class="work">Foundation's Fear</cite><span class="year"> (1997)</span>) без потерь, с контролем целостности по SHA-256, передавались полным текстом в единый проход модели. Весь корпус <strong><code>157/157</code></strong> прошёл на единой откалиброванной модели <code>flash</code> (<code>0</code> ошибок схемы, <code>0</code> пустых обоснований, <code>0</code> кодов выше <code>60%</code>; максимум в каноне — возврат к норме <code>57,3%</code>).</p>
-<p>Чтобы убедиться, что длинное контекстное окно не «забывает» середину книг (эффект <em><button aria-expanded="false" class="glossary-term" data-term="lost_in_the_middle" type="button">lost in the middle</button></em>), выполнен <strong>децильный тест внимания</strong> (<code>attention_coverage</code>): по всем <strong>48 романам</strong> (<code>&gt; 45 000</code> слов) из текстов <code>field_evidence</code> и <code>binary_axes[].evidence</code> извлекались локализованные опоры (дословные цитаты, явные номера глав/частей и имена/термины, встречающиеся не более чем в 6 децилях из 10) и отмечались их позиции:</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th style="text-align:left">Дециль текста</th>
-<th style="text-align:center">1</th>
-<th style="text-align:center">2</th>
-<th style="text-align:center">3</th>
-<th style="text-align:center">4</th>
-<th style="text-align:center">5</th>
-<th style="text-align:center">6</th>
-<th style="text-align:center">7</th>
-<th style="text-align:center">8</th>
-<th style="text-align:center">9</th>
-<th style="text-align:center">10</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left">Число попаданий</td>
-<td style="text-align:center">275</td>
-<td style="text-align:center">201</td>
-<td style="text-align:center">199</td>
-<td style="text-align:center">180</td>
-<td style="text-align:center">190</td>
-<td style="text-align:center">153</td>
-<td style="text-align:center">209</td>
-<td style="text-align:center">196</td>
-<td style="text-align:center">241</td>
-<td style="text-align:center">394</td>
-</tr>
-<tr>
-<td style="text-align:left">Доля (%)</td>
-<td style="text-align:center"><strong>12,3%</strong></td>
-<td style="text-align:center">9,0%</td>
-<td style="text-align:center">8,9%</td>
-<td style="text-align:center">8,0%</td>
-<td style="text-align:center">8,5%</td>
-<td style="text-align:center">6,8%</td>
-<td style="text-align:center">9,3%</td>
-<td style="text-align:center">8,8%</td>
-<td style="text-align:center">10,8%</td>
-<td style="text-align:center"><strong>17,6%</strong></td>
-</tr>
-</tbody>
-</table></div>
-<p>Опасения не подтвердились: <strong>ни один из 48 романов (<code>0/48</code>)</strong> не получил ни жёсткого флага <code>attention_edge_bias</code> (<code>≥ 80%</code> опор в децилях 1 и 10), ни мягкого <code>soft_edge_bias</code> (<code>≥ 80%</code> в децилях 1, 2, 9 и 10). Строгие края <code>{1, 10}</code> дали <strong><code>29,9%</code></strong> (ожидаемый подъём в 10-м дециле создают <code>outcome_evidence</code> и развязки), а <strong>середина текста (децили 3–8) обеспечила <code>50,4%</code> всех опор</strong> — в среднем <strong><code>5,69</code> из <code>6</code></strong> средних децилей покрыты на каждом романе. Даже все четыре уязвимых <button aria-expanded="false" class="glossary-term" data-term="fixup_novel" type="button">романа-фиксапа</button> с несколькими самостоятельными повестями под одной обложкой — <cite class="work">Foundation</cite><span class="year"> (1951)</span> (<code>27,8%</code> на краях), <cite class="work">Foundation And Empire</cite><span class="year"> (1952)</span> (<code>17,5%</code>), <cite class="work">Second Foundation</cite><span class="year"> (1953)</span> (<code>38,2%</code>) и <cite class="work">Forward the Foundation</cite><span class="year"> (1993)</span> (<code>29,6%</code>) — покрыли <strong>все <code>6/6</code> средних децилей</strong>.</p>
+<p>Все <strong>157 произведений</strong> — включая крупнейшие романы конца века — читались полным текстом без нарезок. Проверка показала, что модель не «забывает» середину книг: <strong>более половины (<code>50,4%</code>)</strong> опорных цитат и фактов в 48 длинных романах приходится именно на средние главы, и ни один роман не перекошен на начало и финал. Слепое перекодирование контрольной выборки более мощной моделью подтвердило <strong>стопроцентное совпадение на 6 из 7 полей</strong>, включая способ решения и системный исход — на них и держится следующая глава.</p>
+<p><em>Полная таблица двойной калибровки, правила заморозки анкеты, децильное распределение внимания, межмодельная сверка и проверка маркеров вселенной собраны в <a href="structural-appendix.html#section-3">Методологическом приложении (§3 и §5)</a>.</em></p>
 <hr/>
-<h2 id="section-3">3. Грамматика мышления Азимова: двухшаговая матрица переходов и стресс-тест асимметрии</h2>
-<p>Интуитивная гипотеза о «формуле Азимова» звучит просто: писатель якобы воспроизводит одну и ту же жёсткую цепочку <em>«рациональная система → противоречие → вскрытие скрытой предпосылки → возврат к порядку»</em>. Замороженная схема A3 позволяет проверить эту гипотезу не метафорой, а <strong>двухшаговой матрицей условных переходов</strong>: <code>problem_frame → resolution_mechanism</code> (вход <code>P→R</code>) и <code>resolution_mechanism → system_outcome</code> (выход <code>R→O</code>). <button aria-expanded="false" class="glossary-term" data-term="shannon_entropy" type="button">Условная энтропия Шеннона</button> <span class="math">H(Y | X)</span> (в битах) и сырое снижение неопределённости <span class="math">U<sub>obs</sub> = (H(Y) − H(Y | X)) / H(Y)</span> измеряют тесноту связи — однако на малых разреженных таблицах (<span class="math">N = 8, 9, 19</span>) эти величины страдают известным смещением: даже случайная независимая перестановка целевой колонки порождает низкую энтропию просто из-за одиночных ячеек.</p>
-<p>Чтобы отделить реальную закономерность от шума разреженности, поверх готовых данных выполнен <button aria-expanded="false" class="glossary-term" data-term="permutation_test" type="button">пермутационный стресс-тест</button> (<code>10 000</code> случайных перестановок целевой колонки при сохранении маргинальных частот). Его главный показатель — <strong>скорректированное снижение неопределённости</strong> <span class="math">ΔU = U<sub>obs</sub> − U<sub>null</sub></span> (в процентных пунктах сверх нулевого шума) и односторонний эмпирический <em><button aria-expanded="false" class="glossary-term" data-term="p_value" type="button">p-value</button></em>:</p>
+<h2 id="section-3">3. Как Азимов строит сюжет — и чем его метод отличается от франшизы</h2>
+<p>Привычный миф о «формуле Азимова» прост: будто он из книги в книгу повторяет один и тот же жёсткий маршрут от проблемы к решению и финалу. На живых романах видно нечто куда интереснее — <strong>метод Азимова и метод коммерческой франшизы устроены зеркально.</strong></p>
+<h3>Вход: свобода выбора инструмента против рефлекса</h3>
+<p>Возьмём четыре сольных романа Азимова с <strong>одной и той же завязкой</strong> — масштабным системным кризисом — и посмотрим, какой инструмент выбирает автор:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th style="text-align:left">Срез корпуса</th>
-<th style="text-align:center">N</th>
-<th style="text-align:center"><em>H</em>(Res | Prob)</th>
-<th style="text-align:center"><span class="math">U<sub>obs</sub></span> / <span class="math">ΔU</span> (<code>P→R</code>)</th>
-<th style="text-align:center"><em>p</em> (<code>P→R</code>)</th>
-<th style="text-align:center"><em>H</em>(Out | Res)</th>
-<th style="text-align:center"><span class="math">U<sub>obs</sub></span> / <span class="math">ΔU</span> (<code>R→O</code>)</th>
-<th style="text-align:center"><em>p</em> (<code>R→O</code>)</th>
+<th style="text-align:left">Роман</th>
+<th style="text-align:center">Год</th>
+<th style="text-align:left">Общая завязка</th>
+<th style="text-align:left">Выбранный инструмент</th>
+<th style="text-align:left">Итог для системы</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong><code>canon_solo</code> (все форматы)</strong></td>
-<td style="text-align:center"><strong>124</strong></td>
-<td style="text-align:center">1,668</td>
-<td style="text-align:center">26,2% / <strong>+12,2 п.п.</strong></td>
-<td style="text-align:center"><strong>0,0001</strong></td>
-<td style="text-align:center">1,192</td>
-<td style="text-align:center">34,4% / <strong>+22,1 п.п.</strong></td>
-<td style="text-align:center"><strong>0,0001</strong></td>
+<td style="text-align:left"><cite class="work">Foundation</cite><span class="year"> (1951)</span></td>
+<td style="text-align:center">1951</td>
+<td style="text-align:left">Системный кризис</td>
+<td style="text-align:left">Асимметричный торговый и политический рычаг</td>
+<td style="text-align:left">Смена порядка</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>canon_solo</code> novels</strong></td>
-<td style="text-align:center"><strong>19</strong></td>
-<td style="text-align:center"><strong>1,610</strong></td>
-<td style="text-align:center">16,5% / <strong>−8,1 п.п.</strong></td>
-<td style="text-align:center">0,8402</td>
-<td style="text-align:center"><strong>0,786</strong></td>
-<td style="text-align:center">46,4% / <strong>+13,0 п.п.</strong></td>
-<td style="text-align:center">0,1213</td>
+<td style="text-align:left"><cite class="work">The End of Eternity</cite><span class="year"> (1955)</span></td>
+<td style="text-align:center">1955</td>
+<td style="text-align:left">Системный кризис</td>
+<td style="text-align:left">Демонтаж самой управляющей машины</td>
+<td style="text-align:left">Контроль разрушен</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong><code>shared_universe</code> novels</strong></td>
-<td style="text-align:center"><strong>26</strong></td>
-<td style="text-align:center"><strong>0,914</strong></td>
-<td style="text-align:center">54,4% / <strong>+35,2 п.п.</strong></td>
-<td style="text-align:center"><strong>0,0001</strong></td>
-<td style="text-align:center"><strong>1,299</strong></td>
-<td style="text-align:center">31,2% / <strong>+11,0 п.п.</strong></td>
-<td style="text-align:center">0,0595</td>
+<td style="text-align:left"><cite class="work">The Gods Themselves</cite><span class="year"> (1972)</span></td>
+<td style="text-align:center">1972</td>
+<td style="text-align:left">Системный кризис</td>
+<td style="text-align:left">Технологический обход без исправления глупости людей</td>
+<td style="text-align:left">Возврат нормы</td>
 </tr>
 <tr>
-<td style="text-align:left"><code>canon_solo</code> novels · 1950–1959</td>
-<td style="text-align:center">9</td>
-<td style="text-align:center">1,295</td>
-<td style="text-align:center">10,5% / −9,7 п.п.</td>
-<td style="text-align:center">1,0000</td>
-<td style="text-align:center">0,612</td>
-<td style="text-align:center">56,0% / +17,3 п.п.</td>
-<td style="text-align:center">0,1388</td>
-</tr>
-<tr>
-<td style="text-align:left"><code>canon_solo</code> novels · 1980–1995</td>
-<td style="text-align:center">8</td>
-<td style="text-align:center">1,201</td>
-<td style="text-align:center">22,4% / −26,2 п.п.</td>
-<td style="text-align:center">1,0000</td>
-<td style="text-align:center">0,451</td>
-<td style="text-align:center">57,5% / <strong>+8,8 п.п.</strong></td>
-<td style="text-align:center">0,6426</td>
+<td style="text-align:left"><cite class="work">Robots And Empire</cite><span class="year"> (1985)</span></td>
+<td style="text-align:center">1985</td>
+<td style="text-align:left">Системный кризис</td>
+<td style="text-align:left">Переопределение базового закона</td>
+<td style="text-align:left">Патч правил</td>
 </tr>
 </tbody>
 </table></div>
-<figure aria-label="Стресс-тест матрицы условных переходов: пермутационная поправка ΔU и тест на тавтологию" class="chart-card">
-<figcaption>
-<div class="chart-title">Стресс-тест асимметрии переходов: чистый эффект ΔU (после поправки на малую выборку)</div>
-<div class="chart-subtitle">Вход P→R жёстко разводит группы при равном N=19 (0-й перцентиль); на N=124 связь R→O переживает очистку от тавтологий, а тест CMI (I=0,446 бит, p=0,0001) фиксирует совместную зависимость (Prob, Res)→Out</div>
-</figcaption>
-<div class="chart-grid"><div class="chart-panel">
-<div class="panel-title">Чистый эффект ΔU (п.п. сверх шума)</div>
-<div class="panel-subtitle">U_obs − U_null, 10 000 перестановок</div>
-<svg aria-label="Чистый эффект ΔU (п.п. сверх шума)" role="img" viewBox="0 0 360 250">
-<line stroke="var(--border)" stroke-dasharray="3,4" stroke-width="1" x1="46" x2="342" y1="190.7" y2="190.7"></line><text fill="var(--ink-muted)" font-size="9.8" text-anchor="end" x="39" y="194.2">−15</text><line stroke="var(--ink-muted)" stroke-width="1.4" x1="46" x2="342" y1="150.7" y2="150.7"></line><text fill="var(--ink-muted)" font-size="9.8" text-anchor="end" x="39" y="154.2">0</text><line stroke="var(--border)" stroke-dasharray="3,4" stroke-width="1" x1="46" x2="342" y1="110.7" y2="110.7"></line><text fill="var(--ink-muted)" font-size="9.8" text-anchor="end" x="39" y="114.2">+15</text><line stroke="var(--border)" stroke-dasharray="3,4" stroke-width="1" x1="46" x2="342" y1="70.7" y2="70.7"></line><text fill="var(--ink-muted)" font-size="9.8" text-anchor="end" x="39" y="74.2">+30</text><line stroke="var(--border)" stroke-dasharray="3,4" stroke-width="1" x1="46" x2="342" y1="30.7" y2="30.7"></line><text fill="var(--ink-muted)" font-size="9.8" text-anchor="end" x="39" y="34.2">+45</text>
-<rect fill="var(--series-science)" height="21.6" rx="3.5" width="27.6" x="64.7" y="150.7"></rect><text fill="var(--series-science)" font-size="9.6" font-weight="700" text-anchor="middle" x="78.5" y="183.7">−8,1</text><rect fill="var(--series-ethics)" height="34.7" rx="3.5" width="27.6" x="98.3" y="115.9"></rect><text fill="var(--series-ethics)" font-size="9.6" font-weight="700" text-anchor="middle" x="112.1" y="110.4">+13,0</text><rect fill="var(--series-science)" height="89.1" rx="3.5" width="27.6" x="163.4" y="61.6"></rect><text fill="var(--series-science)" font-size="9.6" font-weight="700" text-anchor="middle" x="177.2" y="56.1">+33,4</text><rect fill="var(--series-ethics)" height="26.1" rx="3.5" width="27.6" x="197.0" y="124.5"></rect><text fill="var(--series-ethics)" font-size="9.6" font-weight="700" text-anchor="middle" x="210.8" y="119.0">+9,8</text><rect fill="var(--series-science)" height="32.6" rx="3.5" width="27.6" x="262.0" y="118.0"></rect><text fill="var(--series-science)" font-size="9.6" font-weight="700" text-anchor="middle" x="275.9" y="112.5">+12,2</text><rect fill="var(--series-ethics)" height="59.0" rx="3.5" width="27.6" x="295.7" y="91.7"></rect><text fill="var(--series-ethics)" font-size="9.6" font-weight="700" text-anchor="middle" x="309.5" y="86.2">+22,1</text>
-<text fill="var(--ink-soft)" font-size="9.8" font-weight="600" text-anchor="middle" x="95.3" y="230">Азимов романы<tspan dy="12" fill="var(--ink-muted)" font-weight="500" x="95.3">(N=19)</tspan></text><text fill="var(--ink-soft)" font-size="9.8" font-weight="600" text-anchor="middle" x="194.0" y="230">Продолжатели<tspan dy="12" fill="var(--ink-muted)" font-weight="500" x="194.0">(даунсэмпл N=19)</tspan></text><text fill="var(--ink-soft)" font-size="9.8" font-weight="600" text-anchor="middle" x="292.7" y="230">Азимов весь<tspan dy="12" fill="var(--ink-muted)" font-weight="500" x="292.7">(N=124)</tspan></text>
-</svg>
-</div><div class="chart-panel">
-<div class="panel-title">Тест на тавтологию кодебука (R → O)</div>
-<div class="panel-subtitle">ΔU (п.п.) до и после снятия 4 склеенных кодов</div>
-<svg aria-label="Тест на тавтологию кодебука (R → O)" role="img" viewBox="0 0 360 250">
-<line stroke="var(--border)" stroke-dasharray="3,4" stroke-width="1" x1="46" x2="342" y1="193.4" y2="193.4"></line><text fill="var(--ink-muted)" font-size="9.8" text-anchor="end" x="39" y="196.9">−15</text><line stroke="var(--ink-muted)" stroke-width="1.4" x1="46" x2="342" y1="140.6" y2="140.6"></line><text fill="var(--ink-muted)" font-size="9.8" text-anchor="end" x="39" y="144.1">0</text><line stroke="var(--border)" stroke-dasharray="3,4" stroke-width="1" x1="46" x2="342" y1="87.8" y2="87.8"></line><text fill="var(--ink-muted)" font-size="9.8" text-anchor="end" x="39" y="91.3">+15</text><line stroke="var(--border)" stroke-dasharray="3,4" stroke-width="1" x1="46" x2="342" y1="35.0" y2="35.0"></line><text fill="var(--ink-muted)" font-size="9.8" text-anchor="end" x="39" y="38.5">+30</text>
-<rect fill="var(--series-earth)" height="45.9" rx="3.5" width="27.6" x="64.7" y="94.8"></rect><text fill="var(--series-earth)" font-size="9.6" font-weight="700" text-anchor="middle" x="78.5" y="89.3">+13,0</text><rect fill="var(--series-ethics)" height="28.9" rx="3.5" width="27.6" x="98.3" y="140.6"></rect><text fill="var(--series-ethics)" font-size="9.6" font-weight="700" text-anchor="middle" x="112.1" y="181.0">−8,2</text><rect fill="var(--series-earth)" height="38.7" rx="3.5" width="27.6" x="163.4" y="101.9"></rect><text fill="var(--series-earth)" font-size="9.6" font-weight="700" text-anchor="middle" x="177.2" y="96.4">+11,0</text><rect fill="var(--series-ethics)" height="47.6" rx="3.5" width="27.6" x="197.0" y="93.1"></rect><text fill="var(--series-ethics)" font-size="9.6" font-weight="700" text-anchor="middle" x="210.8" y="87.6">+13,5</text><rect fill="var(--series-earth)" height="77.9" rx="3.5" width="27.6" x="262.0" y="62.8"></rect><text fill="var(--series-earth)" font-size="9.6" font-weight="700" text-anchor="middle" x="275.9" y="57.3">+22,1</text><rect fill="var(--series-ethics)" height="61.0" rx="3.5" width="27.6" x="295.7" y="79.7"></rect><text fill="var(--series-ethics)" font-size="9.6" font-weight="700" text-anchor="middle" x="309.5" y="74.2">+17,3</text>
-<text fill="var(--ink-soft)" font-size="9.8" font-weight="600" text-anchor="middle" x="95.3" y="230">Азимов романы<tspan dy="12" fill="var(--ink-muted)" font-weight="500" x="95.3">(19 → 17)</tspan></text><text fill="var(--ink-soft)" font-size="9.8" font-weight="600" text-anchor="middle" x="194.0" y="230">Продолжатели<tspan dy="12" fill="var(--ink-muted)" font-weight="500" x="194.0">(26 → 20)</tspan></text><text fill="var(--ink-soft)" font-size="9.8" font-weight="600" text-anchor="middle" x="292.7" y="230">Азимов весь<tspan dy="12" fill="var(--ink-muted)" font-weight="500" x="292.7">(124 → 118)</tspan></text>
-</svg>
-</div></div>
-<div class="chart-legend">
-<span class="legend-item"><span class="legend-swatch" style="background: var(--series-science);"></span>Панель А: вход <code>P → R</code></span>
-<span class="legend-item"><span class="legend-swatch" style="background: var(--series-ethics);"></span>Панель А: выход <code>R → O</code> / Панель Б: после очистки</span>
-<span class="legend-item"><span class="legend-swatch" style="background: var(--series-earth);"></span>Панель Б: все механизмы (до очистки)</span>
-<span class="legend-item">Маргинальная энтропия исходов (романы): <code>H(Out) = 1,465</code> vs <code>1,888</code> бит</span>
-</div>
-</figure>
-<p>Стресс-тест мгновенно отсекает <strong>два эффектных, но статистически ложных тезиса</strong>, которые легко принять за открытие по сырым таблицам. Во-первых, падение <em>H</em>(Out | Res) в восьми поздних романах 1980–1995 годов до <code>0,451</code> бита (<code>57,5%</code>) — в основном артефакт малой выборки: на <span class="math">N=8</span> случайная перестановка сама даёт <span class="math">H<sub>null</sub> = 0,544</span> бита (<code>48,7%</code>), поэтому чистый эффект составляет всего <strong><code>+8,8 п.п.</code></strong> (<span class="math">p = 0,6426</span>). Во-вторых, и в девятнадцати сольных романах Азимова <code>72%</code> сырого снижения неопределённости на правом хвосте (<code>33,3</code> из <code>46,4</code> п.п.) объясняется шумом разреженности (<span class="math">p = 0,1213</span>), а тест на тавтологию кодебука снимает остальное: стоит убрать два романа с механизмами, семантически склеенными с исходом по определению (<code>rule_override_or_redefinition → rule_patched</code> в <cite class="work">Robots And Empire</cite><span class="year"> (1985)</span> и <code>system_dismantled → control_dismantled</code> в <cite class="work">The End of Eternity</cite><span class="year"> (1955)</span>), как на оставшихся <strong>17 романах</strong> связь <code>R→O</code> полностью обнуляется (<span class="math">U<sub>obs</sub> = 10,1%</span> против <span class="math">U<sub>null</sub> = 18,3%</span>, <strong><span class="math">ΔU = −8,2 п.п.</span>, <span class="math">p = 0,8622</span></strong>). Главный механизм романного Азимова — разоблачение скрытой предпосылки (<code>N=11</code>) — расщепляется почти поровну: <strong>5</strong> возвратов к норме против <strong>6</strong> смен порядка.</p>
-<p>Тем ценнее <strong>три результата, которые выдержали стресс-тест без единой скидки</strong>:</p>
-<ol>
-<li><strong>Жёсткий входной рефлекс продолжателей против свободы выбора метода у Азимова.</strong> В 26 межавторских романах связка <code>Prob → Res</code> бьёт точно и далеко за пределами шума: <strong><span class="math">ΔU = +35,2 п.п.</span> (<span class="math">p = 0,0001</span>, 0 из 10 000 перестановок)</strong>; почти четверть массива (<code>23,1%</code>, 6 из 26 книг — например, <cite class="work">Refuge</cite><span class="year"> (1988)</span>, <cite class="work">Marauder</cite><span class="year"> (1993)</span>, <cite class="work">Warrior</cite><span class="year"> (1993)</span>) катится по одной колее «диверсия → экшен-побег → возврат к норме». При выравнивании объёма выборки (<strong><button aria-expanded="false" class="glossary-term" data-term="downsampling" type="button">даунсэмплинг</button></strong> <code>shared_universe</code> с 26 до 19 романов, <code>2 000</code> подвыборок) разрыв не просто держится, а оказывается максимальным: <strong><code>+33,4 п.п.</code></strong> (95% ДИ <code>[+17,5; +52,9]</code>, <span class="math">H = 0,811</span> бита) против <strong><code>−8,1 п.п.</code></strong> (<span class="math">H = 1,610</span> бита) у Азимова (<code>0,0</code>-й перцентиль). Разность асимметрии <span class="math">ΔU<sub>R→O</sub> − ΔU<sub>P→R</sub></span> жёстко разводит две группы при равном <code>N=19</code> (<strong><code>+21,1 п.п.</code></strong> против <strong><code>−23,6 п.п.</code></strong>, 95% ДИ <code>[−45,3; −1,8]</code>, <strong><code>100,0</code>-й перцентиль</strong>). Столкнувшись с системным кризисом, Азимов свободно меняет инструмент: разоблачает скрытую предпосылку (<cite class="work">Foundation And Empire</cite><span class="year"> (1952)</span>, <cite class="work">Foundation's Edge</cite><span class="year"> (1982)</span>), строит асимметричный рычаг (<cite class="work">Foundation</cite><span class="year"> (1951)</span>, <cite class="work">Forward the Foundation</cite><span class="year"> (1993)</span>), ищет технологический обход (<cite class="work">The Gods Themselves</cite><span class="year"> (1972)</span>), демонтирует институт (<cite class="work">The End of Eternity</cite><span class="year"> (1955)</span>) или переписывает базовый закон (<cite class="work">Robots And Empire</cite><span class="year"> (1985)</span>). При этом внутри всего сольного корпуса (<code>N=124</code>) остаются две железные дедуктивные магистрали слева: <strong><code>whodunit_mystery → hidden_premise_exposure</code> — <code>100%</code> (<code>10/10</code>)</strong> и <strong><code>rule_paradox → hidden_premise_exposure</code> — <code>89%</code> (<code>8/9</code>)</strong>.</li>
-<li><strong>Решительность системного вердикта вместо подвешенного финала.</strong> При равном <code>N=19</code> скорректированные связи на правом хвосте перекрываются (<code>+13,0</code> у Азимова против <code>+9,8 п.п.</code> у продолжателей, <code>71,9</code>-й перцентиль; после удаления 6 склеенных механизмов на <code>N=20</code> связь <code>R→O</code> у продолжателей даже значима за счёт спайки «побег → возврат к норме» <code>6/8</code>: <span class="math">ΔU = +13,5 п.п.</span>, <span class="math">p = 0,0409</span>). Значит, низкая сырая энтропия <em>H</em>(Out | Res) в романах Азимова (<code>0,786</code> против <code>1,190</code> бита при <code>N=19</code>) возникает прежде всего из-за <strong>более низкой маргинальной энтропии самих исходов</strong> (<strong><span class="math">H(Out) = 1,465</span></strong> против <strong><code>1,888</code></strong> бита): <code>17</code> из <code>19</code> сольных романов выносят однозначный системный вердикт (<code>7</code> возвратов к норме и <code>10</code> смен порядка), и <strong><code>0,0%</code> (<code>0/19</code>)</strong> заканчиваются подвешенным финалом (речь именно о главном <em>системном</em> исходе: в <cite class="work">Foundation and Earth</cite><span class="year"> (1986)</span> выбор Галаксии формально зафиксирован как смена порядка, а тревожный взгляд Фаллом уходит на уровень ценностных осей, не отменяя решения). В межавторском слое целых <strong><code>26,9%</code> (<code>7/26</code>)</strong> романов (<cite class="work">Odyssey</cite><span class="year"> (1987)</span>, <cite class="work">Foundation's Triumph</cite><span class="year"> (1998)</span>, <cite class="work">Mirage</cite><span class="year"> (2000)</span>, <cite class="work">Chimera</cite><span class="year"> (2001)</span>) закрываются неразрешённым парадоксом — коммерческая серия не вправе необратимо сломать статус-кво общей вселенной.</li>
-<li><strong>Совместная зависимость <code>(Prob, Res) → Out</code> на полном сольном корпусе (<code>N=124</code>).</strong> Если расширить взгляд с 19 романов на весь сольный массив, обе связи уверенно проходят порог значимости (<code>p = 0,0001</code>), причём выход сильнее входа (<strong><span class="math">ΔU<sub>R→O</sub> = +22,1 п.п.</span></strong> против <strong><span class="math">ΔU<sub>P→R</sub> = +12,2 п.п.</span></strong>). И главное: на <code>N=124</code> связь <code>Res → Out</code> <strong>выживает даже после удаления всех 4 тавтологических механизмов</strong> (<code>N=118</code>: <span class="math">U<sub>obs</sub> = 24,8%</span> против <span class="math">U<sub>null</sub> = 7,4%</span>, <strong><span class="math">ΔU = +17,3 п.п.</span>, <span class="math">p = 0,0001</span></strong>). Но проверка истинного марковского свойства — условной независимости исхода от типа проблемы при заданном механизме (<code>Out ⊥ Prob | Res</code>, стратифицированный тест <button aria-expanded="false" class="glossary-term" data-term="conditional_mutual_info" type="button">взаимной информации</button>, <code>10 000</code> перестановок внутри групп <code>Res</code>) — <strong>строго отвергает гипотезу цепи без памяти</strong>: <strong><span class="math">I<sub>obs</sub> = 0,446</span> бита</strong> против <strong><span class="math">I<sub>null</sub> = 0,243</span> бита</strong> (<span class="math">ΔI = +0,204</span>, <strong><code>p = 0,0001</code></strong>). В полном корпусе исход определяется не одним лишь механизмом разрешения, а <strong>совместной парой</strong> <code>(тип проблемы, механизм) → исход</code>.</li>
-</ol>
+<p>Один и тот же кризис рождает совершенно разные ходы — и к ним спокойно добавляется пятый, классическое разоблачение скрытой предпосылки в <cite class="work">Foundation And Empire</cite><span class="year"> (1952)</span> и <cite class="work">Foundation's Edge</cite><span class="year"> (1982)</span>. Внутри всего сольного корпуса есть лишь два жёстких жанровых коридора: если задача поставлена как <strong>детектив об убийстве</strong>, Азимов неизменно решает её вскрытием незамеченной детали (<strong><code>10 из 10</code></strong>), а <strong>парадокс правил</strong> почти всегда снимает той же проверкой скрытого допущения (<strong><code>8 из 9</code></strong>). В большой же прозе тип проблемы не сковывает выбор инструмента.</p>
+<p>У продолжателей всё наоборот. Почти <strong>четверть межавторских романов (<code>23,1%</code>, 6 из 26)</strong> — например, <cite class="work">Refuge</cite><span class="year"> (1988)</span>, <cite class="work">Marauder</cite><span class="year"> (1993)</span>, <cite class="work">Warrior</cite><span class="year"> (1993)</span> — катится по одной накатанной колее: <strong>диверсия или угроза выживанию → экшен и спасительный побег → возврат к норме</strong>. Вместо лаборатории возможных решений работает узнаваемый приключенческий рефлекс.</p>
+<h3>Выход: решительность системного вердикта</h3>
+<p>Сравним две книги, в которых Азимов применяет <strong>один и тот же приём</strong> — разоблачение скрытой предпосылки. В <cite class="work">Caves of Steel</cite><span class="year"> (1953)</span> Илайя Бейли ищет убийцу внутри закрытого города; правда восстанавливает пошатнувшееся равновесие (<strong>возврат нормы</strong>). В <cite class="work">Foundation And Empire</cite><span class="year"> (1952)</span> и <cite class="work">Foundation's Edge</cite><span class="year"> (1982)</span> то же самое вскрытие допущения происходит внутри цивилизационного кризиса — и прежний мир уже не вернуть (<strong>смена порядка</strong>). В одиннадцати сольных романах, построенных на разоблачении предпосылки, финал делится почти поровну: <strong>5 возвратов нормы против 6 смен порядка</strong>. Исход определяет не сам приём по отдельности, а <strong>связка завязки и инструмента</strong>.</p>
+<p>Но посмотрите, <em>насколько решительно</em> Азимов закрывает главную линию: <strong><code>17</code> из <code>19</code> сольных романов</strong> выносят однозначный системный вердикт (либо прежняя норма устояла, либо её сменил новый порядок), и <strong>ни один (<code>0%</code>)</strong> не обрывается подвешенным парадоксом. Здесь важно уточнение: речь о главном <em>системном</em> решении — в самом тревожном финале позднего канона, <cite class="work">Foundation and Earth</cite><span class="year"> (1986)</span>, выбор Галаксии формально принят как смена порядка, а моральный холод под взглядом Фаллом остаётся на уровне ценностного спора. В межавторском же слое целых <strong><code>26,9%</code> романов (<code>7 из 26</code>)</strong> — <cite class="work">Odyssey</cite><span class="year"> (1987)</span>, <cite class="work">Foundation's Triumph</cite><span class="year"> (1998)</span>, <cite class="work">Mirage</cite><span class="year"> (2000)</span>, <cite class="work">Chimera</cite><span class="year"> (2001)</span> — оставляют главный вопрос подвешенным: коммерческая серия не имеет права необратимо сломать мир, в котором через полгода должен выйти следующий том.</p>
+<h3>Убитая гипотеза</h3>
+<p>На первом этапе казалось, что открылась ещё более эффектная закономерность: будто в восьми поздних романах Азимова (1980–1995) выбранный приём вообще почти однозначно диктует финал — жёсткий «правый хвост», который с возрастом лишь туже затягивается. <strong>Стресс-тест честно убил эту красивую гипотезу.</strong> На восьми книгах такой же порядок возникает из чистого шума малой выборки при случайной перестановке финалов; а в девятнадцати романах вся видимая жёсткость исхода держалась всего на двух текстах, где само название приёма («демонтаж системы», «переопределение закона») заранее подсказывает ответ. Стоит убрать их — и на остальных семнадцати романах никакой жёсткой привязки не остаётся. Отказавшись от эффектного миража, мы увидели реальное отличие: не магическую жёсткость поздних лет, а <strong>свободу входа против франшизного шаблона</strong> и <strong>решительность системного вердикта против подвешенного финала</strong>.</p>
+<p><em>Все таблицы переходов, проверка на 10 000 перестановок, выравнивание объёма выборок, тест на тавтологию и полные таблицы сопряжённости вынесены в <a href="structural-appendix.html#section-4">Методологическое приложение (§4)</a>.</em></p>
 <hr/>
 <h2 id="section-4">4. Противофаза формы и мысли: полувековая эволюция (1939–1995)</h2>
-<p>Когда мы фиксируем жанр и смотрим на пятьдесят лет работы Азимова внутри <strong>одного и того же формата рассказов</strong>, вылезает вторая неожиданная закономерность — <strong>противофаза между языковой формой и сложностью интеллектуальных выводов</strong>. С 1939 по 1995 год проза Азимова неуклонно освобождается от лексических украшений и становится всё более прозрачной: индекс <button aria-expanded="false" class="glossary-term" data-term="mtld" type="button">MTLD</button> в сольных рассказах падает монотонно четыре эпохи подряд — <strong><code>104,3 → 91,9 → 83,5 → 78,8</code></strong>. В сквозной линии роботов (<code>robot_stories</code> + <code>elijah_baley_robots</code>, <code>N=17</code>) кривая почти повторяет её шаг в шаг: <strong><code>102,6 → 91,3 → 76,2 → 75,4</code></strong>. При этом доля прямой речи держится высоко и даже растёт к поздним десятилетиям (<code>45,3% → 40,5% → 51,5% → 48,9%</code>).</p>
-<p>Но по мере того как словарь становится всё скупее и яснее, <strong>идеологический комфорт исходов, напротив, рушится</strong>:</p>
+<p>Когда мы смотрим на пятьдесят лет работы Азимова внутри <strong>одного и того же формата рассказов</strong>, вылезает вторая неожиданная закономерность — <strong>противофаза между языковой формой и сложностью выводов</strong>. С 1939 по 1995 год проза Азимова неуклонно освобождается от словесных украшений: индекс богатства словаря <button aria-expanded="false" class="glossary-term" data-term="mtld" type="button">MTLD</button> в сольных рассказах падает четыре эпохи подряд — <strong><code>104,3 → 91,9 → 83,5 → 78,8</code></strong>. В сквозной линии роботов кривая почти повторяет её шаг в шаг: <strong><code>102,6 → 91,3 → 76,2 → 75,4</code></strong>. При этом доля прямой речи держится высоко и к поздним десятилетиям лишь растёт (<code>45,3% → 40,5% → 51,5% → 48,9%</code>).</p>
+<p>Но по мере того как словарь становится скупее и прозрачнее, <strong>идеологический комфорт ответов, напротив, рушится</strong>:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -379,90 +179,90 @@
 <th style="text-align:center">N</th>
 <th style="text-align:center">Диалог</th>
 <th style="text-align:center">MTLD</th>
-<th style="text-align:left">Топ <code>problem_frame</code></th>
-<th style="text-align:left">Топ <code>resolution_mechanism</code></th>
-<th style="text-align:left">Топ <code>system_outcome</code></th>
+<th style="text-align:left">Главная завязка</th>
+<th style="text-align:left">Главный ход</th>
+<th style="text-align:left">Главный исход</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong>Рассказы (<code>short_story</code>) · 1939–49</strong></td>
+<td style="text-align:left"><strong>Рассказы · 1939–49</strong></td>
 <td style="text-align:center">33</td>
 <td style="text-align:center">45,3%</td>
 <td style="text-align:center"><strong>104,3</strong></td>
-<td style="text-align:left"><code>systemic_crisis</code> 33,3%</td>
-<td style="text-align:left"><code>hidden_premise_exposure</code> 27,3%</td>
-<td style="text-align:left"><code>norm_restored</code> 66,7%</td>
+<td style="text-align:left">Системный кризис (33%)</td>
+<td style="text-align:left">Скрытая предпосылка (27%)</td>
+<td style="text-align:left">Возврат нормы (67%)</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Рассказы (<code>short_story</code>) · 1950–59</strong></td>
+<td style="text-align:left"><strong>Рассказы · 1950–59</strong></td>
 <td style="text-align:center">39</td>
 <td style="text-align:center">40,5%</td>
 <td style="text-align:center"><strong>91,9</strong></td>
-<td style="text-align:left"><code>systemic_crisis</code> 46,2%</td>
-<td style="text-align:left"><code>hidden_premise_exposure</code> 46,2%</td>
-<td style="text-align:left"><code>norm_restored</code> 51,3%</td>
+<td style="text-align:left">Системный кризис (46%)</td>
+<td style="text-align:left">Скрытая предпосылка (46%)</td>
+<td style="text-align:left">Возврат нормы (51%)</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Рассказы (<code>short_story</code>) · 1960–79</strong></td>
+<td style="text-align:left"><strong>Рассказы · 1960–79</strong></td>
 <td style="text-align:center">11</td>
 <td style="text-align:center">51,5%</td>
 <td style="text-align:center"><strong>83,5</strong></td>
-<td style="text-align:left"><code>lateral_puzzle</code> 36,4%</td>
-<td style="text-align:left"><code>ironic_reversal_or_backfire</code> <strong>54,5%</strong></td>
-<td style="text-align:left"><code>norm_restored</code> 63,6%</td>
+<td style="text-align:left">Латеральная загадка (36%)</td>
+<td style="text-align:left">Иронический рикошет (<strong>55%</strong>)</td>
+<td style="text-align:left">Возврат нормы (64%)</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Рассказы (<code>short_story</code>) · 1980–95</strong></td>
+<td style="text-align:left"><strong>Рассказы · 1980–95</strong></td>
 <td style="text-align:center">11</td>
 <td style="text-align:center">48,9%</td>
 <td style="text-align:center"><strong>78,8</strong></td>
-<td style="text-align:left"><code>lateral_puzzle</code> 45,5%</td>
-<td style="text-align:left"><code>ironic_reversal_or_backfire</code> <strong>54,5%</strong></td>
-<td style="text-align:left"><code>norm_restored</code> 72,7%</td>
+<td style="text-align:left">Латеральная загадка (46%)</td>
+<td style="text-align:left">Иронический рикошет (<strong>55%</strong>)</td>
+<td style="text-align:left">Возврат нормы (73%)</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Без потоковых циклов · 1939–49</strong></td>
+<td style="text-align:left"><strong>Ядро без формульных серий · 1939–49</strong></td>
 <td style="text-align:center">34</td>
 <td style="text-align:center">45,5%</td>
 <td style="text-align:center">104,6</td>
-<td style="text-align:left"><code>systemic_crisis</code> 35,3%</td>
-<td style="text-align:left"><code>hidden_premise_exposure</code> 26,5%</td>
-<td style="text-align:left"><code>norm_restored</code> <strong>64,7%</strong></td>
+<td style="text-align:left">Системный кризис (35%)</td>
+<td style="text-align:left">Скрытая предпосылка (27%)</td>
+<td style="text-align:left">Возврат нормы (<strong>65%</strong>)</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Без потоковых циклов · 1950–59</strong></td>
+<td style="text-align:left"><strong>Ядро без формульных серий · 1950–59</strong></td>
 <td style="text-align:center">54</td>
 <td style="text-align:center">41,5%</td>
 <td style="text-align:center">91,8</td>
-<td style="text-align:left"><code>systemic_crisis</code> 50,0%</td>
-<td style="text-align:left"><code>hidden_premise_exposure</code> 48,1%</td>
-<td style="text-align:left"><code>norm_restored</code> <strong>50,0%</strong></td>
+<td style="text-align:left">Системный кризис (50%)</td>
+<td style="text-align:left">Скрытая предпосылка (48%)</td>
+<td style="text-align:left">Возврат нормы (<strong>50%</strong>)</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Без потоковых циклов · 1960–79</strong></td>
+<td style="text-align:left"><strong>Ядро без формульных серий · 1960–79</strong></td>
 <td style="text-align:center">12</td>
 <td style="text-align:center">49,5%</td>
 <td style="text-align:center">85,0</td>
-<td style="text-align:left"><code>systemic_crisis</code> 25,0%</td>
-<td style="text-align:left"><code>ironic_reversal_or_backfire</code> 50,0%</td>
-<td style="text-align:left"><code>norm_restored</code> <strong>66,7%</strong></td>
+<td style="text-align:left">Системный кризис (25%)</td>
+<td style="text-align:left">Иронический рикошет (50%)</td>
+<td style="text-align:left">Возврат нормы (<strong>67%</strong>)</td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Без потоковых циклов · 1980–95</strong></td>
+<td style="text-align:left"><strong>Ядро без формульных серий · 1980–95</strong></td>
 <td style="text-align:center">19</td>
 <td style="text-align:center">48,4%</td>
 <td style="text-align:center">81,3</td>
-<td style="text-align:left"><code>systemic_crisis</code> 36,8%</td>
-<td style="text-align:left"><code>hidden_premise_exposure</code> 52,6%</td>
-<td style="text-align:left"><strong><code>order_superseded</code> 42,1%</strong></td>
+<td style="text-align:left">Системный кризис (37%)</td>
+<td style="text-align:left">Скрытая предпосылка (53%)</td>
+<td style="text-align:left"><strong>Смена порядка (42%)</strong></td>
 </tr>
 </tbody>
 </table></div>
 <figure aria-label="Противофаза формы и мысли в эволюции Азимова 1939–1995" class="chart-card">
 <figcaption>
 <div class="chart-title">Противофаза формы и мысли (1939–1995)</div>
-<div class="chart-subtitle">Словарь рассказов неуклонно упрощается, а доля смены порядка в 1980–95 вырастает втрое относительно 1939–79 (14,0% → 42,1%, точный тест Фишера p = 0,008)</div>
+<div class="chart-subtitle">Словарь рассказов неуклонно упрощается, а доля смены порядка в 1980–95 вырастает втрое относительно 1939–79 (14,0% → 42,1%)</div>
 </figcaption>
 <div class="chart-grid"><div class="chart-panel">
 <div class="panel-title">Словарная аскеза короткой прозы</div>
@@ -474,7 +274,7 @@
 </svg>
 </div><div class="chart-panel">
 <div class="panel-title">Сдвиг системного исхода (%)</div>
-<div class="panel-subtitle">Ядро без потоковых циклов (N=119; Фишер p=0,008)</div>
+<div class="panel-subtitle">Ядро без формульных циклов (N=119)</div>
 <svg aria-label="Сдвиг системного исхода (%)" role="img" viewBox="0 0 360 240">
 <line stroke="var(--border)" stroke-width="1.2" x1="40" x2="338" y1="200.0" y2="200.0"></line><text fill="var(--ink-muted)" font-size="10.2" text-anchor="end" x="33" y="203.5">0%</text><line stroke="var(--border)" stroke-dasharray="3,4" stroke-width="1" x1="40" x2="338" y1="157.6" y2="157.6"></line><text fill="var(--ink-muted)" font-size="10.2" text-anchor="end" x="33" y="161.1">20%</text><line stroke="var(--border)" stroke-dasharray="3,4" stroke-width="1" x1="40" x2="338" y1="115.1" y2="115.1"></line><text fill="var(--ink-muted)" font-size="10.2" text-anchor="end" x="33" y="118.6">40%</text><line stroke="var(--border)" stroke-dasharray="3,4" stroke-width="1" x1="40" x2="338" y1="72.7" y2="72.7"></line><text fill="var(--ink-muted)" font-size="10.2" text-anchor="end" x="33" y="76.2">60%</text><line stroke="var(--border)" stroke-dasharray="3,4" stroke-width="1" x1="40" x2="338" y1="30.2" y2="30.2"></line><text fill="var(--ink-muted)" font-size="10.2" text-anchor="end" x="33" y="33.7">80%</text>
 <polyline fill="none" points="40.0,62.7 139.3,93.9 238.7,58.5 338.0,121.9" stroke="var(--series-science)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></polyline><circle cx="40.0" cy="62.7" fill="var(--series-science)" r="4" stroke="var(--surface-elev)" stroke-width="1.6"></circle><text fill="var(--series-science)" font-size="10.3" font-weight="700" text-anchor="middle" x="40.0" y="52.7">64,7</text><circle cx="139.3" cy="93.9" fill="var(--series-science)" r="4" stroke="var(--surface-elev)" stroke-width="1.6"></circle><text fill="var(--series-science)" font-size="10.3" font-weight="700" text-anchor="middle" x="139.3" y="83.9">50,0</text><circle cx="238.7" cy="58.5" fill="var(--series-science)" r="4" stroke="var(--surface-elev)" stroke-width="1.6"></circle><text fill="var(--series-science)" font-size="10.3" font-weight="700" text-anchor="middle" x="238.7" y="48.5">66,7</text><circle cx="338.0" cy="121.9" fill="var(--series-science)" r="4" stroke="var(--surface-elev)" stroke-width="1.6"></circle><text fill="var(--series-science)" font-size="10.3" font-weight="700" text-anchor="middle" x="338.0" y="137.9">36,8</text><polyline fill="none" points="40.0,162.7 139.3,168.6 238.7,200.0 338.0,110.7" stroke="var(--series-ethics)" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></polyline><circle cx="40.0" cy="162.7" fill="var(--series-ethics)" r="4" stroke="var(--surface-elev)" stroke-width="1.6"></circle><text fill="var(--series-ethics)" font-size="10.3" font-weight="700" text-anchor="middle" x="40.0" y="152.7">17,6</text><circle cx="139.3" cy="168.6" fill="var(--series-ethics)" r="4" stroke="var(--surface-elev)" stroke-width="1.6"></circle><text fill="var(--series-ethics)" font-size="10.3" font-weight="700" text-anchor="middle" x="139.3" y="158.6">14,8</text><circle cx="238.7" cy="200.0" fill="var(--series-ethics)" r="4" stroke="var(--surface-elev)" stroke-width="1.6"></circle><text fill="var(--series-ethics)" font-size="10.3" font-weight="700" text-anchor="middle" x="238.7" y="190.0">0,0</text><circle cx="338.0" cy="110.7" fill="var(--series-ethics)" r="4" stroke="var(--surface-elev)" stroke-width="1.6"></circle><text fill="var(--series-ethics)" font-size="10.3" font-weight="700" text-anchor="middle" x="338.0" y="100.7">42,1</text>
@@ -483,395 +283,274 @@
 </div></div>
 <div class="chart-legend">
 <span class="legend-item"><span class="legend-swatch" style="background: var(--series-earth);"></span>MTLD рассказов (104,3 → 78,8)</span>
-<span class="legend-item"><span class="legend-swatch" style="background: var(--series-science);"></span><code>norm_restored</code> (64,7% → 36,8%)</span>
-<span class="legend-item"><span class="legend-swatch" style="background: var(--series-ethics);"></span><code>order_superseded</code> (14,0% в 1939–79 → 42,1% в 1980–95; OR = 4,47, p = 0,008)</span>
+<span class="legend-item"><span class="legend-swatch" style="background: var(--series-science);"></span>Возврат нормы (64,7% → 36,8%)</span>
+<span class="legend-item"><span class="legend-swatch" style="background: var(--series-ethics);"></span>Смена порядка (14,0% в 1939–79 → 42,1% в 1980–95, рост втрое)</span>
 </div>
 </figure>
-<p>Четыре независимых среза показывают, что этот сдвиг не сводится ни к <button aria-expanded="false" class="glossary-term" data-term="fixup_novel" type="button">фиксапам</button>, ни к побочным сериям:</p>
+<p>Четыре наблюдения складываются в цельную дугу:</p>
 <ol>
-<li><strong>Малая форма смещается к латеральной иронии.</strong> Внутри сольных рассказов доля иронического рикошета (<code>ironic_reversal_or_backfire</code>) удваивается — с <strong><code>24,2%</code></strong> в 1940-е до <strong><code>38,5%</code></strong> в 1950-е и <strong><code>54,5%</code></strong> в 1960–1995-е, а макро-кризисы (<code>33,3% → 46,2%</code>) уступают место латеральным загадкам (<code>36,4% → 45,5%</code>). В поздней короткой прозе Азимов всё реже «спасает мир» и всё чаще строит изящную ловушку с неожиданным рикошетом (хотя здесь обязательно нужна архивная оговорка, к которой мы вернёмся в разделе 7).</li>
-<li><strong>Без потоковых циклов в 1980–1995 происходит трёхкратный межэпохальный скачок доли смены порядка.</strong> Если убрать из основного канона лёгкие и юношеские формульные серии — <code>lucky_starr</code> (6), <code>azazel</code> (3), <code>norby</code> (2) и одиночный рассказ <code>black_widowers</code> (1) — остаётся чистое ядро из <strong>119 произведений</strong>. В нём доля смены порядка подскакивает втрое относительно предыдущих сорока лет: с <strong><code>14,0%</code> (<code>14/100</code>) в 1939–1979 до <code>42,1%</code> (<code>8/19</code>) в 1980–1995</strong> (<button aria-expanded="false" class="glossary-term" data-term="fisher_odds_ratio" type="button">точный тест Фишера</button> <strong><code>p = 0,0080</code></strong>, отношение шансов <strong><code>OR = 4,47</code></strong>; прямое сопоставление смены порядка и возврата к норме между эпохами: <code>8:7</code> против <code>14:57</code>, <code>p = 0,0184</code>, <code>OR = 4,65</code>). Сдвиг устойчив и без трёх соавторских книг позднего периода (в сольном ядре <code>N=114</code>: <strong><code>37,5%</code>, <code>6/16</code> против <code>14,3%</code>, <code>14/98</code>, <code>p = 0,0348</code>, <code>OR = 3,60</code></strong>). При этом важно не переоценивать локальный перевес внутри самих 1980-х: разница <strong><code>8 vs 7</code> (<code>42,1%</code> против <code>36,8%</code>)</strong> статистически неотличима от монетки (биномиальный <code>p = 1,0000</code>, а без соавторств переворачивается в <code>6 vs 7</code>), да и снижение доли возврата к норме само по себе (<code>57,0% → 36,8%</code>) не дотягивает до порога <code>0,05</code> (<code>p = 0,1343</code>). Реально и статистически значимо именно трёхкратное расширение доли смены порядка по сравнению с ранними десятилетиями. При проверке чувствительности к фиксапам перенос трёх романов первой трилогии <em>Foundation</em> (1951–1953, журнальные годы 1942–1950) назад в 1939–1949 меняет долю системных кризисов в 1940-е с <code>35,3%</code> на <code>40,5%</code>, почти не задевая ни MTLD (<code>104,6 → 103,6</code>), ни диалоговость (<code>45,5% → 45,4%</code>).</li>
-<li><strong>Внутри одной сквозной линии роботов (<code>N=17</code>) сдвиг виден как на ладони.</strong> В <strong>1939–1949</strong> (<code>N=8</code>) это почти чистая инженерия инструкций: парадокс правил — <strong><code>87,5%</code></strong> (<code>7/8</code>), вскрытие скрытой предпосылки — <code>75,0%</code>, возврат к норме — <strong><code>87,5%</code></strong> (<code>7/8</code>). В <strong>1950–1959</strong> (<code>N=4</code>) парадоксы перерастают в детектив и политику: детективная загадка — <strong><code>50,0%</code></strong> (<code>2/4</code>), вскрытие предпосылки — <strong><code>100,0%</code></strong>, возврат к норме — <code>75,0%</code>. В <strong>1960–1979</strong> <em>(пограничная ячейка, <code>n=1</code>)</em> единственная вещь линии — <cite class="work">The Bicentennial Man</cite><span class="year"> (1976)</span> — ломает всю прежнюю схему: путь к признанию субъектности разрешается экзистенциальной жертвой и приводит к патчу правил. А в <strong>1980–1995</strong> (<code>N=4</code>) единого ответа уже нет вовсе: линия распадается на четыре разных исхода — от патча правил в <cite class="work">Robots And Empire</cite><span class="year"> (1985)</span> и смены порядка до тревожного неразрешённого парадокса в позднем <cite class="work">Cal</cite><span class="year"> (1991)</span>, где перепрограммированный робот-писатель решается переступить Первый закон ради творчества:</li>
-</ol>
+<li><strong>Малая форма уходит в латеральную иронию.</strong> Доля иронического рикошета в сольных рассказах более чем удваивается — с <strong><code>24,2%</code></strong> в 1940-е до <strong><code>38,5%</code></strong> в 1950-е и <strong><code>54,5%</code></strong> в 1960–1995-е, а макро-кризисы уступают место камерным ловушкам (с важной архивной оговоркой о <em>Black Widowers</em> в разделе 7).</li>
+<li><strong>В ядре без формульных серий смена порядка вырастает втрое.</strong> Если убрать лёгкие юношеские и комические циклы (<em>Lucky Starr</em>, <em>Azazel</em>, <em>Norby</em> и одиночный рассказ <em>Black Widowers</em>), остаётся <code>119</code> произведений. В них доля смены порядка подскакивает с <strong><code>14,0%</code> (<code>14/100</code>) в 1939–1979 до <code>42,1%</code> (<code>8/19</code>) в 1980–1995</strong> — и трёхкратный рост устойчиво держится даже без трёх поздних соавторских книг (<code>14,3% → 37,5%</code>). При этом важно не преувеличивать перевес <code>8</code> против <code>7</code> <em>внутри</em> самих 1980-х: статистически он неотличим от случайной монетки (а без соавторств переворачивается в <code>6</code> против <code>7</code>). По-настоящему прочно именно то, что в поздний период Азимов втрое чаще перестраивает сами правила мира, чем возвращает его к привычной норме.</li>
+<li><strong>Лестница линии роботов (<code>17</code> произведений) видна как на ладони.</strong> В <strong>1940-е</strong> (<code>8</code> рассказов) это почти чистая инженерия инструкций: парадокс правил (<code>7/8</code>) и возврат к норме (<code>7/8</code>). В <strong>1950-е</strong> (<code>4</code> текста) логика перерастает в детектив и политику. В <strong>1976 году</strong> <cite class="work">The Bicentennial Man</cite><span class="year"> (1976)</span> ломает старую схему: поиск признания разрешается добровольной смертностью и меняет сам закон. А в <strong>1980–1995-е</strong> (<code>4</code> текста) единого ответа уже нет — от пересмотра законов в <cite class="work">Robots And Empire</cite><span class="year"> (1985)</span> до тревожного парадокса в позднем <cite class="work">Cal</cite><span class="year"> (1991)</span>, где перепрограммированный робот-писатель решается переступить Первый закон ради творчества:
 <blockquote>
 <p>«Нет, Законы меня <em>не</em> удержат. Я знаю, что не удержат. Есть нечто куда более важное для меня, чем они, нечто диктующее мои поступки поверх всего, чем они могут меня остановить. <em>Я хочу быть писателем</em>» (<em>"No, they will not hold me back... I want to be a writer."</em>).</p>
 </blockquote>
-<ol start="4">
-<li><strong><button aria-expanded="false" class="glossary-term" data-term="binary_oppositions" type="button">Бинарные оси</button> теряют прямолинейность раннего Просвещения.</strong> Прямая схватка эмпирики и мракобесия — «разум против догмы» (<code>reason_vs_dogma_or_folly</code>) — падает почти втрое: с <strong><code>35,3%</code></strong> (<code>12/34</code>) в 1940-е до <strong><code>13,3%</code></strong> (<code>8/60</code>) в 1950-е и <strong><code>12,5%</code></strong> (<code>3/24</code>) в 1980–1995-е. Напротив, главные политические оси зрелого Азимова — «автономия против патернализма» (<code>autonomy_vs_paternalism</code>, <code>11,8% → 16,7% → 20,8%</code>) и «прозрачность против спасительной лжи» (<code>transparency_vs_beneficent_deception</code>, <code>11,8% → 16,7% → 20,8%</code>) — растут и <strong>меняют модальность</strong>: если в 1940–1950-е на них господствовали жёсткие утверждения одного из полюсов, то в 1980–1995-е <strong>3 из 5</strong> упоминаний первой оси получают статус <strong>синтеза</strong>, а <strong>4 из 5</strong> упоминаний второй — <strong>синтеза или неразрешённого напряжения</strong>. Даже ось «личность против вида и коллектива» (<code>individual_vs_species_collective</code>), отсутствовавшая в 1940-е (<code>0%</code>), к 1980–1995-м поднимается до <strong><code>29,2%</code></strong> (<code>7/24</code>). Проще фраза — сложнее и горче ответ.</li>
+</li>
+<li><strong>Политические оси теряют прямолинейность раннего Просвещения.</strong> Прямая схватка <span class="idea">«разума против догмы»</span> падает почти втрое — с <strong><code>35,3%</code></strong> в 1940-е до <strong><code>12,5%</code></strong> в 1980–1995-е. Напротив, главные оси зрелого Азимова — <span class="idea">«автономия против патернализма»</span> и <span class="idea">«прозрачность против спасительной лжи»</span> — растут (<code>11,8% → 20,8%</code>) и <strong>меняют тон</strong>: в 1980-е большинство их появлений уходит в <strong>синтез или неразрешённое напряжение</strong>. Даже <span class="idea">«личность против вида и коллектива»</span>, отсутствовавшая в 1940-е, к концу жизни поднимается до <strong><code>29,2%</code></strong>. Проще фраза — сложнее и горче ответ.</li>
 </ol>
+<p><em>Проверка <button aria-expanded="false" class="glossary-term" data-term="fisher_odds_ratio" type="button">точным тестом Фишера</button>, контроль без соавторств и чувствительность к годам журнальных публикаций <button aria-expanded="false" class="glossary-term" data-term="fixup_novel" type="button">фиксапов</button> вынесены в <a href="structural-appendix.html#section-4">Методологическое приложение (§4.5)</a>.</em></p>
 <hr/>
-<h2 id="section-5">5. Ядро формулы, структурные бунтари и парадокс «невидимой прозы»</h2>
-<p>Внутри <code>canon_core</code> (<code>N=131</code>) зафиксировано <strong>90 уникальных 4-комбинаций</strong> и <strong>29 пар</strong> <code>(problem_frame × resolution_mechanism)</code>. Самая частая пара — вовсе не детективное разоблачение, как подсказывает стереотип, а <strong>системный кризис с ироническим рикошетом</strong>: <code>systemic_crisis → ironic_reversal_or_backfire</code> (<code>17</code> работ, <code>13,0%</code>). За ней идут три классических интеллектуальных узла: <code>systemic_crisis → hidden_premise_exposure</code> (<code>15</code>, <code>11,5%</code>), <code>lateral_puzzle → hidden_premise_exposure</code> (<code>11</code>, <code>8,4%</code>) и <code>whodunit_mystery → hidden_premise_exposure</code> (<code>10</code>, <code>7,6%</code>). Эти четыре ведущие связки формируют каркас из <strong>53 произведений (<code>40,5%</code> канона)</strong>, а первая десятка пар охватывает уже <strong><code>72,5%</code></strong> (<code>95</code> из <code>131</code>).</p>
-<p>Лучший пример работы лидирующей пары — <cite class="work">The Feeling of Power</cite><span class="year"> (1959)</span>, где на оси <code>automation_dependency_vs_human_competence</code> зафиксирована редкая позиция <strong><code>subverts_both</code></strong>: текст высмеивает и зависимость от компьютеров, и сам триумф возвращённого человеческого счёта. В первой части мы уже разбирали сцену у могилы Майрона Оуба; структурно же ключ к перевороту лежит чуть раньше — в холодной логике генерала Уайдера, который превращает возрождённую арифметику в программу «пилотируемых ракет» одной бюрократической фразой: <em>«Человек куда более заменим, чем компьютер»</em> (<em>"A man is much more dispensable than a computer"</em>). Возвращение разума в милитаризованной системе оборачивается не освобождением, а удешевлением расхода людей.</p>
-<p>Но куда интереснее ядра — <strong>структурные бунтари</strong>: тексты с максимальной дистанцией A3 от центроида <code>canon_core</code> (комбинация <button aria-expanded="false" class="glossary-term" data-term="hamming_z_distance" type="button">расстояния Хэмминга</button> по 7 полям и <button aria-expanded="false" class="glossary-term" data-term="jaccard_index" type="button">дистанции Jaccard</button> по осям), сопоставленной с <strong>формальным z-расстоянием A2</strong> внутри своего формата:</p>
+<h2 id="section-5">5. Ядро, бунтари и парадокс «невидимой прозы»</h2>
+<p>Внутри <code>131</code> произведения Азимова самая частая сюжетная связка — вовсе не детективное разоблачение, как подсказывает стереотип, а <strong>системный кризис с ироническим рикошетом</strong> (<code>17</code> работ, <code>13,0%</code>). За ней идут три классических интеллектуальных узла: кризис со вскрытием предпосылки (<code>15</code>), латеральная загадка с тем же ключом (<code>11</code>) и детективное убийство (<code>10</code>). Вместе эти четыре пары образуют <strong>40,5% канона</strong> (<code>53/131</code>), а первая десятка связок покрывает <strong><code>72,5%</code></strong>.</p>
+<p>Лучший пример лидера — <cite class="work">The Feeling of Power</cite><span class="year"> (1959)</span>, где текст высмеивает <em>обе</em> крайности оси <span class="idea">«автоматизация против человеческой компетентности»</span>: и зависимость от машин, и восторг от возвращённого устного счёта. Генерал Уайдер переводит возрождённую арифметику в программу пилотируемых ракет одной ледяной фразой: <em>«Человек куда более заменим, чем компьютер»</em> (<em>"A man is much more dispensable than a computer"</em>). Возвращение разума в милитаризованной системе оборачивается не свободой, а удешевлением расхода людей.</p>
+<p>Но куда интереснее ядра — <strong>структурные бунтари</strong>, если сопоставить, насколько необычно произведение <em>по сюжетной конструкции</em> и насколько оно выбивается <em>по словесной форме</em> (в перцентилях внутри собственного формата):</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
 <th style="text-align:left">Произведение</th>
 <th style="text-align:center">Год</th>
-<th style="text-align:center">Формат</th>
-<th style="text-align:center">Перцентиль A3</th>
-<th style="text-align:center">Перцентиль A2</th>
-<th style="text-align:left">Сигнатура (<code>problem → resolution → outcome</code>)</th>
+<th style="text-align:center">Необычность сюжета</th>
+<th style="text-align:center">Необычность формы</th>
+<th style="text-align:left">Как устроен сюжет</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td style="text-align:left"><cite class="work">The Last Question</cite><span class="year"> (1956)</span></td>
 <td style="text-align:center">1956</td>
-<td style="text-align:center"><code>short_story</code></td>
-<td style="text-align:center"><strong>100%</strong> (0,932)</td>
-<td style="text-align:center"><strong>13%</strong> (0,50)</td>
-<td style="text-align:left"><code>cosmic_epistemic_riddle</code> → <code>cosmic_transcendence_leap</code> → <code>cosmic_transcendence</code></td>
+<td style="text-align:center"><strong>100%</strong></td>
+<td style="text-align:center"><strong>13%</strong></td>
+<td style="text-align:left">Космологическая загадка → трансцендентный скачок</td>
 </tr>
 <tr>
 <td style="text-align:left"><cite class="work">The Bicentennial Man</cite><span class="year"> (1976)</span></td>
 <td style="text-align:center">1976</td>
-<td style="text-align:center"><code>short_story</code></td>
-<td style="text-align:center"><strong>99%</strong> (0,917)</td>
-<td style="text-align:center">90% (1,34)</td>
-<td style="text-align:left"><code>identity_recognition_quest</code> → <code>existential_sacrifice_or_compromise</code> → <code>rule_patched</code></td>
+<td style="text-align:center"><strong>99%</strong></td>
+<td style="text-align:center">90%</td>
+<td style="text-align:left">Поиск субъектности → жертва бессмертием → патч правил</td>
 </tr>
 <tr>
 <td style="text-align:left"><cite class="work">The Positronic Man</cite><span class="year"> (1992)</span> <em>(соавт.)</em></td>
 <td style="text-align:center">1992</td>
-<td style="text-align:center"><code>novel</code></td>
-<td style="text-align:center"><strong>98%</strong> (0,906)</td>
-<td style="text-align:center">92% (1,42)</td>
-<td style="text-align:left"><code>identity_recognition_quest</code> → <code>existential_sacrifice_or_compromise</code> → <code>rule_patched</code></td>
+<td style="text-align:center"><strong>98%</strong></td>
+<td style="text-align:center">92%</td>
+<td style="text-align:left">Поиск субъектности → жертва бессмертием → патч правил</td>
 </tr>
 <tr>
 <td style="text-align:left"><cite class="work">The Last Trump</cite><span class="year"> (1955)</span></td>
 <td style="text-align:center">1955</td>
-<td style="text-align:center"><code>short_story</code></td>
-<td style="text-align:center"><strong>98%</strong> (0,882)</td>
-<td style="text-align:center">63% (0,90)</td>
-<td style="text-align:left"><code>systemic_crisis</code> → <code>rule_override_or_redefinition</code> → <code>rule_patched</code></td>
+<td style="text-align:center"><strong>98%</strong></td>
+<td style="text-align:center">63%</td>
+<td style="text-align:left">Системный кризис → перетолкование декрета → патч правил</td>
 </tr>
 <tr>
 <td style="text-align:left"><cite class="work">Half-Breed</cite><span class="year"> (1940)</span></td>
 <td style="text-align:center">1940</td>
-<td style="text-align:center"><code>short_story</code></td>
-<td style="text-align:center"><strong>97%</strong> (0,874)</td>
-<td style="text-align:center"><strong>19%</strong> (0,56)</td>
-<td style="text-align:left"><code>identity_recognition_quest</code> → <code>survival_escape_action</code> → <code>order_superseded</code></td>
+<td style="text-align:center"><strong>97%</strong></td>
+<td style="text-align:center"><strong>19%</strong></td>
+<td style="text-align:left">Поиск идентичности → побег → смена порядка</td>
 </tr>
 <tr>
 <td style="text-align:left"><cite class="work">The Gentle Vultures</cite><span class="year"> (1957)</span></td>
 <td style="text-align:center">1957</td>
-<td style="text-align:center"><code>short_story</code></td>
-<td style="text-align:center"><strong>96%</strong> (0,874)</td>
-<td style="text-align:center"><strong>1%</strong> (0,13)</td>
-<td style="text-align:left"><code>ethical_dilemma</code> → <code>existential_sacrifice_or_compromise</code> → <code>unresolved_paradox</code></td>
+<td style="text-align:center"><strong>96%</strong></td>
+<td style="text-align:center"><strong>1%</strong></td>
+<td style="text-align:left">Этическая дилемма → отказ от удара → открытый парадокс</td>
 </tr>
 <tr>
 <td style="text-align:left"><cite class="work">Cal</cite><span class="year"> (1991)</span></td>
 <td style="text-align:center">1991</td>
-<td style="text-align:center"><code>short_story</code></td>
-<td style="text-align:center"><strong>95%</strong> (0,861)</td>
-<td style="text-align:center">74% (1,06)</td>
-<td style="text-align:left"><code>identity_recognition_quest</code> → <code>ironic_reversal_or_backfire</code> → <code>unresolved_paradox</code></td>
+<td style="text-align:center"><strong>95%</strong></td>
+<td style="text-align:center">74%</td>
+<td style="text-align:left">Поиск идентичности → иронический рикошет → открытый парадокс</td>
 </tr>
 <tr>
 <td style="text-align:left"><cite class="work">Segregationist</cite><span class="year"> (1967)</span></td>
 <td style="text-align:center">1967</td>
-<td style="text-align:center"><code>short_story</code></td>
-<td style="text-align:center"><strong>95%</strong> (0,859)</td>
-<td style="text-align:center">95% (1,59)</td>
-<td style="text-align:left"><code>ethical_dilemma</code> → <code>ironic_reversal_or_backfire</code> → <code>unresolved_paradox</code></td>
+<td style="text-align:center"><strong>95%</strong></td>
+<td style="text-align:center">95%</td>
+<td style="text-align:left">Этическая дилемма → иронический рикошет → открытый парадокс</td>
 </tr>
 <tr>
 <td style="text-align:left"><cite class="work">The Winnowing</cite><span class="year"> (1976)</span></td>
 <td style="text-align:center">1976</td>
-<td style="text-align:center"><code>short_story</code></td>
-<td style="text-align:center"><strong>93%</strong> (0,857)</td>
-<td style="text-align:center">82% (1,17)</td>
-<td style="text-align:left"><code>ethical_dilemma</code> → <code>existential_sacrifice_or_compromise</code> → <code>unresolved_paradox</code></td>
+<td style="text-align:center"><strong>93%</strong></td>
+<td style="text-align:center">82%</td>
+<td style="text-align:left">Этическая дилемма → жертва → открытый парадокс</td>
 </tr>
 <tr>
 <td style="text-align:left"><cite class="work">The End of Eternity</cite><span class="year"> (1955)</span></td>
 <td style="text-align:center">1955</td>
-<td style="text-align:center"><code>novel</code></td>
-<td style="text-align:center"><strong>92%</strong> (0,851)</td>
-<td style="text-align:center"><strong>3%</strong> (0,34)</td>
-<td style="text-align:left"><code>systemic_crisis</code> → <code>system_dismantled</code> → <code>control_dismantled</code></td>
+<td style="text-align:center"><strong>92%</strong></td>
+<td style="text-align:center"><strong>3%</strong></td>
+<td style="text-align:left">Системный кризис → демонтаж института → конец контроля</td>
 </tr>
 <tr>
 <td style="text-align:left"><cite class="work">Insert Knob A in Hole B</cite><span class="year"> (1957)</span></td>
 <td style="text-align:center">1957</td>
-<td style="text-align:center"><code>short_story</code></td>
-<td style="text-align:center"><strong>26%</strong> (0,695)</td>
-<td style="text-align:center"><strong>99%</strong> (2,67)</td>
-<td style="text-align:left"><code>systemic_crisis</code> → <code>ironic_reversal_or_backfire</code> → <code>unresolved_paradox</code></td>
+<td style="text-align:center"><strong>26%</strong></td>
+<td style="text-align:center"><strong>99%</strong></td>
+<td style="text-align:left">Системный кризис → иронический рикошет → открытый парадокс</td>
 </tr>
 <tr>
 <td style="text-align:left"><cite class="work">The Message</cite><span class="year"> (1956)</span></td>
 <td style="text-align:center">1956</td>
-<td style="text-align:center"><code>short_story</code></td>
-<td style="text-align:center"><strong>4%</strong> (0,635)</td>
-<td style="text-align:center"><strong>94%</strong> (1,43)</td>
-<td style="text-align:left"><code>lateral_puzzle</code> → <code>ironic_reversal_or_backfire</code> → <code>norm_restored</code></td>
+<td style="text-align:center"><strong>4%</strong></td>
+<td style="text-align:center"><strong>94%</strong></td>
+<td style="text-align:left">Латеральная загадка → иронический рикошет → возврат нормы</td>
 </tr>
 </tbody>
 </table></div>
-<p>Из этой таблицы выпрыгивает <strong>парадокс «невидимой прозы»</strong>, который любят упоминать критики, но раньше никто не фиксировал в цифрах. Самые радикальные структурные эксперименты Азимова — <cite class="work">The Gentle Vultures</cite><span class="year"> (1957)</span> (<code>A3</code>: <strong>96-й</strong> перцентиль vs <code>A2</code>: <strong>1-й</strong>, абсолютная норма по диалогу <code>46,4%</code> и <button aria-expanded="false" class="glossary-term" data-term="mtld" type="button">MTLD</button> <code>90,7</code>!), <cite class="work">The End of Eternity</cite><span class="year"> (1955)</span> (<code>A3</code>: <strong>92-й</strong> vs <code>A2</code>: <strong>3-й</strong>) и <cite class="work">The Last Question</cite><span class="year"> (1956)</span> (<code>A3</code>: <strong>100-й</strong> vs <code>A2</code>: <strong>13-й</strong>) — написаны его <strong>самой обыденной, прозрачной, статистически «незаметной» прозой</strong>. В <em>The Gentle Vultures</em> инопланетные наблюдатели отказываются нанести превентивный ядерный удар по Земле именно потому, что такой шаг превратил бы их самих в хищников:</p>
+<p>Отсюда выпрыгивает <strong>парадокс «невидимой прозы»</strong>. Самые дерзкие структурные эксперименты Азимова — <cite class="work">The Gentle Vultures</cite><span class="year"> (1957)</span> (<code>96%</code> по сюжету vs <strong><code>1%</code></strong> по форме!), <cite class="work">The End of Eternity</cite><span class="year"> (1955)</span> (<code>92%</code> vs <strong><code>3%</code></strong>) и <cite class="work">The Last Question</cite><span class="year"> (1956)</span> (<code>100%</code> vs <strong><code>13%</code></strong>) — написаны его <strong>самым обыденным, статистически «незаметным» языком</strong>. В <em>The Gentle Vultures</em> инопланетные наблюдатели отказываются от превентивного ядерного удара по Земле, потому что иначе сами станут хищниками:</p>
 <blockquote>
 <p>«Они не могли сбросить бомбу ради всей Галактики. Если бы могли, они сами мыслили бы как крупные приматы — а есть вещи и похуже, чем просто конец всего сущего. Деви-эн подумал о стервятниках» (<em>"and there are worse things than merely the end of everything. Devi-en thought of the vultures."</em>).</p>
 </blockquote>
-<p>То же самое в коротких этических выбросах: в <cite class="work">The Last Trump</cite><span class="year"> (1955)</span> ангел Этериэль спасает мир от «неотменимого» декрета о конце света в 1957 году буквалистской лазейкой относительности календаря — чтобы в финале на стене проступила рогатая тень Аримана, готовящего календарь Атомной эры; в <cite class="work">Segregationist</cite><span class="year"> (1967)</span> хирург-кибернетик, отстаивающий чистоту природы против «полукровок» (<em>"mongrelization"</em>), стерилизует собственные руки в раскалённой печи — <em>«и на его полированном металлическом лице (как всегда) не было ни тени выражения»</em> (<em>"on his burnished metal face there was (as always) no sign of expression"</em>); в <cite class="work">The Winnowing</cite><span class="year"> (1976)</span> биохимик Родман, отказываясь стать палачом «отбора», подмешивает смертельный препарат в бутерброды с яичным салатом для пятнадцати членов Всемирного продовольственного совета и для самого себя (<em>«Я подогнал ЛП под собственную биохимию, так что уйду быстро»</em> / <em>"I matched the LP to my own biochemistry, so I will go fast"</em>). Вся драма спрятана внутрь конструкции, а не в барочный синтаксис.</p>
-<p>Обратный полюс таблицы симметрично подтверждает правило: формальные выбросы <cite class="work">Insert Knob A in Hole B</cite><span class="year"> (1957)</span> (<code>304</code> слова, <code>11,6%</code> диалога, <code>A2</code> <strong>99-й</strong> перцентиль vs <code>A3</code> <strong>26-й</strong>) и <cite class="work">The Message</cite><span class="year"> (1956)</span> (<code>591</code> слово, <code>12,6%</code> диалога, <code>A2</code> <strong>94-й</strong> vs <code>A3</code> <strong>4-й</strong>) — это предельно сжатые скетчи, но по структуре они сидят прямо в сердце модального ядра. В первом присланный на станцию робот-сборщик оказывается в ящике в виде <em>«пятисот отдельных деталей — и одной расплывчатой, двусмысленной инструкции по сборке»</em> (<em>"five hundred separate pieces-and one blurred and ambiguous direction sheet for assemblage"</em>); во втором наблюдатель из XXX века выцарапывает на доске в разбомблённом Оране легендарное граффити <em>«Джордж Килрой. Он был здесь!»</em> (<em>"George Kilroy. He was there!"</em>).</p>
-<p>Наконец, структурное кодирование вскрывает, как Азимов <strong>мыслил через контрпримеры</strong>. Внутри основного канона найдены <strong>5 <button aria-expanded="false" class="glossary-term" data-term="binary_oppositions" type="button">бинарных осей</button> с прямым полярным конфликтом между полюсами</strong>:</p>
+<p>В <cite class="work">The Last Trump</cite><span class="year"> (1955)</span> ангел Этериэль спасает мир от конца света календарной лазейкой — и на стене проступает рогатая тень Аримана, готовящего календарь Атомной эры; в <cite class="work">Segregationist</cite><span class="year"> (1967)</span> хирург-кибернетик, порицающий «смешение», стерилизует руки в печи — <em>«и на его полированном металлическом лице (как всегда) не было ни тени выражения»</em>; в <cite class="work">The Winnowing</cite><span class="year"> (1976)</span> биохимик Родман, отказываясь стать палачом «отбора», подмешивает яд в сэндвичи для совета и для себя. Вся драма спрятана внутрь конструкции, а не в пышный синтаксис. На обратном полюсе миниатюры <cite class="work">Insert Knob A in Hole B</cite><span class="year"> (1957)</span> (робот в коробке <em>«из пятисот деталей и одной двусмысленной инструкции»</em>) и <cite class="work">The Message</cite><span class="year"> (1956)</span> (граффити <em>«Джордж Килрой. Он был здесь!»</em> в разбомблённом Оране) предельно необычны по форме скетча — но сюжетно лежат прямо в сердце ядра.</p>
+<p>Наконец, внутри канона найдены <strong>пять ценностных осей с прямым полярным конфликтом</strong> — Азимов мыслил через контрпримеры:</p>
 <ul>
-<li><span class="idea">«автономия против патернализма»</span> (<code>6</code> за первый полюс vs <code>5</code> за второй, плюс <code>4</code> синтеза, <code>2</code> подрыва обоих полюсов и <code>2</code> неразрешённых напряжения) — конфликт вспыхивает ещё в 1940 году (<cite class="work">Half-Breed</cite><span class="year"> (1940)</span> vs <cite class="work">Homo Sol</cite><span class="year"> (1940)</span>);</li>
-<li><span class="idea">«личность против вида и коллектива»</span> (<code>6</code> vs <code>3</code>, <code>7</code> синтезов, <code>4</code> неразрешённых) — хрестоматийная дуэль в один 1950 год: <cite class="work">Green Patches</cite><span class="year"> (1950)</span> (за личность) против <cite class="work">The Evitable Conflict</cite><span class="year"> (1950)</span> (за вид и опеку);</li>
-<li><span class="idea">«прозрачность против спасительной лжи»</span> (<code>7</code> vs <code>8</code>, <code>2</code> синтеза, <code>1</code> подрыв обоих полюсов, <code>2</code> неразрешённых) — парная коллизия 1941 года: <cite class="work">Liar!</cite><span class="year"> (1941)</span> (за открытую истину) против <cite class="work">The Secret Sense</cite><span class="year"> (1941)</span> (за полезную иллюзию);</li>
-<li><span class="idea">«программный закон против моральной субъектности»</span> (<code>2</code> vs <code>3</code>, <code>2</code> синтеза, <code>1</code> неразрешённое);</li>
-<li><span class="idea">«ненасильственный рычаг против принуждения»</span> (<code>12</code> за рычаг против единственного исключения во всём каноне) — ранняя космическая эпопея <cite class="work">Black Friar of the Flame</cite><span class="year"> (1942)</span>, где единственным выходом против истребления человечества оказывается таранная атака кораблей-игл: <em>«Флот Родины лазинуитов разгромлен — и тоже иглами»</em> (<em>"The Lhasinuic Home Fleet has been smashed- and also with the needles"</em>).</li>
+<li><span class="idea">«автономия против патернализма»</span> (<code>6</code> vs <code>5</code>, плюс синтез и открытые финалы) — спор вспыхивает ещё в 1940 году (<em>Half-Breed</em> vs <em>Homo Sol</em>);</li>
+<li><span class="idea">«личность против вида и коллектива»</span> (<code>6</code> vs <code>3</code>) — дуэль в один <strong>1950 год</strong>: <cite class="work">Green Patches</cite><span class="year"> (1950)</span> против <cite class="work">The Evitable Conflict</cite><span class="year"> (1950)</span>;</li>
+<li><span class="idea">«прозрачность против спасительной лжи»</span> (<code>7</code> vs <code>8</code>) — парная коллизия <strong>1941 года</strong>: <cite class="work">Liar!</cite><span class="year"> (1941)</span> против <cite class="work">The Secret Sense</cite><span class="year"> (1941)</span>;</li>
+<li><span class="idea">«программный закон против моральной субъектности»</span> (<code>2</code> vs <code>3</code>);</li>
+<li><span class="idea">«ненасильственный рычаг против принуждения»</span> (<code>12</code> за рычаг против единственного исключения во всём каноне — космической эпопеи <cite class="work">Black Friar of the Flame</cite><span class="year"> (1942)</span>, где выходом оказывается таранная атака кораблей-игл).</li>
 </ul>
-<p>Азимов не писал памфлетов с единственной правдой: он держал открытые поля, на которых каждый тезис получал собственный контрэксперимент.</p>
+<p><em>Сырые <button aria-expanded="false" class="glossary-term" data-term="hamming_z_distance" type="button">расстояния Хэмминга</button>, z-компоненты и методика расчёта выбросов приведены в <a href="structural-appendix.html#section-2">Методологическом приложении (§2)</a>.</em></p>
 <hr/>
-<h2 id="section-6">6. Структурное зеркало эпигонов: реквизит вместо движка</h2>
-<p>В первой части сравнение с 27 межавторскими книгами шло по словарю (<code>aircar</code>, <code>comlink</code>, <code>robot</code>). Структурный слой B3 (строго <strong>19 сольных романов Азимова против 26 межавторских романов</strong>) показывает куда более резкую подмену — то, что можно назвать <strong>эффектом фанфика</strong>:</p>
+<h2 id="section-6">6. Зеркало продолжателей: реквизит вместо движка</h2>
+<p>Строгое сопоставление <strong>19 сольных романов Азимова</strong> и <strong>26 межавторских романов</strong> показывает явление, которое проще всего назвать <strong>эффектом фанфика</strong>: последователи гипертрофировали фирменный реквизит вселенной, заменив её макромасштабный движок на локальный триллер.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th style="text-align:left">Поле / <button aria-expanded="false" class="glossary-term" data-term="binary_oppositions" type="button">бинарная ось</button></th>
-<th style="text-align:left">Код</th>
-<th style="text-align:center"><code>canon_solo</code> (N=19)</th>
-<th style="text-align:center"><code>shared_universe</code> (N=26)</th>
-<th style="text-align:center">Сдвиг Δ (п.п.)</th>
+<th style="text-align:left">Что изменилось у продолжателей (по сравнению с Азимовым)</th>
+<th style="text-align:center">Азимов (<code>N=19</code>)</th>
+<th style="text-align:center">Продолжатели (<code>N=26</code>)</th>
+<th style="text-align:center">Сдвиг (п.п.)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><code>binary_axis</code></td>
-<td style="text-align:left"><code>programmed_rule_vs_moral_agency</code></td>
+<td style="text-align:left">Этика и законы робототехники</td>
 <td style="text-align:center">10,5%</td>
 <td style="text-align:center"><strong>61,5%</strong></td>
 <td style="text-align:center"><strong>+51,0</strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>spatial_topology</code></td>
-<td style="text-align:left"><code>planetary</code></td>
+<td style="text-align:left">Планетарный масштаб (вместо галактического)</td>
 <td style="text-align:center">26,3%</td>
 <td style="text-align:center"><strong>73,1%</strong></td>
 <td style="text-align:center"><strong>+46,8</strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>opponent_nature</code></td>
-<td style="text-align:left"><code>self_interested_criminal_or_saboteur</code></td>
+<td style="text-align:left">Противник — корыстный преступник или саботажник</td>
 <td style="text-align:center">10,5%</td>
 <td style="text-align:center"><strong>50,0%</strong></td>
 <td style="text-align:center"><strong>+39,5</strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>subject_role</code></td>
-<td style="text-align:left"><code>technical_troubleshooter</code></td>
+<td style="text-align:left">Герой — полевой техник</td>
 <td style="text-align:center">5,3%</td>
 <td style="text-align:center"><strong>42,3%</strong></td>
 <td style="text-align:center"><strong>+37,0</strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>focalization</code></td>
-<td style="text-align:left"><code>shifting_multi_pov_ensemble</code></td>
-<td style="text-align:center">52,6%</td>
-<td style="text-align:center"><strong>80,8%</strong></td>
-<td style="text-align:center"><strong>+28,2</strong></td>
-</tr>
-<tr>
-<td style="text-align:left"><code>opponent_nature</code></td>
-<td style="text-align:left"><code>literal_rule_deadlock</code></td>
+<td style="text-align:left">Тупик буквального правила</td>
 <td style="text-align:center">0,0%</td>
 <td style="text-align:center"><strong>26,9%</strong></td>
 <td style="text-align:center"><strong>+26,9</strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>system_outcome</code></td>
-<td style="text-align:left"><code>unresolved_paradox</code></td>
+<td style="text-align:left">Неразрешённый парадокс в финале</td>
 <td style="text-align:center">0,0%</td>
 <td style="text-align:center"><strong>26,9%</strong></td>
 <td style="text-align:center"><strong>+26,9</strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>problem_frame</code></td>
-<td style="text-align:left"><code>sabotage_or_survival_threat</code></td>
-<td style="text-align:center">10,5%</td>
-<td style="text-align:center"><strong>34,6%</strong></td>
-<td style="text-align:center"><strong>+24,1</strong></td>
-</tr>
-<tr>
-<td style="text-align:left"><code>resolution_mechanism</code></td>
-<td style="text-align:left"><code>survival_escape_action</code></td>
-<td style="text-align:center">10,5%</td>
-<td style="text-align:center"><strong>30,8%</strong></td>
-<td style="text-align:center"><strong>+20,3</strong></td>
-</tr>
-<tr>
-<td style="text-align:left"><code>problem_frame</code></td>
-<td style="text-align:left"><code>systemic_crisis</code></td>
+<td style="text-align:left">Системный кризис</td>
 <td style="text-align:center"><strong>68,4%</strong></td>
 <td style="text-align:center">26,9%</td>
 <td style="text-align:center"><strong>−41,5</strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>system_outcome</code></td>
-<td style="text-align:left"><code>order_superseded</code></td>
+<td style="text-align:left">Смена цивилизационного порядка</td>
 <td style="text-align:center"><strong>52,6%</strong></td>
 <td style="text-align:center">11,5%</td>
 <td style="text-align:center"><strong>−41,1</strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>binary_axis</code></td>
-<td style="text-align:left"><code>individual_vs_species_collective</code></td>
+<td style="text-align:left">Конфликт «личность против вида»</td>
 <td style="text-align:center"><strong>52,6%</strong></td>
 <td style="text-align:center">15,4%</td>
 <td style="text-align:center"><strong>−37,2</strong></td>
 </tr>
 <tr>
-<td style="text-align:left"><code>opponent_nature</code></td>
-<td style="text-align:left"><code>geopolitical_adversary</code></td>
-<td style="text-align:center"><strong>42,1%</strong></td>
-<td style="text-align:center">7,7%</td>
-<td style="text-align:center"><strong>−34,4</strong></td>
-</tr>
-<tr>
-<td style="text-align:left"><code>subject_role</code></td>
-<td style="text-align:left"><code>dissident_scientist</code></td>
-<td style="text-align:center"><strong>26,3%</strong></td>
-<td style="text-align:center">0,0%</td>
-<td style="text-align:center"><strong>−26,3</strong></td>
-</tr>
-<tr>
-<td style="text-align:left"><code>spatial_topology</code></td>
-<td style="text-align:left"><code>galactic</code></td>
-<td style="text-align:center"><strong>52,6%</strong></td>
-<td style="text-align:center">26,9%</td>
-<td style="text-align:center"><strong>−25,7</strong></td>
-</tr>
-<tr>
-<td style="text-align:left"><code>resolution_mechanism</code></td>
-<td style="text-align:left"><code>hidden_premise_exposure</code></td>
+<td style="text-align:left">Вскрытие скрытой предпосылки</td>
 <td style="text-align:center"><strong>57,9%</strong></td>
 <td style="text-align:center">34,6%</td>
 <td style="text-align:center"><strong>−23,3</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>Последователи не забыли наследие Азимова — они <strong>гипертрофировали его узнаваемый реквизит</strong>, одновременно выменяв макромасштабный мыслительный движок на локальный триллер. Споры о Трёх законах и моральной субъектности роботов взлетели на <strong><code>+51,0 п.п.</code></strong> (в сольных романах Азимова они встречаются всего в <code>10,5%</code>, потому что там робот чаще служит политическим зеркалом или стражем истории, а не головоломкой для механика!). Тупики буквальных правил выросли с <strong><code>0,0%</code> до <code>26,9%</code></strong>. Пространство сжалось с галактического (<code>−25,7</code>) до планетарного (<code>+46,8</code>), а место геополитического соперника (<code>−34,4</code>) и диссидента-учёного (<code>−26,3</code>) заняли корыстный саботажник (<code>+39,5</code>) и полевой техник (<code>+37,0</code>), спасающий команду побегом (<code>+20,3</code>) в ансамблевом многоточечном повествовании (<code>+28,2</code>). При этом исчезли именно те качества, ради которых цикл вообще создавался: <strong>системные кризисы (<code>−41,5</code>), смена цивилизационного порядка (<code>−41,1</code>), конфликт личности и вида (<code>−37,2</code>) и дедуктивный слом скрытой предпосылки (<code>−23,3</code>)</strong>.</p>
-<p>Отдельный тест качества кодебука — то, что без единой подсказки о фамилиях авторов он автоматически развёл межавторский корпус на <strong>четыре чёткие подгруппы</strong>:</p>
-<div class="table-wrap"><table>
-<thead>
-<tr>
-<th style="text-align:left">Подгруппа <code>shared_universe</code></th>
-<th style="text-align:center">N</th>
-<th style="text-align:center">Диалог</th>
-<th style="text-align:center"><button aria-expanded="false" class="glossary-term" data-term="mtld" type="button">MTLD</button></th>
-<th style="text-align:center">Централ.</th>
-<th style="text-align:left">Топ <code>problem_frame</code></th>
-<th style="text-align:left">Топ <code>resolution_mechanism</code></th>
-<th style="text-align:left">Топ <code>opponent_nature</code></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align:left"><em>Robot City / Aliens / Time</em></td>
-<td style="text-align:center">18</td>
-<td style="text-align:center">40,0%</td>
-<td style="text-align:center">99,6</td>
-<td style="text-align:center">0,403</td>
-<td style="text-align:left"><code>sabotage_or_survival_threat</code> 50,0%</td>
-<td style="text-align:left"><code>survival_escape_action</code> 44,4%</td>
-<td style="text-align:left"><code>self_interested_criminal_or_saboteur</code> 50,0%</td>
-</tr>
-<tr>
-<td style="text-align:left"><em>Caliban</em> (Р. М. Аллен)</td>
-<td style="text-align:center">3</td>
-<td style="text-align:center"><strong>33,3%</strong></td>
-<td style="text-align:center"><strong>87,8</strong></td>
-<td style="text-align:center">0,416</td>
-<td style="text-align:left"><code>whodunit_mystery</code> 66,7%</td>
-<td style="text-align:left"><code>hidden_premise_exposure</code> 66,7%</td>
-<td style="text-align:left"><code>self_interested_criminal_or_saboteur</code> 66,7%</td>
-</tr>
-<tr>
-<td style="text-align:left"><em>2nd Foundation Trilogy</em> (БББ)</td>
-<td style="text-align:center">3</td>
-<td style="text-align:center">38,4%</td>
-<td style="text-align:center"><strong>148,8</strong></td>
-<td style="text-align:center">0,402</td>
-<td style="text-align:left"><strong><code>systemic_crisis</code> 100,0%</strong></td>
-<td style="text-align:left"><code>hidden_premise_exposure</code> 66,7%</td>
-<td style="text-align:left"><code>benevolent_control_system</code> 66,7%</td>
-</tr>
-<tr>
-<td style="text-align:left"><em>Robot Mystery</em> (М. Тидеманн) <em>(n&lt;3)</em></td>
-<td style="text-align:center">2</td>
-<td style="text-align:center"><strong>47,2%</strong></td>
-<td style="text-align:center">117,7</td>
-<td style="text-align:center"><strong>0,261</strong></td>
-<td style="text-align:left"><code>whodunit_mystery</code> 100,0%</td>
-<td style="text-align:left"><code>hidden_premise_exposure</code> 100,0%</td>
-<td style="text-align:left"><code>self_interested_criminal_or_saboteur</code> 100,0%</td>
-</tr>
-</tbody>
-</table></div>
-<p>18 потоковых романов (<em>Robot City</em>, <em>Robots and Aliens</em>, <em>Robots in Time</em>) держат всю «триллерную» статистику слоя D (<code>50%</code> угроз выживанию и <code>44,4%</code> побегов). Трилогия Роджера Макбрайда Аллена (<cite class="work">Caliban</cite><span class="year"> (1993)</span>, <cite class="work">Inferno</cite><span class="year"> (1994)</span>, <cite class="work">Utopia</cite><span class="year"> (1996)</span>) единственной почти попадает в азимовскую словарную аскезу (<code>MTLD</code> <code>87,8</code>, но с самой низкой долей диалогов — <code>33,3%</code>) и строит настоящий детективный капкан с перепроверкой предпосылок. Детективная дилогия Марка Тидеманна <em>(пограничная выборка <code>n=2</code>: <cite class="work">Mirage</cite><span class="year"> (2000)</span>, <cite class="work">Chimera</cite><span class="year"> (2001)</span>)</em> возвращает высокую диалоговость (<code>47,2%</code>) и классическое разоблачение, но распыляет граф персонажей (<code>0,261</code>). И только <strong>Вторая трилогия Основания</strong> (Грегори Бенфорд, Грег Бир, Дэвид Брин: <cite class="work">Foundation's Fear</cite><span class="year"> (1997)</span>, <cite class="work">Foundation and Chaos</cite><span class="year"> (1998)</span>, <cite class="work">Foundation's Triumph</cite><span class="year"> (1998)</span>) удерживает <code>100%</code> системных кризисов и спорит о природе благодетельного контроля — но совсем не азимовским языком: её средний MTLD взлетает до <strong><code>148,8</code></strong> (пик — <strong><code>182,9</code></strong> в <em>Foundation's Triumph</em> Брина, где Дэниел клянётся через пятьсот лет спросить волю человечества, тайком планируя подсунуть ей <em>«человека, который всегда прав»</em> / <em>"a man who is always right"</em>, а в <em>Foundation's Fear</em> Бенфорда Гэри Селдон спорит с цифровыми симуляциями Вольтера и Жанны д'Арк). Повторить мысль Азимова продолжателям удавалось редко — но когда это случалось, они неизбежно делали это чужим, куда более барочным языком.</p>
+<p>Показательно, что без единой подсказки о фамилиях авторов наша анкета сама развела межавторский корпус на <strong>четыре непохожих полюса</strong>:</p>
+<ul>
+<li><strong>Потоковый триллер (<code>18</code> книг: <em>Robot City</em>, <em>Robots and Aliens</em>, <em>Robots in Time</em>):</strong> держит половину угроз выживанию (<code>50%</code>) и почти половину экшен-побегов (<code>44,4%</code>).</li>
+<li><strong>Трилогия Роджера Макбрайда Аллена (<cite class="work">Caliban</cite><span class="year"> (1993)</span>, <cite class="work">Inferno</cite><span class="year"> (1994)</span>, <cite class="work">Utopia</cite><span class="year"> (1996)</span>):</strong> единственная почти попадает в азимовскую словарную аскезу (<button aria-expanded="false" class="glossary-term" data-term="mtld" type="button">MTLD</button> <code>87,8</code>, но с самой низкой долей диалогов — <code>33,3%</code>) и честно переосмысляет законы через детективный капкан.</li>
+<li><strong>Дилогия Марка Тидеманна (<cite class="work">Mirage</cite><span class="year"> (2000)</span>, <cite class="work">Chimera</cite><span class="year"> (2001)</span>):</strong> возвращает высокую диалоговость (<code>47,2%</code>) и классическое разоблачение, но распыляет центр тяжести графа персонажей.</li>
+<li><strong>Вторая трилогия Основания (Бенфорд, Бир, Брин: <cite class="work">Foundation's Fear</cite><span class="year"> (1997)</span>, <cite class="work">Foundation and Chaos</cite><span class="year"> (1998)</span>, <cite class="work">Foundation's Triumph</cite><span class="year"> (1998)</span>):</strong> единственная удерживает <code>100%</code> системных кризисов и спорит о природе благодетельного контроля — но совсем не азимовским слогом: её средний MTLD взлетает до <strong><code>148,8</code></strong> (пик — <strong><code>182,9</code></strong> в <em>Foundation's Triumph</em> Брина, где Дэниел планирует подсунуть человечеству <em>«человека, который всегда прав»</em>, а у Бенфорда Селдон беседует с цифровыми копиями Вольтера и Жанны д'Арк). Повторить мысль Азимова продолжателям удавалось редко — и почти всегда куда более барочным языком.</li>
+</ul>
 <hr/>
-<h2 id="section-7">7. Границы прибора и новая карта чтения Азимова</h2>
-<p>Любое количественное исследование гуманитарного корпуса стоит ровно столько, сколько выдерживают его проверки на собственные слепые пятна. Перед публикацией все данные прошли четыре независимых аудита:</p>
-<ol>
-<li><strong>Межмодельная проверка (<code>flash</code> vs <code>pro</code> на 14 стратифицированных произведениях).</strong> Чтобы исключить риск, что асимметрия переходов и сдвиги B3 — лишь монокультурный артефакт одной модели <code>flash</code>, 14 текстов всех эпох и слоёв (включая <cite class="work">Nightfall</cite><span class="year"> (1941)</span>, <cite class="work">The Evitable Conflict</cite><span class="year"> (1950)</span>, <cite class="work">Foundation</cite><span class="year"> (1951)</span>, <cite class="work">Caves of Steel</cite><span class="year"> (1953)</span>, <cite class="work">Robots And Empire</cite><span class="year"> (1985)</span>, <cite class="work">Odyssey</cite><span class="year"> (1987)</span> и <cite class="work">Caliban</cite><span class="year"> (1993)</span>) были слепо перекодированы моделью <strong><code>pro</code></strong> по тому же закрытому кодебуку. Результат превзошёл калибровку: <strong>6 из 7 категориальных полей показали <code>100,0%</code> совпадения (<code>κ = 1,000</code>)</strong> — в том числе механизм разрешения и системный исход, на которых держится главный вывод раздела 3. Единственные 2 расхождения пришлись на рамку проблемы (<strong><code>85,7%</code></strong>, <code>κ = 0,813</code>): <em>Nightfall</em> (системный кризис vs космологическая загадка) и <em>The Evitable Conflict</em> (системный кризис vs парадокс правил). По <button aria-expanded="false" class="glossary-term" data-term="binary_oppositions" type="button">бинарным осям</button> средний <button aria-expanded="false" class="glossary-term" data-term="jaccard_index" type="button">Jaccard</button> составил <strong><code>0,857</code></strong>, согласие позиций на общих осях — <strong><code>96,3%</code> (<code>26/27</code>)</strong> (единственное отличие — <em>Robots and Empire</em> на оси программных законов и моральной субъектности: синтез vs утверждение субъектности), доля пустых <code>[]</code> — одинаковые <code>2/14</code> у обеих моделей. <em>Честная оговорка:</em> обе модели принадлежат семейству Gemini, так что проверка доказывает устойчивость между уровнями мощности, а не между независимыми лабораториями или живыми кодировщиками.</li>
-<li><strong>Аудит «необъяснённого остатка» на 15 периферийных произведениях.</strong> Мы намеренно подали на проверку самые неудобные для серьёзной нарратологии тексты (<em>Azazel</em>, <em>Norby</em>, <em>Fantastic Voyage</em>, <em>Black Widowers</em>, <em>Wendell Urth</em>, ранние юморески и мистификации). Проверка честно зафиксировала <strong>значительную слепую зону в <code>12</code> случаях из <code>15</code></strong>, мелкое упрощение в <code>2</code> и полное попадание лишь в <code>1</code> (классический детектив <cite class="work">The Dying Night</cite><span class="year"> (1956)</span>). Повторяющиеся слепые зоны кодебука <code>v1.0</code>: <strong>клубная и застольная болтовня рассказчика (<code>6/15</code>)</strong> — рассказы об Азазеле вроде <cite class="work">One Night of Song</cite><span class="year"> (1982)</span>, анекдот <cite class="work">The Immortal Bard</cite><span class="year"> (1954)</span> и клубный фарс <cite class="work">The Up-to-Date Sorcerer</cite><span class="year"> (1958)</span>; <strong>комический контракт с магией и демонами (<code>4/15</code>)</strong> — двухсантиметровый бес Азазель и судебный фарс о праве привидения на дом в <cite class="work">Legal Rites</cite><span class="year"> (1950)</span>; <strong>метафикциональная рамка с автором и ожившими персонажами (<code>3/15</code>)</strong> — в <cite class="work">Author! Author!</cite><span class="year"> (1964)</span> выдуманный сыщик Реджинальд де Мейстер материализуется благодаря вере читательницы (<em>«Она поверила в моё существование, так что, естественно, я существую»</em> / <em>"She believed in my existence, so naturally, I exist"</em>). К этому добавляются одиночные, но яркие формы: пародийная химическая статья с таблицами и библиографией (<cite class="work">The Endochronic Properties of Resublimated Thiotimoline</cite><span class="year"> (1948)</span>, где цитируется <em>«Применение растворимости тиотимолина к марксистской диалектике»</em>), фольклорная «байка-каламбур» в <cite class="work">Time Pussy</cite><span class="year"> (1942)</span> (<em>«мы заморозили ту горячую воду так чертовски быстро, что лёд остался тёплым!»</em> / <em>"we froze that hot water so derned fast that the ice was still warm!"</em>) и анатомический научно-популярный путеводитель по человеческому телу (<em>Artery → Heart → Capillary → Lung → Brain → Eye</em>) в <cite class="work">Fantastic Voyage</cite><span class="year"> (1966)</span>. Закрытый кодебук отлично измеряет драму систем и идей, но сознательно «сплющивает» комические и пародийные форматы Азимова.</li>
-<li><strong><button aria-expanded="false" class="glossary-term" data-term="retcon_anti_retcon" type="button">Anti-Retcon</button> аудит маркеров вселенной (<code>1 732</code> упоминания → <code>148</code> маркеров в <code>≥ 2</code> работах, <code>72</code> межцикловых моста).</strong> Прямая проверка дат появления <strong><code>zeroth law of robotics</code></strong> (9 вхождений) не нашла <strong>ни одной утечки до 1985 года</strong>: все 4 упоминания в <code>canon_core</code> (<cite class="work">Robots And Empire</cite><span class="year"> (1985)</span>, <cite class="work">Foundation and Earth</cite><span class="year"> (1986)</span>, <cite class="work">Prelude to Foundation</cite><span class="year"> (1988)</span>, <cite class="work">Forward the Foundation</cite><span class="year"> (1993)</span>) и все 5 в <code>shared_universe</code> (<code>1990–1998</code>) лежат строго в периоде после формулировки закона — даже <em>The Evitable Conflict</em> (1950), содержащий его смысловой прообраз, не заражён поздним названием. Чисты по году дебюта и 7 остальных ключевых мостов (<code>r. daneel olivaw</code> ≥1953, <code>hari seldon</code> ≥1951, <code>psychohistory</code> ≥1951, <code>gaia</code> ≥1982, <code>r. giskard reventlov</code> ≥1983, <code>galaxia</code> ≥1986, <code>new laws of robotics</code> ≥1993).</li>
-<li><strong>Ограничения архива и малых выборок.</strong> Из цикла <em>Black Widowers</em> <strong>4 сборника</strong> остались в слое <code>collections</code> (во избежание двойного учёта), а в <code>canon_core</code> вошёл <strong>1 отдельный рассказ</strong> — <cite class="work">The Backward Look</cite><span class="year"> (1979)</span> (всего <strong>5 записей</strong> цикла в реестре корпуса; тем самым учёт полностью синхронизирован с первой частью). Это обязательно нужно помнить рядом со скачком доли иронического рикошета до <code>54,5%</code> в рассказах 1960–1995: он описывает состав отдельно изданной и распакованной прозы, а не весь корпус поздних журнальных детективов. Кроме того, три ячейки имеют размер <code>n &lt; 3</code> и остаются пограничными: сольные романы 1960–1979 (<code>n=2</code>), линия роботов 1960–1979 (<code>n=1</code>) и <em>Robot Mystery</em> Тидеманна (<code>n=2</code>). Для всех малых подвыборок в разделе 3 применены <button aria-expanded="false" class="glossary-term" data-term="permutation_test" type="button">пермутационный контроль</button> и <button aria-expanded="false" class="glossary-term" data-term="downsampling" type="button">даунсэмплинг</button>, а в разделе 4 — <button aria-expanded="false" class="glossary-term" data-term="fisher_odds_ratio" type="button">точный тест Фишера</button>. В детерминированном графе A2 остаётся известная оговорка склейки имён: фамилия <code>Baley</code> не сливается с <code>Elijah Baley</code>, если в романе есть однофамильцы из той же семьи.</li>
-<li><strong>Дистанция интерпретации.</strong> Количественный анализ напрямую измеряет <strong>структуру текстов</strong> (их форму, граф, распределение кодов и условные вероятности), позволяет обоснованно реконструировать <strong>творческий метод</strong> (повторяющиеся решения, жанровые контрасты и эволюцию приёмов) и даёт проверяемые гипотезы о <strong>мировоззрении</strong> — но не претендует на прямое измерение «мышления автора вообще» за пределами корпуса.</li>
-</ol>
-<p><em>Примечание о воспроизводимости:</em> машиночитаемые артефакты всех расчётов (реестр корпуса версии <code>1.1</code>, замороженный кодебук <code>v1.0-frozen</code>, отчёт двойной калибровки, межмодельный аудит, аудит необъяснённого остатка и протокол стресс-теста переходов и критерия Фишера) сохранены локально в каталоге анализатора библиотеки рядом со сводной структурной картой корпуса.</p>
-<p>Сводя оба слоя вместе, мы получаем целостную карту четырёх уровней — от синтаксиса фразы до судьбы жанра:</p>
+<h2 id="section-7">7. Чего не видит схема — и зачем теперь перечитывать Азимова</h2>
+<p>Любая строгая анкета платит за точность тем, что чего-то не замечает. Проверка <strong>пятнадцати самых неудобных периферийных текстов</strong> честно показала: наш прибор отлично схватывает драму систем и идей, но <strong>сплющивает комедийные, пародийные и учебные формы</strong> Азимова (<code>12</code> значительных слепых зон из <code>15</code>). За пределами схемы остаются застольный трёп и магический контракт двухсантиметрового беса в <cite class="work">One Night of Song</cite><span class="year"> (1982)</span>, оживший сыщик в <cite class="work">Author! Author!</cite><span class="year"> (1964)</span> (<em>«Она поверила в моё существование, так что, естественно, я существую»</em>), пародийная химическая статья с вымышленной библиографией о <cite class="work">тиотимолине</cite><span class="year"> (1948)</span>, фольклорный каламбур в <cite class="work">Time Pussy</cite><span class="year"> (1942)</span> (<em>«мы заморозили ту горячую воду так быстро, что лёд остался тёплым!»</em>) и анатомический путеводитель по человеческому телу в <cite class="work">Fantastic Voyage</cite><span class="year"> (1966)</span>.</p>
+<p>К этому добавляются две важные оговорки о границах вывода. Во-первых, из цикла <em>Black Widowers</em> <strong>4 сборника</strong> остались нераспакованными (в основном счёте лежит лишь <cite class="work">The Backward Look</cite><span class="year"> (1979)</span>, синхронно с учётом первой части), поэтому поздний взлёт иронии в рассказах относится к отдельно изданным текстам архива. Во-вторых, стоит трезво помнить дистанцию между <strong>структурой текста</strong> (тем, что мы измеряем напрямую), <strong>творческим методом</strong> (тем, что из этого надёжно реконструируется) и <strong>мировоззрением автора</strong> (тем, что остаётся проверяемой гипотезой, а не прямым снимком «мышления вообще»).</p>
+<p><em>Полный разбор слепых зон, список малых ячеек, <button aria-expanded="false" class="glossary-term" data-term="retcon_anti_retcon" type="button">Anti-Retcon</button> аудит всех 9 упоминаний Нулевого закона, четырёхступенчатая лестница интерпретации и реестр файлов данных находятся в <a href="structural-appendix.html#section-6">Методологическом приложении (§5–6)</a>.</em></p>
+<p>Сводя всю картину в одну таблицу, мы видим Азимова сразу на четырёх этажах:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
-<th style="text-align:left">Уровень анализа</th>
-<th style="text-align:left">Главный инвариант Азимова</th>
-<th style="text-align:left">Полувековой сдвиг (1939 → 1995)</th>
-<th style="text-align:left">Зеркало продолжателей (<code>shared_universe</code>)</th>
-<th style="text-align:left">Ключевые узлы корпуса</th>
+<th style="text-align:left">Этаж чтения</th>
+<th style="text-align:left">Что устойчиво у Азимова</th>
+<th style="text-align:left">Как это менялось (1939 → 1995)</th>
+<th style="text-align:left">Чем отличаются продолжатели</th>
+<th style="text-align:left">Ключевые книги</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td style="text-align:left"><strong>Форма и граф (A2)</strong></td>
-<td style="text-align:left">Высокая диалоговость (<code>46,4%</code>), длинная реплика (<code>9,0</code> сл.), <button aria-expanded="false" class="glossary-term" data-term="graph_centralization" type="button">центрированный граф</button> (<code>0,482</code>)</td>
-<td style="text-align:left">Аскеза словаря: <button aria-expanded="false" class="glossary-term" data-term="mtld" type="button">MTLD</button> рассказов падает с <code>104,3</code> до <code>78,8</code> (линия роботов: <code>102,6 → 75,4</code>)</td>
-<td style="text-align:left">Меньше диалога (<code>39,6%</code>), пестрее словарь (<code>MTLD 105,3</code>; в БББ — <code>148,8</code>), более плоский ансамбль (<code>0,393</code>)</td>
+<td style="text-align:left"><strong>Стиль и сцена</strong></td>
+<td style="text-align:left">Много диалога (<code>46,4%</code>), длинная реплика, сюжет вокруг одного ума</td>
+<td style="text-align:left">Словарь становится всё скупее (<code>MTLD 104 → 79</code>)</td>
+<td style="text-align:left">Меньше спора, пестрее слог (<code>MTLD 105</code>; у БББ — <code>149</code>), более плоский ансамбль</td>
 <td style="text-align:left"><cite class="work">Caves of Steel</cite><span class="year"> (1953)</span>, <cite class="work">Foundation's Fear</cite><span class="year"> (1997)</span>, <cite class="work">Foundation's Triumph</cite><span class="year"> (1998)</span></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Механика и ядро (A3)</strong></td>
-<td style="text-align:left"><strong>4 лидерских пары дают <code>40,5%</code> сюжетов</strong>, топ-10 — <strong><code>72,5%</code></strong>; детектив → вскрытие предпосылки (<code>100%</code>), парадокс правил → вскрытие предпосылки (<code>89%</code>)</td>
-<td style="text-align:left">В рассказах кризисы уступают место латеральной иронии (<code>24,2% → 54,5%</code>*); в ядре без потоковых циклов — <strong>трёхкратный рост смены порядка (<code>14,0% → 42,1%</code>, тест Фишера <code>p = 0,0080</code>)</strong></td>
-<td style="text-align:left">Замена макро-кризиса (<code>−41,5 п.п.</code>) и геополитики (<code>−34,4</code>) на локальную диверсию (<code>+24,1</code>), саботажника (<code>+39,5</code>) и техник-экшен (<code>+20,3</code>)</td>
+<td style="text-align:left"><strong>Конструкция сюжета</strong></td>
+<td style="text-align:left">4 главные пары дают <code>40,5%</code> корпуса, топ-10 — <code>72,5%</code>; детективы всегда решаются вскрытием допущения</td>
+<td style="text-align:left">Рассказы уходят в иронию; в ядре без формульных циклов <strong>смена порядка вырастает втрое (<code>14% → 42%</code>)</strong></td>
+<td style="text-align:left">Локальная диверсия, саботажник и погоня вместо системного кризиса и политики</td>
 <td style="text-align:left"><cite class="work">The Feeling of Power</cite><span class="year"> (1959)</span>, <cite class="work">Runaround</cite><span class="year"> (1942)</span>, <cite class="work">Refuge</cite><span class="year"> (1988)</span></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Матрица переходов</strong></td>
-<td style="text-align:left">Свобода выбора метода при равном <code>N=19</code> (<span class="math">ΔU<sub>P→R</sub> = −8,1 п.п.</span>); решительность вердикта (<span class="math">H(Out) = 1,465</span> бит, <code>0%</code> подвешенных финалов); на <code>N=124</code> — совместная зависимость <code>(Prob, Res) → Out</code> (<span class="math">p = 0,0001</span>, очищ. <span class="math">ΔU<sub>R→O</sub> = +17,3 п.п.</span>)</td>
-<td style="text-align:left">Сырое падение <code>R→O</code> до <code>0,451</code> бита на <code>N=8</code> поздних романах оказалось шумом малой выборки (<span class="math">H<sub>null</sub> = 0,544</span>, <span class="math">p = 0,6426</span>); содержательно растёт именно доля смены порядка</td>
-<td style="text-align:left">Жёсткий входной рефлекс при равном <code>N=19</code> (<span class="math">ΔU<sub>P→R</sub> = +33,4 п.п.</span>, <span class="math">p = 0,0001</span> на <code>N=26</code>) и размытые исходы (<span class="math">H(Out) = 1,888</span> бит; неразрешённый парадокс <code>26,9%</code>)</td>
+<td style="text-align:left"><strong>Вход и вердикт</strong></td>
+<td style="text-align:left">Свобода выбора инструмента против одного кризиса и однозначный вердикт (<code>0%</code> подвешенных системных финалов)</td>
+<td style="text-align:left">Первоначальный мираж о «жёстком хвосте» 8 поздних романов не пережил стресс-тест</td>
+<td style="text-align:left">Жёсткий входной рефлекс (<code>23%</code> одной колеёй) и <code>26,9%</code> подвешенных финалов</td>
 <td style="text-align:left"><cite class="work">Foundation</cite><span class="year"> (1951)</span>, <cite class="work">Robots And Empire</cite><span class="year"> (1985)</span>, <cite class="work">Odyssey</cite><span class="year"> (1987)</span></td>
 </tr>
 <tr>
-<td style="text-align:left"><strong>Спор ценностей и стиль</strong></td>
-<td style="text-align:left">Самые смелые идеи упакованы в «невидимую» прозу (A3 92–100% vs A2 1–13%); 5 полярных конфликтов внутри канона</td>
-<td style="text-align:left">Падение оси «разум vs догма» (<code>35,3% → 12,5%</code>), переход патернализма и «спасительной лжи» к синтезу и открытому напряжению</td>
-<td style="text-align:left">Гипертрофия робототехнической этики (<code>+51,0 п.п.</code>) при потере оси «личность vs вид» (<code>−37,2</code>)</td>
+<td style="text-align:left"><strong>Идеи и контрпримеры</strong></td>
+<td style="text-align:left">Самые смелые идеи упакованы в «невидимую» прозу; 5 полярных споров с самим собой</td>
+<td style="text-align:left">От прямолинейного «разум против догмы» к синтезу и открытым напряжениям</td>
+<td style="text-align:left">Перекос в этику роботов (<code>+51 п.п.</code>) при потере конфликта личности и вида</td>
 <td style="text-align:left"><cite class="work">The Last Question</cite><span class="year"> (1956)</span>, <cite class="work">The Gentle Vultures</cite><span class="year"> (1957)</span>, <cite class="work">Green Patches</cite><span class="year"> (1950)</span>, <cite class="work">Caliban</cite><span class="year"> (1993)</span></td>
 </tr>
 </tbody>
 </table></div>
-<p><em><code>*</code> с учётом архивной оговорки о 4 нераспакованных сборниках Black Widowers (плюс 1 отдельный рассказ в <code>canon_core</code>).</em></p>
-<p>Когда читаешь Азимова после такой карты, исчезает старое недоумение — почему писатель с нарочито плоским, почти «протокольным» слогом и отсутствием пышных метафор продолжает действовать сильнее своих более красноречивых наследников. Его сила живёт не в декорациях космооперы и не в жёсткости «трёх законов», которые так легко превратить в приключенческий конструктор. Она живёт в <strong>свободе выбора инструмента и решительности системного вердикта</strong>: Азимов десятилетиями снимает с фразы всё лишнее, отказывается от шаблонного рефлекса на входе и не прячется за удобным подвешенным финалом на выходе. Он свободно пробует самые разные способы вмешательства в кризис — детективную улику, торговый шантаж, юридический патч, разрушение института, технологический обход — и доводит выбранный ход до недвусмысленного решения, всё чаще перенося сомнение с ошибок отдельных людей на сами основания рационального порядка.</p>
+<p>Когда читаешь Азимова после такой карты, исчезает старое недоумение — почему писатель с нарочито плоским, почти «протокольным» слогом продолжает действовать сильнее своих более красноречивых наследников. Его сила живёт не в декорациях космооперы и не в головоломках Трёх законов, которые так легко превратить в приключенческий конструктор. Она живёт в <strong>свободе выбора инструмента и решительности системного вердикта</strong>: Азимов десятилетиями снимает с фразы всё лишнее, отказывается от шаблонного рефлекса на входе и не прячется за удобным подвешенным финалом на выходе. Он свободно пробует самые разные способы вмешательства в кризис — детективную улику, торговый шантаж, юридический патч, разрушение института, технологический обход — и доводит выбранный ход до недвусмысленного решения, всё чаще перенося сомнение с ошибок отдельных людей на сами основания рационального порядка.</p>
 
+      <a class="next-part-card" href="structural-appendix.html">
+        <span class="next-part-kicker">Открыть Методологическое приложение →</span>
+        <span class="next-part-title">Полный статистический аппарат, калибровка и проверка валидности</span>
+        <span class="next-part-sub">Кодебук v1.0-frozen, κ Коэна, децильный тест внимания, пермутационный стресс-тест, таблицы сопряжённости, точный тест Фишера и аудит слепых зон.</span>
+      </a>
       <a class="next-part-card" href="index.html">
         <span class="next-part-kicker">← Вернуться к Части 1</span>
         <span class="next-part-title">Проект Азимова: корпусное и философское исследование эволюции идей (1939–1995)</span>
@@ -948,7 +627,7 @@
     <span class="glossary-tooltip-title"></span>
     <span class="glossary-tooltip-body"></span>
   </div>
-  <script type="application/json" id="glossary-data">{"actantial_model": {"title": "Актантная модель", "definition": "Структуралистская схема Альгирдаса Греймаса, описывающая сюжет не через имена героев, а через их функции — кто действует (субъект), что ему мешает (оппонент) и какой итог получает система."}, "betweenness_centrality": {"title": "Центральность по посредничеству (Betweenness)", "definition": "Мера того, как часто персонаж оказывается «мостом» на кратчайших путях между другими героями в графе совместного появления. Высокое значение показывает, что сюжет сходится к одному ключевому посреднику."}, "binary_oppositions": {"title": "Бинарные оппозиции (ценностные оси)", "definition": "Парные смысловые полюса (например, «автономия против патернализма»), относительно которых текст занимает позицию: утверждает один полюс, ищет синтез, подрывает оба или оставляет напряжение открытым."}, "cohens_kappa": {"title": "Каппа Коэна (κ Коэна)", "definition": "Мера согласованности двух независимых разметок одного и того же набора текстов с поправкой на случайное совпадение (от 0 — случайность, до 1 — полное согласие; значения выше 0,80 считаются высокой надёжностью)."}, "conditional_mutual_info": {"title": "Условная взаимная информация (CMI)", "definition": "Статистическая мера того, сколько сведений об исходе Y всё ещё несёт вход X, даже если промежуточный шаг Z уже зафиксирован. Значимый CMI опровергает гипотезу «цепи без памяти» (чистого марковского перехода)."}, "downsampling": {"title": "Даунсэмплинг", "definition": "Многократный случайный отбор более мелких подвыборок из большей группы (например, по 19 романов из 26), чтобы честно сравнивать две коллекции при строго одинаковом объёме данных."}, "fisher_odds_ratio": {"title": "Точный тест Фишера и отношение шансов (OR)", "definition": "Точный тест Фишера проверяет сдвиг долей в таблице 2×2 на небольших выборках без грубых приближений; отношение шансов (odds ratio, OR) показывает, во сколько раз выросли шансы данного исхода относительно контрольной эпохи."}, "fixup_novel": {"title": "Роман-фиксап (Fix-up)", "definition": "Роман, собранный из ранее публиковавшихся по отдельности журнальных рассказов или повестей (как первая трилогия «Основания»). При диахронном анализе важно различать год книги и годы исходных публикаций."}, "graph_centralization": {"title": "Централизация графа", "definition": "Показатель от 0 до 1, измеряющий, насколько сеть персонажей выстроена вокруг одного главного узла (как «звезда»), а не распределена равномерно между равнозначными героями ансамбля."}, "hamming_z_distance": {"title": "Расстояние Хэмминга и z-расстояние", "definition": "Расстояние Хэмминга считает долю несовпадающих категориальных кодов относительно типичного произведения; z-расстояние измеряет в стандартных отклонениях, насколько текст далёк от средней формы (диалога, MTLD, графа) своего формата."}, "jaccard_index": {"title": "Индекс и дистанция Жаккара (Jaccard)", "definition": "Коэффициент сходства двух множеств тегов: число общих элементов, делённое на общее число уникальных элементов в обоих наборах. Дистанция Жаккара (1 минус индекс) показывает, насколько сильно произведение выбивается из типичного набора осей."}, "lost_in_the_middle": {"title": "Эффект «Lost in the Middle»", "definition": "Известная уязвимость языковых моделей на длинном контексте: они лучше опираются на начало и финал текста, чем на его середину. Децильный тест внимания проверяет, не потеряны ли средние главы романов."}, "mtld": {"title": "MTLD (лексическое разнообразие)", "definition": "Measure of Textual Lexical Diversity — устойчивая к длине текста метрика богатства словаря: она оценивает, как долго проза удерживает высокую долю неповторяющихся слов. Чем ниже MTLD, тем более аскетичен и повторяем словарь автора."}, "p_value": {"title": "p-value (уровень значимости)", "definition": "Вероятность получить наблюдаемый или ещё более резкий результат случайно, если никакой реальной связи нет. Низкое значение (обычно < 0,05) говорит в пользу устойчивого сигнала, а высокое — о шуме малой выборки."}, "permutation_test": {"title": "Пермутационный тест", "definition": "Непараметрическая проверка гипотезы: одну из колонок тысячи раз случайно перемешивают, чтобы узнать, какую видимую «силу связи» создаёт сам размер малой выборки. Разница между наблюдением и этим фоном (ΔU) даёт чистый эффект."}, "retcon_anti_retcon": {"title": "Реткон и правило Anti-Retcon", "definition": "Реткон (retroactive continuity) — переписывание прошлого вымышленной вселенной более поздними книгами. Правило Anti-Retcon запрещает при кодировании переносить поздние идеи (вроде Нулевого закона 1985 года) в ранние тексты."}, "shannon_entropy": {"title": "Энтропия Шеннона и условная энтропия", "definition": "Мера непредсказуемости распределения (в битах). Условная энтропия H(Y | X) показывает, сколько неопределённости остаётся об исходе Y, когда уже известен шаг X: чем она ниже, тем жёстче связь в матрице переходов."}, "simpson_paradox": {"title": "Эффект Симпсона", "definition": "Статистическая ловушка, при которой объединённые данные показывают обратную или искажённую картину из-за скрытой пропорции подгрупп — например, когда короткие рассказы сравниваются в одной корзине с длинными романами."}, "tfidf_cosine": {"title": "TF-IDF и косинусная близость", "definition": "TF-IDF повышает вес слов, характерных именно для данного текста и редких в остальном корпусе; косинусная близость (от 0 до 1) измеряет, насколько похожи такие словарные профили двух книг — как для поиска дублей, так и для межцикловых мостов."}}</script>
+  <script type="application/json" id="glossary-data">{"actantial_model": {"title": "Актантная модель", "definition": "Структуралистская схема Альгирдаса Греймаса, описывающая сюжет не через имена героев, а через их функции — кто действует (субъект), что ему мешает (оппонент) и какой итог получает система."}, "fisher_odds_ratio": {"title": "Точный тест Фишера и отношение шансов (OR)", "definition": "Точный тест Фишера проверяет сдвиг долей в таблице 2×2 на небольших выборках без грубых приближений; отношение шансов (odds ratio, OR) показывает, во сколько раз выросли шансы данного исхода относительно контрольной эпохи."}, "fixup_novel": {"title": "Роман-фиксап (Fix-up)", "definition": "Роман, собранный из ранее публиковавшихся по отдельности журнальных рассказов или повестей (как первая трилогия «Основания»). При диахронном анализе важно различать год книги и годы исходных публикаций."}, "graph_centralization": {"title": "Централизация графа", "definition": "Показатель от 0 до 1, измеряющий, насколько сеть персонажей выстроена вокруг одного главного узла (как «звезда»), а не распределена равномерно между равнозначными героями ансамбля."}, "hamming_z_distance": {"title": "Расстояние Хэмминга и z-расстояние", "definition": "Расстояние Хэмминга считает долю несовпадающих категориальных кодов относительно типичного произведения; z-расстояние измеряет в стандартных отклонениях, насколько текст далёк от средней формы (диалога, MTLD, графа) своего формата."}, "mtld": {"title": "MTLD (лексическое разнообразие)", "definition": "Measure of Textual Lexical Diversity — устойчивая к длине текста метрика богатства словаря: она оценивает, как долго проза удерживает высокую долю неповторяющихся слов. Чем ниже MTLD, тем более аскетичен и повторяем словарь автора."}, "retcon_anti_retcon": {"title": "Реткон и правило Anti-Retcon", "definition": "Реткон (retroactive continuity) — переписывание прошлого вымышленной вселенной более поздними книгами. Правило Anti-Retcon запрещает при кодировании переносить поздние идеи (вроде Нулевого закона 1985 года) в ранние тексты."}, "simpson_paradox": {"title": "Эффект Симпсона", "definition": "Статистическая ловушка, при которой объединённые данные показывают обратную или искажённую картину из-за скрытой пропорции подгрупп — например, когда короткие рассказы сравниваются в одной корзине с длинными романами."}}</script>
   <script src="glossary.js" defer></script>
 </body>
 </html>

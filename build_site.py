@@ -22,8 +22,16 @@ GLOSSARY_PATH = SITE_DIR / "glossary.json"
 
 PART1_MD = VAULT_DASH / "Asimov_Philosophical_Analysis.md"
 PART2_MD = VAULT_DASH / "Asimov_Structural_Grammar_Essay.md"
+APPENDIX_MD = VAULT_DASH / "Asimov_Structural_Methodology_Appendix.md"
 PART1_HTML = SITE_DIR / "index.html"
 PART2_HTML = SITE_DIR / "structural-grammar.html"
+APPENDIX_HTML = SITE_DIR / "structural-appendix.html"
+
+PAGE_SLUGS = {
+    "Asimov_Philosophical_Analysis": "index.html",
+    "Asimov_Structural_Grammar_Essay": "structural-grammar.html",
+    "Asimov_Structural_Methodology_Appendix": "structural-appendix.html",
+}
 
 SKIP_GLOSSARY_TAGS = {
     "a", "code", "pre", "svg", "h1", "h2", "h3", "h4", "h5", "h6",
@@ -41,6 +49,7 @@ SPECIAL_LINKS = {
     "Zettelkasten_Guide": "Zettelkasten",
     "Asimov_Philosophical_Analysis": '<a href="index.html">Часть 1: «Эволюция идей»</a>',
     "Asimov_Structural_Grammar_Essay": '<a href="structural-grammar.html">Часть 2: «Грамматика мышления»</a>',
+    "Asimov_Structural_Methodology_Appendix": '<a href="structural-appendix.html">Методологическое приложение</a>',
     "1953 - Foundation Trilogy (Omnibus)": '<cite class="work">Foundation Trilogy</cite><span class="year"> (предисловие, 1953/1982)</span>',
     "1941 - Nightfall (Story)": '<cite class="work">Nightfall</cite><span class="year"> (1941)</span>',
     "1976 - Bicentennial Man (Story)": '<cite class="work">The Bicentennial Man</cite><span class="year"> (1976)</span>',
@@ -82,19 +91,25 @@ def format_wikilink(target: str) -> str:
         raw = raw.strip()
         alias = alias.strip()
     if alias is not None:
-        if raw.startswith("Оппозиция — "):
+        anchor_suffix = ""
+        base_raw = raw
+        if "#" in raw:
+            base_raw, heading = raw.split("#", 1)
+            base_raw = base_raw.strip()
+            m_sec = re.match(r"^\s*(\d+)\.", heading)
+            if m_sec:
+                anchor_suffix = f"#section-{m_sec.group(1)}"
+        if base_raw in PAGE_SLUGS:
+            return f'<a href="{PAGE_SLUGS[base_raw]}{anchor_suffix}">{html.escape(alias)}</a>'
+        if base_raw.startswith("Оппозиция — "):
             if "_" in alias:
                 return f'<code>{html.escape(alias)}</code>'
             return f'<span class="idea">«{html.escape(alias)}»</span>'
-        if raw.startswith("Цикл — ") or raw in CHARACTERS:
+        if base_raw.startswith("Цикл — ") or base_raw in CHARACTERS:
             return html.escape(alias)
-        if raw in ZETTELS:
+        if base_raw in ZETTELS:
             return f'<span class="idea">«{html.escape(alias)}»</span>'
-        if raw == "Asimov_Philosophical_Analysis":
-            return f'<a href="index.html">{html.escape(alias)}</a>'
-        if raw == "Asimov_Structural_Grammar_Essay":
-            return f'<a href="structural-grammar.html">{html.escape(alias)}</a>'
-        if re.match(r"^\d{4}\s*-\s*", raw):
+        if re.match(r"^\d{4}\s*-\s*", base_raw):
             m_yr = re.match(r"^(.+?)\s*(\([^)]*\d{4}[^)]*\))$", alias)
             if m_yr:
                 return f'<cite class="work">{html.escape(m_yr.group(1))}</cite><span class="year"> {html.escape(m_yr.group(2))}</span>'
@@ -411,7 +426,7 @@ def build_part2_diachrony_svg(stats: dict, stress: dict) -> str:
     )
     panel_b = _render_line_panel(
         "Сдвиг системного исхода (%)",
-        "Ядро без потоковых циклов (N=119; Фишер p=0,008)",
+        "Ядро без формульных циклов (N=119)",
         epochs, [0, 20, 40, 60, 80], 82.0,
         [
             ("norm_restored", norm_vals, "var(--series-science)", [-10, -10, -10, 16], False),
@@ -423,13 +438,13 @@ def build_part2_diachrony_svg(stats: dict, stress: dict) -> str:
 <figure class="chart-card" aria-label="Противофаза формы и мысли в эволюции Азимова 1939–1995">
   <figcaption>
     <div class="chart-title">Противофаза формы и мысли (1939–1995)</div>
-    <div class="chart-subtitle">Словарь рассказов неуклонно упрощается, а доля смены порядка в 1980–95 вырастает втрое относительно 1939–79 ({_fmt_ru(f_ord["early_pct"])}% → {_fmt_ru(f_ord["late_pct"])}%, точный тест Фишера p = 0,008)</div>
+    <div class="chart-subtitle">Словарь рассказов неуклонно упрощается, а доля смены порядка в 1980–95 вырастает втрое относительно 1939–79 ({_fmt_ru(f_ord["early_pct"])}% → {_fmt_ru(f_ord["late_pct"])}%)</div>
   </figcaption>
   <div class="chart-grid">{panel_a}{panel_b}</div>
   <div class="chart-legend">
     <span class="legend-item"><span class="legend-swatch" style="background: var(--series-earth);"></span>MTLD рассказов ({_fmt_ru(mtld_vals[0])} → {_fmt_ru(mtld_vals[-1])})</span>
-    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-science);"></span><code>norm_restored</code> ({_fmt_ru(norm_vals[0])}% → {_fmt_ru(norm_vals[-1])}%)</span>
-    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-ethics);"></span><code>order_superseded</code> ({_fmt_ru(f_ord["early_pct"])}% в 1939–79 → {_fmt_ru(f_ord["late_pct"])}% в 1980–95; OR = {_fmt_ru(f_ord["odds_ratio"], 2)}, p = 0,008)</span>
+    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-science);"></span>Возврат нормы ({_fmt_ru(norm_vals[0])}% → {_fmt_ru(norm_vals[-1])}%)</span>
+    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-ethics);"></span>Смена порядка ({_fmt_ru(f_ord["early_pct"])}% в 1939–79 → {_fmt_ru(f_ord["late_pct"])}% в 1980–95, рост втрое)</span>
   </div>
 </figure>
 """
@@ -444,11 +459,14 @@ def convert_inline_math(text: str) -> str:
         s = m.group(1).strip()
         s = s.replace("{,}", ",")
         s = re.sub(r"\\text\{([^}]*)\}", r"\1", s)
+        s = re.sub(r"\\frac\{([^}]*)\}\{([^}]*)\}", r"(\1 / \2)", s)
+        s = s.replace(r"\sum", "Σ").replace(r"\log", "log")
         s = re.sub(r"\\Delta\s+", "Δ", s)
         s = s.replace(r"\Delta", "Δ")
         s = s.replace(r"\mid", " | ")
         s = s.replace(r"\perp", " ⊥ ")
         s = s.replace(r"\kappa", "κ")
+        s = s.replace(r"\to", "→")
         s = s.replace(r"\ge", "≥").replace(r"\le", "≤")
         s = s.replace("-", "−")
         s = re.sub(r"_\{([^}]*)\}", r"<sub>\1</sub>", s)
@@ -646,6 +664,7 @@ def render_page(
     canonical = f"{BASE_URL}/{slug}" if slug else f"{BASE_URL}/"
     p1_cls = ' class="current"' if active_part == 1 else ""
     p2_cls = ' class="current"' if active_part == 2 else ""
+    p3_cls = ' class="current"' if active_part == 3 else ""
 
     page_html = f"""<!doctype html>
 <html lang="ru">
@@ -674,6 +693,7 @@ def render_page(
       <nav class="series-switch" aria-label="Статьи цикла">
         <a href="index.html"{p1_cls}>Часть 1<span class="switch-sub"> · Эволюция идей</span></a>
         <a href="structural-grammar.html"{p2_cls}>Часть 2<span class="switch-sub"> · Грамматика</span></a>
+        <a href="structural-appendix.html"{p3_cls}>Приложение<span class="switch-sub"> · Методология</span></a>
       </nav>
     </div>
     <div class="topbar-actions">
@@ -841,8 +861,6 @@ def main() -> None:
     diachrony_svg = build_part2_diachrony_svg(stats, stress)
 
     def hook_part2(rendered: str) -> str:
-        rendered = rendered.replace("<!-- chart-transitions-placeholder -->", transitions_svg)
-        rendered = rendered.replace("<!-- chart-markov-placeholder -->", transitions_svg)
         rendered = rendered.replace("<!-- chart-diachrony-placeholder -->", diachrony_svg)
         return rendered
 
@@ -854,27 +872,65 @@ def main() -> None:
         kicker="Часть 2 · Структурная нарратология и Distant Reading",
         meta_spans=[
             "Корпус v1.1: 157 уникальных произведений (0 дублей TF-IDF > 0,85)",
-            "Метод: форма A2 + закрытый кодебук v1.0-frozen + пермутационный стресс-тест",
-            "~25 мин чтения",
+            "Метод: метрики формы + закрытая сюжетная анкета (детали — в Приложении)",
+            "~18 мин чтения",
         ],
         hero_stats=[
             ("157", "уникальных произведений"),
-            ("5,09 млн", "слов полного контекста"),
-            ("−8,1 / +33,4", "ΔU входа P→R (N=19), п.п."),
-            ("0 / 48", "краевых искажений внимания"),
+            ("104 → 79", "аскеза словаря (MTLD)"),
+            ("14% → 42%", "смена порядка в 80-е (×3)"),
+            ("0% / 26,9%", "подвешенных финалов"),
         ],
-        description="Структурный анализ 157 произведений корпуса Айзека Азимова (1939–2001): двухшаговая матрица переходов с пермутационным стресс-тестом, противофаза формы и мысли, парадокс невидимой прозы и сравнение с 26 межавторскими романами.",
-        og_description="От словаря к архитектуре сюжета: метрики формы, закрытый кодебук v1.0-frozen, пермутационный стресс-тест переходов и точный тест Фишера.",
+        description="Структурный анализ 157 произведений корпуса Айзека Азимова (1939–2001): свобода выбора инструмента, противофаза формы и мысли, парадокс невидимой прозы и зеркало 26 межавторских романов.",
+        og_description="От словаря к архитектуре сюжета: как устроен творческий метод Азимова и чем он отличается от коммерческих продолжений.",
         og_image="og-structural.png",
-        next_card_html="""<a class="next-part-card" href="index.html">
+        next_card_html="""<a class="next-part-card" href="structural-appendix.html">
+        <span class="next-part-kicker">Открыть Методологическое приложение →</span>
+        <span class="next-part-title">Полный статистический аппарат, калибровка и проверка валидности</span>
+        <span class="next-part-sub">Кодебук v1.0-frozen, κ Коэна, децильный тест внимания, пермутационный стресс-тест, таблицы сопряжённости, точный тест Фишера и аудит слепых зон.</span>
+      </a>
+      <a class="next-part-card" href="index.html">
         <span class="next-part-kicker">← Вернуться к Части 1</span>
         <span class="next-part-title">Проект Азимова: корпусное и философское исследование эволюции идей (1939–1995)</span>
         <span class="next-part-sub">Лексические кластеры 10,1 млн слов, история создания «Основания», диалектика автономии и патернализма и прямая речь автора.</span>
       </a>""",
-        pre_md_replacements=[
-            ("со сводным дашбордом [[Structural_Analysis_Overview]]", "со сводной структурной картой корпуса"),
-        ],
+        pre_md_replacements=[],
         post_html_hook=hook_part2,
+        glossary_entries=glossary_entries,
+        glossary_patterns=glossary_patterns,
+    )
+
+    # Methodological Appendix (structural-appendix.html)
+    def hook_appendix(rendered: str) -> str:
+        return rendered.replace("<!-- chart-transitions-placeholder -->", transitions_svg)
+
+    render_page(
+        md_path=APPENDIX_MD,
+        out_path=APPENDIX_HTML,
+        slug="structural-appendix.html",
+        active_part=3,
+        kicker="Приложение к Части 2 · Методология и статистика",
+        meta_spans=[
+            "Полная доказательная база: слои A1–A3, стресс-тест и валидация",
+            "Воспроизводимый расчёт: seed=42, 0 вызовов LLM при перепроверке",
+            "~15 мин чтения",
+        ],
+        hero_stats=[
+            ("157", "первичных произведений"),
+            ("0,80–1,00", "κ Коэна (калибровка)"),
+            ("0 / 48", "искажений внимания"),
+            ("10 000", "перестановок (стресс-тест)"),
+        ],
+        description="Полное методологическое приложение к структурному анализу корпуса Айзека Азимова: корпусная гигиена A1, метрики формы A2, кодебук v1.0-frozen, пермутационный стресс-тест, точный тест Фишера, проверка flash vs pro и аудит слепых зон.",
+        og_description="Таблицы сопряжённости, κ Коэна, даунсэмплинг, CMI, точный тест Фишера и Anti-Retcon аудит для 157 произведений корпуса Азимова.",
+        og_image="og-structural.png",
+        next_card_html="""<a class="next-part-card" href="structural-grammar.html">
+        <span class="next-part-kicker">← Вернуться к Части 2</span>
+        <span class="next-part-title">Грамматика мышления Айзека Азимова: структурный анализ 157 произведений (1939–2001)</span>
+        <span class="next-part-sub">Основное эссе о свободе выбора инструмента, противофазе формы и мысли, «невидимой прозе» и эффекте фанфика.</span>
+      </a>""",
+        pre_md_replacements=[],
+        post_html_hook=hook_appendix,
         glossary_entries=glossary_entries,
         glossary_patterns=glossary_patterns,
     )
