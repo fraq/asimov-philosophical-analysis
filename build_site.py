@@ -16,6 +16,7 @@ SITE_DIR = Path(__file__).resolve().parent
 BASE_URL = "https://fraq.github.io/asimov-philosophical-analysis"
 VAULT_DASH = Path("/Users/mac/asimov/Asimov Vault/00_Dashboard")
 PHASE_B_STATS_PATH = Path("/Users/mac/asimov/tools/book_analyzer/data/phase_b_stats.json")
+MARKOV_STRESS_PATH = Path("/Users/mac/asimov/tools/book_analyzer/data/markov_stress_test.json")
 
 PART1_MD = VAULT_DASH / "Asimov_Philosophical_Analysis.md"
 PART2_MD = VAULT_DASH / "Asimov_Structural_Grammar_Essay.md"
@@ -201,28 +202,43 @@ def _render_grouped_bar_panel(
     right_vals: list[float],
     left_color: str,
     right_color: str,
-    digits: int = 2,
+    digits: int = 1,
     suffix: str = "",
+    min_y: float = 0.0,
+    show_plus: bool = False,
 ) -> str:
-    w, h = 360, 240
-    pad_l, pad_r, pad_t, pad_b = 42, 18, 28, 42
+    w, h = 360, 250
+    pad_l, pad_r, pad_t, pad_b = 46, 18, 28, 46
     pw = w - pad_l - pad_r
     ph = h - pad_t - pad_b
+    span_y = max_y - min_y
 
     def y_pos(v: float) -> float:
-        return pad_t + ph * (1.0 - v / max_y)
+        return pad_t + ph * (1.0 - (v - min_y) / span_y)
 
+    def fmt_val(v: float) -> str:
+        s = _fmt_ru(v, digits)
+        if show_plus and v > 0:
+            s = "+" + s
+        return s.replace("-", "−") + suffix
+
+    y0_axis = y_pos(0.0)
     grid = []
     for tick in ticks:
         y = y_pos(tick)
-        dash = ' stroke-dasharray="3,4"' if tick > 0 else ""
-        stroke_w = "1" if tick > 0 else "1.2"
-        tlbl = f"{tick:g}".replace(".", ",") + suffix
+        is_zero = abs(tick) < 1e-9
+        dash = "" if is_zero else ' stroke-dasharray="3,4"'
+        stroke_w = "1.4" if is_zero else "1"
+        stroke_col = "var(--ink-muted)" if is_zero else "var(--border)"
+        tlbl = f"{tick:g}".replace(".", ",").replace("-", "−")
+        if show_plus and tick > 0:
+            tlbl = "+" + tlbl
+        tlbl += suffix
         grid.append(
             f'<line x1="{pad_l}" y1="{y:.1f}" x2="{w - pad_r}" y2="{y:.1f}" '
-            f'stroke="var(--border)"{dash} stroke-width="{stroke_w}"/>'
+            f'stroke="{stroke_col}"{dash} stroke-width="{stroke_w}"/>'
             f'<text x="{pad_l - 7}" y="{y + 3.5:.1f}" text-anchor="end" '
-            f'font-size="10.2" fill="var(--ink-muted)">{tlbl}</text>'
+            f'font-size="9.8" fill="var(--ink-muted)">{tlbl}</text>'
         )
 
     slot = pw / len(groups)
@@ -236,21 +252,28 @@ def _render_grouped_bar_panel(
             (left_vals[i], left_color, cx - gap / 2 - bar_w),
             (right_vals[i], right_color, cx + gap / 2),
         ):
-            y = y_pos(val)
-            bh = max(1.0, y_pos(0) - y)
+            yv = y_pos(val)
+            if val >= 0:
+                rect_y = yv
+                bh = max(1.5, y0_axis - yv)
+                lbl_y = rect_y - 5.5
+            else:
+                rect_y = y0_axis
+                bh = max(1.5, yv - y0_axis)
+                lbl_y = rect_y + bh + 11.5
             bars.append(
-                f'<rect x="{x0:.1f}" y="{y:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" rx="4" fill="{color}"/>'
-                f'<text x="{x0 + bar_w/2:.1f}" y="{y - 6:.1f}" text-anchor="middle" '
-                f'font-size="10" font-weight="700" fill="{color}">{_fmt_ru(val, digits)}{suffix}</text>'
+                f'<rect x="{x0:.1f}" y="{rect_y:.1f}" width="{bar_w:.1f}" height="{bh:.1f}" rx="3.5" fill="{color}"/>'
+                f'<text x="{x0 + bar_w/2:.1f}" y="{lbl_y:.1f}" text-anchor="middle" '
+                f'font-size="9.6" font-weight="700" fill="{color}">{fmt_val(val)}</text>'
             )
         lines = glbl.split("\n")
         if len(lines) == 1:
             x_labels.append(
-                f'<text x="{cx:.1f}" y="{h - 16}" text-anchor="middle" font-size="10.2" font-weight="600" fill="var(--ink-soft)">{html.escape(lines[0])}</text>'
+                f'<text x="{cx:.1f}" y="{h - 14}" text-anchor="middle" font-size="10.0" font-weight="600" fill="var(--ink-soft)">{html.escape(lines[0])}</text>'
             )
         else:
             x_labels.append(
-                f'<text x="{cx:.1f}" y="{h - 22}" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink-soft)">{html.escape(lines[0])}'
+                f'<text x="{cx:.1f}" y="{h - 20}" text-anchor="middle" font-size="9.8" font-weight="600" fill="var(--ink-soft)">{html.escape(lines[0])}'
                 f'<tspan x="{cx:.1f}" dy="12" font-weight="500" fill="var(--ink-muted)">{html.escape(lines[1])}</tspan></text>'
             )
 
@@ -302,51 +325,75 @@ def build_part1_svg() -> str:
 """
 
 
-def build_part2_markov_svg(stats: dict) -> str:
-    tg = stats["diagnostic_test2_transition_grammar"]
-    cs = tg["canon_solo_novels"]
-    cs80 = tg["canon_solo_novels_by_era"]["1980-1995"]
-    su = tg["shared_universe_novels"]
+def build_part2_transitions_svg(stress: dict) -> str:
+    t1 = stress["test1_permutation_bias"]
+    ds = stress["test2_downsampling_shared_to_n19"]["shared_downsampled"]
+    t3 = stress["test3_tautology_decoupling"]["decoupled_tests"]
 
-    groups = ["canon_solo\n(N=19)", "canon_solo\n1980–95 (N=8)", "shared_universe\n(N=26)"]
+    groups_a = ["Азимов романы\n(N=19)", "Продолжатели\n(даунсэмпл N=19)", "Азимов весь\n(N=124)"]
+    pr_vals = [
+        t1["canon_solo_novels"]["prob_to_res"]["delta_u_pct"],
+        round(ds["delta_u_prob_to_res"]["mean"] * 100.0, 1),
+        t1["canon_solo_all"]["prob_to_res"]["delta_u_pct"],
+    ]
+    ro_vals = [
+        t1["canon_solo_novels"]["res_to_out"]["delta_u_pct"],
+        round(ds["delta_u_res_to_out"]["mean"] * 100.0, 1),
+        t1["canon_solo_all"]["res_to_out"]["delta_u_pct"],
+    ]
     panel_a = _render_grouped_bar_panel(
-        "Условная энтропия переходов (бит)",
-        "Ниже = более жёсткая, направленная закономерность",
-        groups, [0, 0.5, 1.0, 1.5], 1.85,
-        [cs["prob_to_res"]["cond_entropy_bits"], cs80["prob_to_res"]["cond_entropy_bits"], su["prob_to_res"]["cond_entropy_bits"]],
-        [cs["res_to_out"]["cond_entropy_bits"], cs80["res_to_out"]["cond_entropy_bits"], su["res_to_out"]["cond_entropy_bits"]],
-        "var(--series-science)", "var(--series-ethics)", digits=2,
+        "Чистый эффект ΔU (п.п. сверх шума)",
+        "U_obs − U_null, 10 000 перестановок",
+        groups_a, [-15, 0, 15, 30, 45], 46.0,
+        pr_vals, ro_vals,
+        "var(--series-science)", "var(--series-ethics)",
+        digits=1, min_y=-20.0, show_plus=True,
     )
+
+    groups_b = ["Азимов романы\n(19 → 17)", "Продолжатели\n(26 → 20)", "Азимов весь\n(124 → 118)"]
+    before_vals = [
+        t1["canon_solo_novels"]["res_to_out"]["delta_u_pct"],
+        t1["shared_universe_novels"]["res_to_out"]["delta_u_pct"],
+        t1["canon_solo_all"]["res_to_out"]["delta_u_pct"],
+    ]
+    after_vals = [
+        t3["canon_solo_novels"]["decoupled_res_to_out"]["delta_u_pct"],
+        t3["shared_universe_novels"]["decoupled_res_to_out"]["delta_u_pct"],
+        t3["canon_solo_all"]["decoupled_res_to_out"]["delta_u_pct"],
+    ]
     panel_b = _render_grouped_bar_panel(
-        "Снижение неопределённости (%)",
-        "Выше = сильнее предсказательная связь шага",
-        groups, [0, 20, 40, 60], 68.0,
-        [cs["prob_to_res"]["uncertainty_reduction_pct"], cs80["prob_to_res"]["uncertainty_reduction_pct"], su["prob_to_res"]["uncertainty_reduction_pct"]],
-        [cs["res_to_out"]["uncertainty_reduction_pct"], cs80["res_to_out"]["uncertainty_reduction_pct"], su["res_to_out"]["uncertainty_reduction_pct"]],
-        "var(--series-science)", "var(--series-ethics)", digits=1, suffix="%",
+        "Тест на тавтологию кодебука (R → O)",
+        "ΔU (п.п.) до и после снятия 4 склеенных кодов",
+        groups_b, [-15, 0, 15, 30], 32.0,
+        before_vals, after_vals,
+        "var(--series-earth)", "var(--series-ethics)",
+        digits=1, min_y=-18.0, show_plus=True,
     )
     return f"""
-<figure class="chart-card" aria-label="Зеркальная асимметрия марковских переходов в романах Азимова и продолжателей">
+<figure class="chart-card" aria-label="Стресс-тест матрицы условных переходов: пермутационная поправка ΔU и тест на тавтологию">
   <figcaption>
-    <div class="chart-title">Зеркальная асимметрия «грамматики мышления» (романы)</div>
-    <div class="chart-subtitle">Сопоставление стыков problem → resolution (вход) и resolution → outcome (правый хвост)</div>
+    <div class="chart-title">Стресс-тест асимметрии переходов: чистый эффект ΔU (после поправки на малую выборку)</div>
+    <div class="chart-subtitle">Вход P→R жёстко разводит группы при равном N=19 (0-й перцентиль); на N=124 связь R→O переживает очистку от тавтологий, а тест CMI (I=0,446 бит, p=0,0001) фиксирует совместную зависимость (Prob, Res)→Out</div>
   </figcaption>
   <div class="chart-grid">{panel_a}{panel_b}</div>
   <div class="chart-legend">
-    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-science);"></span>Вход <code>P → R</code> (<code>problem_frame → resolution_mechanism</code>)</span>
-    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-ethics);"></span>Правый хвост <code>R → O</code> (<code>resolution_mechanism → system_outcome</code>)</span>
+    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-science);"></span>Панель А: вход <code>P → R</code></span>
+    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-ethics);"></span>Панель А: выход <code>R → O</code> / Панель Б: после очистки</span>
+    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-earth);"></span>Панель Б: все механизмы (до очистки)</span>
+    <span class="legend-item">Маргинальная энтропия исходов (романы): <code>H(Out) = 1,465</code> vs <code>1,888</code> бит</span>
   </div>
 </figure>
 """
 
 
-def build_part2_diachrony_svg(stats: dict) -> str:
+def build_part2_diachrony_svg(stats: dict, stress: dict) -> str:
     eras_key = ["1939-1949", "1950-1959", "1960-1979", "1980-1995"]
     epochs = ["1939–49", "1950–59", "1960–79", "1980–95"]
     mtld_vals = [stats["B1_diachronic"]["format_control"]["canon_solo_short_story"][e]["a2"]["mtld_mean"] for e in eras_key]
     nf = stats["B1_diachronic"]["confounder_control_no_formulaic"]
     norm_vals = [nf[e]["cat"]["system_outcome"].get("norm_restored", {}).get("pct", 0.0) for e in eras_key]
     ord_vals = [nf[e]["cat"]["system_outcome"].get("order_superseded", {}).get("pct", 0.0) for e in eras_key]
+    f_ord = stress["test5_fisher_era_shift"]["canon_core_no_formulaic"]["order_superseded_vs_other"]
 
     panel_a = _render_line_panel(
         "Словарная аскеза короткой прозы",
@@ -356,7 +403,7 @@ def build_part2_diachrony_svg(stats: dict) -> str:
     )
     panel_b = _render_line_panel(
         "Сдвиг системного исхода (%)",
-        "Без потоковых циклов (canon_core, N=119)",
+        "Ядро без потоковых циклов (N=119; Фишер p=0,008)",
         epochs, [0, 20, 40, 60, 80], 82.0,
         [
             ("norm_restored", norm_vals, "var(--series-science)", [-10, -10, -10, 16], False),
@@ -368,16 +415,39 @@ def build_part2_diachrony_svg(stats: dict) -> str:
 <figure class="chart-card" aria-label="Противофаза формы и мысли в эволюции Азимова 1939–1995">
   <figcaption>
     <div class="chart-title">Противофаза формы и мысли (1939–1995)</div>
-    <div class="chart-subtitle">Словарь рассказов неуклонно упрощается, а в ядре без потоковых циклов смена порядка впервые обходит возврат к норме</div>
+    <div class="chart-subtitle">Словарь рассказов неуклонно упрощается, а доля смены порядка в 1980–95 вырастает втрое относительно 1939–79 ({_fmt_ru(f_ord["early_pct"])}% → {_fmt_ru(f_ord["late_pct"])}%, точный тест Фишера p = 0,008)</div>
   </figcaption>
   <div class="chart-grid">{panel_a}{panel_b}</div>
   <div class="chart-legend">
     <span class="legend-item"><span class="legend-swatch" style="background: var(--series-earth);"></span>MTLD рассказов ({_fmt_ru(mtld_vals[0])} → {_fmt_ru(mtld_vals[-1])})</span>
     <span class="legend-item"><span class="legend-swatch" style="background: var(--series-science);"></span><code>norm_restored</code> ({_fmt_ru(norm_vals[0])}% → {_fmt_ru(norm_vals[-1])}%)</span>
-    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-ethics);"></span><code>order_superseded</code> ({_fmt_ru(ord_vals[0])}% → {_fmt_ru(ord_vals[-1])}%)</span>
+    <span class="legend-item"><span class="legend-swatch" style="background: var(--series-ethics);"></span><code>order_superseded</code> ({_fmt_ru(f_ord["early_pct"])}% в 1939–79 → {_fmt_ru(f_ord["late_pct"])}% в 1980–95; OR = {_fmt_ru(f_ord["odds_ratio"], 2)}, p = 0,008)</span>
   </div>
 </figure>
 """
+
+
+def convert_inline_math(text: str) -> str:
+    """Convert inline LaTeX math ($...$) into clean semantic HTML without CDN dependencies."""
+    def repl(m: re.Match) -> str:
+        s = m.group(1).strip()
+        s = s.replace("{,}", ",")
+        s = re.sub(r"\\text\{([^}]*)\}", r"\1", s)
+        s = re.sub(r"\\Delta\s+", "Δ", s)
+        s = s.replace(r"\Delta", "Δ")
+        s = s.replace(r"\mid", " | ")
+        s = s.replace(r"\perp", " ⊥ ")
+        s = s.replace(r"\kappa", "κ")
+        s = s.replace(r"\ge", "≥").replace(r"\le", "≤")
+        s = s.replace("-", "−")
+        s = re.sub(r"_\{([^}]*)\}", r"<sub>\1</sub>", s)
+        s = re.sub(r"_([A-Za-z0-9]+)", r"<sub>\1</sub>", s)
+        # Clean stray whitespace around pipe
+        s = re.sub(r"\s+\|\s+", " | ", s)
+        return f'<span class="math">{s}</span>'
+
+    # Only match math expressions (avoid currency amounts like "$3 641 ... $50 000")
+    return re.sub(r"\$(?!\s)([^$\n]*?[\\A-Za-z=][^$\n]*?)(?<!\s)\$", repl, text)
 
 
 def render_page(
@@ -411,6 +481,7 @@ def render_page(
         body_md = body_md.replace(old, new)
 
     body_md = re.sub(r"\[\[([^\]]+)\]\]", lambda m: format_wikilink(m.group(1)), body_md)
+    body_md = convert_inline_math(body_md)
 
     md = MarkdownIt("commonmark", {"html": True, "typographer": False}).enable(["table", "strikethrough"])
     rendered = md.render(body_md)
@@ -577,6 +648,7 @@ def render_page(
 
 def main() -> None:
     stats = json.loads(PHASE_B_STATS_PATH.read_text(encoding="utf-8"))
+    stress = json.loads(MARKOV_STRESS_PATH.read_text(encoding="utf-8"))
 
     # Part 1 (index.html — exact URL preserved!)
     part1_svg = build_part1_svg()
@@ -611,7 +683,7 @@ def main() -> None:
         next_card_html="""<a class="next-part-card" href="structural-grammar.html">
         <span class="next-part-kicker">Читать Часть 2 →</span>
         <span class="next-part-title">Грамматика мышления Айзека Азимова: структурный анализ 157 произведений (1939–2001)</span>
-        <span class="next-part-sub">От частотности слов к форме текста, цепям Маркова, противофазе стиля и мысли и «эффекту фанфика» у продолжателей.</span>
+        <span class="next-part-sub">От частотности слов к форме текста, матрице условных переходов, противофазе стиля и мысли и «эффекту фанфика» у продолжателей.</span>
       </a>""",
         pre_md_replacements=[
             ("В исходном каталоге [[Corpus_NLP_Overview]]", "В исходном корпусном каталоге"),
@@ -622,11 +694,12 @@ def main() -> None:
     )
 
     # Part 2 (structural-grammar.html)
-    markov_svg = build_part2_markov_svg(stats)
-    diachrony_svg = build_part2_diachrony_svg(stats)
+    transitions_svg = build_part2_transitions_svg(stress)
+    diachrony_svg = build_part2_diachrony_svg(stats, stress)
 
     def hook_part2(rendered: str) -> str:
-        rendered = rendered.replace("<!-- chart-markov-placeholder -->", markov_svg)
+        rendered = rendered.replace("<!-- chart-transitions-placeholder -->", transitions_svg)
+        rendered = rendered.replace("<!-- chart-markov-placeholder -->", transitions_svg)
         rendered = rendered.replace("<!-- chart-diachrony-placeholder -->", diachrony_svg)
         return rendered
 
@@ -638,17 +711,17 @@ def main() -> None:
         kicker="Часть 2 · Структурная нарратология и Distant Reading",
         meta_spans=[
             "Корпус v1.1: 157 уникальных произведений (0 дублей TF-IDF > 0,85)",
-            "Метод: форма A2 + закрытый кодебук v1.0-frozen (Single-Pass Full Context)",
+            "Метод: форма A2 + закрытый кодебук v1.0-frozen + пермутационный стресс-тест",
             "~25 мин чтения",
         ],
         hero_stats=[
             ("157", "уникальных произведений"),
             ("5,09 млн", "слов полного контекста"),
-            ("0,79 / 1,30", "H(Out|Res) соло / эпигоны"),
+            ("−8,1 / +33,4", "ΔU входа P→R (N=19), п.п."),
             ("0 / 48", "краевых искажений внимания"),
         ],
-        description="Структурный анализ 157 произведений корпуса Айзека Азимова (1939–2001): цепи Маркова, противофаза формы и мысли, парадокс невидимой прозы и сравнение с 26 межавторскими романами.",
-        og_description="От словаря к архитектуре сюжета: детерминированные метрики формы, закрытый кодебук v1.0-frozen и асимметрия Маркова.",
+        description="Структурный анализ 157 произведений корпуса Айзека Азимова (1939–2001): двухшаговая матрица переходов с пермутационным стресс-тестом, противофаза формы и мысли, парадокс невидимой прозы и сравнение с 26 межавторскими романами.",
+        og_description="От словаря к архитектуре сюжета: метрики формы, закрытый кодебук v1.0-frozen, пермутационный стресс-тест переходов и точный тест Фишера.",
         og_image="og-structural.png",
         next_card_html="""<a class="next-part-card" href="index.html">
         <span class="next-part-kicker">← Вернуться к Части 1</span>

@@ -8,7 +8,7 @@
   <text x="108" y="218" font-family="Georgia, serif" font-size="52" font-weight="700" fill="#1c1d21">Грамматика мышления</text>
   <text x="108" y="284" font-family="Georgia, serif" font-size="48" font-weight="700" fill="#1c1d21">Айзека Азимова (1939–2001)</text>
 
-  <text x="108" y="346" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#4e5159">Цепи Маркова, противофаза формы и мысли и «эффект фанфика»</text>
+  <text x="108" y="346" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#4e5159">Матрица переходов, стресс-тест, противофаза формы и мысли и «эффект фанфика»</text>
 
   <line x1="108" y1="396" x2="1092" y2="396" stroke="#ddd7cb" stroke-width="2"/>
 
@@ -18,8 +18,8 @@
     <text x="20" y="70" font-size="15.5" fill="#767982">уникальных текстов</text>
 
     <rect x="252" y="0" width="228" height="92" rx="10" fill="#f2eee6" stroke="#ddd7cb"/>
-    <text x="272" y="42" font-size="32" font-weight="700" fill="#2d6a6a">0,79 / 1,30</text>
-    <text x="272" y="70" font-size="15.5" fill="#767982">H(Out|Res) соло / эпигоны</text>
+    <text x="272" y="42" font-size="30" font-weight="700" fill="#2d6a6a">−8,1 / +33,4</text>
+    <text x="272" y="70" font-size="15.0" fill="#767982">ΔU входа P→R (N=19), п.п.</text>
 
     <rect x="504" y="0" width="228" height="92" rx="10" fill="#f2eee6" stroke="#ddd7cb"/>
     <text x="524" y="42" font-size="32" font-weight="700" fill="#1c1d21">0,81–1,00</text>
