@@ -74,7 +74,9 @@ def format_wikilink(target: str) -> str:
         alias = alias.strip()
     if alias is not None:
         if raw.startswith("Оппозиция — "):
-            return f'<code>{html.escape(alias)}</code>'
+            if "_" in alias:
+                return f'<code>{html.escape(alias)}</code>'
+            return f'<span class="idea">«{html.escape(alias)}»</span>'
         if raw.startswith("Цикл — ") or raw in CHARACTERS:
             return html.escape(alias)
         if raw in ZETTELS:
