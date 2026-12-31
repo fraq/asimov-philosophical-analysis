@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#faf8f4"/>
+  <rect x="0" y="0" width="1200" height="10" fill="#2d6a6a"/>
+  <rect x="56" y="56" width="1088" height="518" rx="16" fill="#ffffff" stroke="#ddd7cb" stroke-width="2"/>
+
+  <text x="108" y="138" font-family="Helvetica, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="3" fill="#2d6a6a">ЧАСТЬ 2 · СТРУКТУРНАЯ НАРРАТОЛОГИЯ И DISTANT READING</text>
+
+  <text x="108" y="218" font-family="Georgia, serif" font-size="52" font-weight="700" fill="#1c1d21">Грамматика мышления</text>
+  <text x="108" y="284" font-family="Georgia, serif" font-size="48" font-weight="700" fill="#1c1d21">Айзека Азимова (1939–2001)</text>
+
+  <text x="108" y="346" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#4e5159">Цепи Маркова, противофаза формы и мысли и «эффект фанфика»</text>
+
+  <line x1="108" y1="396" x2="1092" y2="396" stroke="#ddd7cb" stroke-width="2"/>
+
+  <g transform="translate(108, 434)" font-family="Helvetica, Arial, sans-serif">
+    <rect x="0" y="0" width="228" height="92" rx="10" fill="#f2eee6" stroke="#ddd7cb"/>
+    <text x="20" y="42" font-size="34" font-weight="700" fill="#1c1d21">157</text>
+    <text x="20" y="70" font-size="15.5" fill="#767982">уникальных текстов</text>
+
+    <rect x="252" y="0" width="228" height="92" rx="10" fill="#f2eee6" stroke="#ddd7cb"/>
+    <text x="272" y="42" font-size="32" font-weight="700" fill="#2d6a6a">0,79 / 1,30</text>
+    <text x="272" y="70" font-size="15.5" fill="#767982">H(Out|Res) соло / эпигоны</text>
+
+    <rect x="504" y="0" width="228" height="92" rx="10" fill="#f2eee6" stroke="#ddd7cb"/>
+    <text x="524" y="42" font-size="32" font-weight="700" fill="#1c1d21">0,81–1,00</text>
+    <text x="524" y="70" font-size="15.5" fill="#767982">κ Коэна (flash vs pro)</text>
+
+    <rect x="756" y="0" width="228" height="92" rx="10" fill="#f2eee6" stroke="#ddd7cb"/>
+    <text x="776" y="42" font-size="34" font-weight="700" fill="#8b3a2b">0 / 48</text>
+    <text x="776" y="70" font-size="15.5" fill="#767982">искажений внимания</text>
+  </g>
+</svg>

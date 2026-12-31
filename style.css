@@ -119,6 +119,94 @@ body {
   text-overflow: ellipsis;
 }
 
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.series-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.18rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.series-switch a {
+  text-decoration: none;
+  color: var(--ink-soft);
+  padding: 0.2rem 0.62rem;
+  border-radius: 999px;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.series-switch a:hover {
+  color: var(--ink);
+}
+
+.series-switch a.current {
+  background: var(--surface-elev);
+  color: var(--accent);
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(28, 29, 33, 0.08);
+}
+
+/* Cross-part navigation card at bottom of article */
+.next-part-card {
+  display: block;
+  margin: 2.8rem 0 0.5rem;
+  padding: 1.25rem 1.45rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.next-part-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow);
+}
+
+.next-part-kicker {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+
+.next-part-title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.32;
+}
+
+.next-part-sub {
+  display: block;
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  margin-top: 0.35rem;
+  line-height: 1.45;
+}
+
 .topbar-actions {
   display: flex;
   align-items: center;
@@ -561,6 +649,10 @@ body {
   .hero-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .series-switch .switch-sub {
+    display: none;
+  }
 }
 
 @media (max-width: 560px) {
@@ -579,5 +671,9 @@ body {
 
   .table-wrap {
     margin: 1.4rem 0;
+  }
+
+  .topbar-brand {
+    display: none;
   }
 }
