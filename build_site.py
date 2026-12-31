@@ -10,6 +10,7 @@ import html
 import json
 import re
 from pathlib import Path
+from bs4 import BeautifulSoup, Comment, NavigableString
 from markdown_it import MarkdownIt
 
 SITE_DIR = Path(__file__).resolve().parent
@@ -17,22 +18,29 @@ BASE_URL = "https://fraq.github.io/asimov-philosophical-analysis"
 VAULT_DASH = Path("/Users/mac/asimov/Asimov Vault/00_Dashboard")
 PHASE_B_STATS_PATH = Path("/Users/mac/asimov/tools/book_analyzer/data/phase_b_stats.json")
 MARKOV_STRESS_PATH = Path("/Users/mac/asimov/tools/book_analyzer/data/markov_stress_test.json")
+GLOSSARY_PATH = SITE_DIR / "glossary.json"
 
 PART1_MD = VAULT_DASH / "Asimov_Philosophical_Analysis.md"
 PART2_MD = VAULT_DASH / "Asimov_Structural_Grammar_Essay.md"
 PART1_HTML = SITE_DIR / "index.html"
 PART2_HTML = SITE_DIR / "structural-grammar.html"
 
+SKIP_GLOSSARY_TAGS = {
+    "a", "code", "pre", "svg", "h1", "h2", "h3", "h4", "h5", "h6",
+    "script", "style", "nav", "figcaption", "button",
+}
+SKIP_GLOSSARY_CLASSES = {"toc", "glossary-term", "next-part-card"}
+
 # Clean display mapping for special wikilinks
 SPECIAL_LINKS = {
     "Home": "главная",
     "Chronological_Reading_Order": "хронологический план",
     "Universe_Map": "карта вселенной",
-    "Corpus_NLP_Overview": "корпусного NLP-каталога",
-    "Structural_Analysis_Overview": "сводной структурной карты",
+    "Corpus_NLP_Overview": "корпусный NLP-каталог",
+    "Structural_Analysis_Overview": "сводная структурная карта",
     "Zettelkasten_Guide": "Zettelkasten",
-    "Asimov_Philosophical_Analysis": '<a href="index.html">Части 1 («Эволюция идей»)</a>',
-    "Asimov_Structural_Grammar_Essay": '<a href="structural-grammar.html">Части 2 («Грамматика мышления»)</a>',
+    "Asimov_Philosophical_Analysis": '<a href="index.html">Часть 1: «Эволюция идей»</a>',
+    "Asimov_Structural_Grammar_Essay": '<a href="structural-grammar.html">Часть 2: «Грамматика мышления»</a>',
     "1953 - Foundation Trilogy (Omnibus)": '<cite class="work">Foundation Trilogy</cite><span class="year"> (предисловие, 1953/1982)</span>',
     "1941 - Nightfall (Story)": '<cite class="work">Nightfall</cite><span class="year"> (1941)</span>',
     "1976 - Bicentennial Man (Story)": '<cite class="work">The Bicentennial Man</cite><span class="year"> (1976)</span>',
@@ -87,9 +95,9 @@ def format_wikilink(target: str) -> str:
         if raw == "Asimov_Structural_Grammar_Essay":
             return f'<a href="structural-grammar.html">{html.escape(alias)}</a>'
         if re.match(r"^\d{4}\s*-\s*", raw):
-            m_yr = re.match(r"^(.+?)\s*\((\d{4})\)$", alias)
+            m_yr = re.match(r"^(.+?)\s*(\([^)]*\d{4}[^)]*\))$", alias)
             if m_yr:
-                return f'<cite class="work">{html.escape(m_yr.group(1))}</cite><span class="year"> ({m_yr.group(2)})</span>'
+                return f'<cite class="work">{html.escape(m_yr.group(1))}</cite><span class="year"> {html.escape(m_yr.group(2))}</span>'
             return f'<cite class="work">{html.escape(alias)}</cite>'
         return html.escape(alias)
 
@@ -429,6 +437,9 @@ def build_part2_diachrony_svg(stats: dict, stress: dict) -> str:
 
 def convert_inline_math(text: str) -> str:
     """Convert inline LaTeX math ($...$) into clean semantic HTML without CDN dependencies."""
+    # Keep "$p$-value" as one unified text node so glossary matching sees "p-value" cleanly.
+    text = re.sub(r"\$p\$-value", "<em>p-value</em>", text)
+
     def repl(m: re.Match) -> str:
         s = m.group(1).strip()
         s = s.replace("{,}", ",")
@@ -450,6 +461,123 @@ def convert_inline_math(text: str) -> str:
     return re.sub(r"\$(?!\s)([^$\n]*?[\\A-Za-z=][^$\n]*?)(?<!\s)\$", repl, text)
 
 
+def compile_glossary(glossary_path: Path) -> tuple[list[dict], list[tuple[str, re.Pattern]]]:
+    entries = json.loads(glossary_path.read_text(encoding="utf-8"))
+    compiled: list[tuple[str, re.Pattern]] = []
+    for entry in entries:
+        tid = entry["id"]
+        for pat in entry["patterns"]:
+            full = rf"(?<![А-Яа-яЁёA-Za-z0-9_])(?:{pat})(?![А-Яа-яЁёA-Za-z0-9_])"
+            compiled.append((tid, re.compile(full, re.IGNORECASE | re.UNICODE)))
+    return entries, compiled
+
+
+def _is_skipped_node(node: NavigableString) -> bool:
+    if isinstance(node, Comment):
+        return True
+    parent = node.parent
+    while parent is not None and getattr(parent, "name", None) is not None:
+        if parent.name == "[document]" or parent.attrs.get("id") == "__article_root__":
+            break
+        if parent.name in SKIP_GLOSSARY_TAGS:
+            return True
+        classes = set(parent.get("class") or [])
+        if classes & SKIP_GLOSSARY_CLASSES:
+            return True
+        parent = parent.parent
+    return False
+
+
+def annotate_glossary(
+    rendered_html: str,
+    entries: list[dict],
+    compiled_patterns: list[tuple[str, re.Pattern]],
+) -> tuple[str, dict[str, dict], dict[str, int]]:
+    """DOM-safely wrap the first occurrence of each glossary term per <h2> section."""
+    entry_map = {e["id"]: e for e in entries}
+    soup = BeautifulSoup(f'<div id="__article_root__">{rendered_html}</div>', "html.parser")
+    root = soup.find(id="__article_root__")
+
+    used_counts: dict[str, int] = {}
+    seen_in_section: set[str] = set()
+
+    for child in list(root.children):
+        if getattr(child, "name", None) == "h2":
+            seen_in_section = set()
+            continue
+        if isinstance(child, NavigableString):
+            continue
+        # Never enter top-level skipped blocks (e.g., figure/chart cards)
+        if getattr(child, "name", None) in SKIP_GLOSSARY_TAGS:
+            continue
+
+        text_nodes = [
+            tn for tn in list(child.descendants)
+            if isinstance(tn, NavigableString) and not _is_skipped_node(tn) and tn.strip()
+        ]
+        for tn in text_nodes:
+            src = str(tn)
+            pos = 0
+            pieces = []
+            changed = False
+            while pos < len(src):
+                best = None
+                for tid, regex in compiled_patterns:
+                    if tid in seen_in_section:
+                        continue
+                    m = regex.search(src, pos)
+                    if not m:
+                        continue
+                    cand = (m.start(), -(m.end() - m.start()), m.end(), tid)
+                    if best is None or cand < best:
+                        best = cand
+                if best is None:
+                    pieces.append(NavigableString(src[pos:]))
+                    break
+                start_i, _neg_len, end_i, tid = best
+                if start_i > pos:
+                    pieces.append(NavigableString(src[pos:start_i]))
+                btn = soup.new_tag(
+                    "button",
+                    attrs={
+                        "type": "button",
+                        "class": "glossary-term",
+                        "data-term": tid,
+                        "aria-expanded": "false",
+                    },
+                )
+                btn.string = src[start_i:end_i]
+                pieces.append(btn)
+                seen_in_section.add(tid)
+                used_counts[tid] = used_counts.get(tid, 0) + 1
+                changed = True
+                pos = end_i
+
+            if changed:
+                # Re-add trailing text if loop broke early (already handled via pieces)
+                anchor = tn
+                for piece in pieces:
+                    anchor.insert_after(piece)
+                    anchor = piece
+                tn.extract()
+
+    out_html = "".join(str(c) for c in root.children)
+    # Restore camelCase SVG attribute names that Python's html.parser lowercases.
+    svg_attr_map = {
+        "viewbox=": "viewBox=",
+        "preserveaspectratio=": "preserveAspectRatio=",
+        "textlength=": "textLength=",
+    }
+    for low, camel in svg_attr_map.items():
+        out_html = out_html.replace(low, camel)
+
+    page_glossary = {
+        tid: {"title": entry_map[tid]["title"], "definition": entry_map[tid]["definition"]}
+        for tid in sorted(used_counts)
+    }
+    return out_html, page_glossary, used_counts
+
+
 def render_page(
     *,
     md_path: Path,
@@ -465,6 +593,8 @@ def render_page(
     next_card_html: str,
     pre_md_replacements: list[tuple[str, str]],
     post_html_hook,
+    glossary_entries: list[dict],
+    glossary_patterns: list[tuple[str, re.Pattern]],
 ) -> None:
     raw = md_path.read_text(encoding="utf-8")
     if raw.startswith("---\n"):
@@ -501,6 +631,8 @@ def render_page(
 
     rendered = re.sub(r"<h2>([\s\S]*?)</h2>", repl_h2, rendered)
     rendered = post_html_hook(rendered)
+    rendered, page_glossary, term_counts = annotate_glossary(rendered, glossary_entries, glossary_patterns)
+    glossary_json_str = json.dumps(page_glossary, ensure_ascii=False).replace("</", "<\\/")
 
     toc_html = "\n".join(
         f'<li><a href="#{sec_id}">{html.escape(label)}</a></li>'
@@ -639,16 +771,25 @@ def render_page(
       }}
     }})();
   </script>
+  <div id="glossary-tooltip" class="glossary-tooltip" role="tooltip" hidden>
+    <span class="glossary-tooltip-title"></span>
+    <span class="glossary-tooltip-body"></span>
+  </div>
+  <script type="application/json" id="glossary-data">{glossary_json_str}</script>
+  <script src="glossary.js" defer></script>
 </body>
 </html>
 """
     out_path.write_text(page_html, encoding="utf-8")
-    print(f"Built {out_path.name} ({len(page_html):,} bytes, {len(toc_items)} sections).")
+    total_wraps = sum(term_counts.values())
+    print(f"Built {out_path.name} ({len(page_html):,} bytes, {len(toc_items)} sections, {len(term_counts)} unique glossary terms / {total_wraps} wraps).")
+    print("  Terms:", ", ".join(f"{k}:{v}" for k, v in sorted(term_counts.items())))
 
 
 def main() -> None:
     stats = json.loads(PHASE_B_STATS_PATH.read_text(encoding="utf-8"))
     stress = json.loads(MARKOV_STRESS_PATH.read_text(encoding="utf-8"))
+    glossary_entries, glossary_patterns = compile_glossary(GLOSSARY_PATH)
 
     # Part 1 (index.html — exact URL preserved!)
     part1_svg = build_part1_svg()
@@ -691,6 +832,8 @@ def main() -> None:
             ("| Ключевые узлы в Vault |", "| Ключевые тексты и темы |"),
         ],
         post_html_hook=hook_part1,
+        glossary_entries=glossary_entries,
+        glossary_patterns=glossary_patterns,
     )
 
     # Part 2 (structural-grammar.html)
@@ -729,9 +872,11 @@ def main() -> None:
         <span class="next-part-sub">Лексические кластеры 10,1 млн слов, история создания «Основания», диалектика автономии и патернализма и прямая речь автора.</span>
       </a>""",
         pre_md_replacements=[
-            ("(часть исследования ([[Asimov_Philosophical_Analysis]]))", ""),
+            ("со сводным дашбордом [[Structural_Analysis_Overview]]", "со сводной структурной картой корпуса"),
         ],
         post_html_hook=hook_part2,
+        glossary_entries=glossary_entries,
+        glossary_patterns=glossary_patterns,
     )
 
 

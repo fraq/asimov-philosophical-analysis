@@ -10,6 +10,10 @@
   --border: #ddd7cb;
   --accent: #8b3a2b;
   --accent-soft: #f1e3df;
+  --link: #1d566e;
+  --link-visited: #5c3a6e;
+  --link-hover: #8b3a2b;
+  --term-underline: color-mix(in srgb, var(--ink-muted) 80%, transparent);
   --series-ethics: #8b3a2b;
   --series-earth: #2d6a6a;
   --series-science: #4a5a94;
@@ -30,6 +34,10 @@
     --border: #2f343c;
     --accent: #d9826c;
     --accent-soft: #2e201d;
+    --link: #7fd1c8;
+    --link-visited: #b9a6e8;
+    --link-hover: #f0a08b;
+    --term-underline: color-mix(in srgb, var(--ink-muted) 85%, transparent);
     --series-ethics: #df846e;
     --series-earth: #5cb3a8;
     --series-science: #8aa2e6;
@@ -47,6 +55,10 @@
   --border: #2f343c;
   --accent: #d9826c;
   --accent-soft: #2e201d;
+  --link: #7fd1c8;
+  --link-visited: #b9a6e8;
+  --link-hover: #f0a08b;
+  --term-underline: color-mix(in srgb, var(--ink-muted) 85%, transparent);
   --series-ethics: #df846e;
   --series-earth: #5cb3a8;
   --series-science: #8aa2e6;
@@ -441,6 +453,105 @@ body {
   border: 1px solid var(--border);
   border-radius: 4px;
   padding: 0.08em 0.35em;
+}
+
+/* Inline hyperlinks inside article body (WCAG AA+/AAA contrast) */
+.article a:not(.next-part-card) {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: color-mix(in srgb, var(--link) 62%, transparent);
+  text-underline-offset: 3px;
+  border-radius: 2px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease, background 0.15s ease;
+}
+
+.article a:not(.next-part-card):visited {
+  color: var(--link-visited);
+  text-decoration-color: color-mix(in srgb, var(--link-visited) 58%, transparent);
+}
+
+.article a:not(.next-part-card):hover,
+.article a:not(.next-part-card):focus-visible {
+  color: var(--link-hover);
+  text-decoration-color: var(--link-hover);
+}
+
+.article a:not(.next-part-card):focus-visible {
+  outline: 2px solid var(--link-hover);
+  outline-offset: 2px;
+}
+
+/* Glossary term buttons (distinct from hyperlinks) */
+.article .glossary-term {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0 0.04em;
+  margin: 0;
+  display: inline;
+  text-align: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--term-underline);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  border-radius: 3px;
+  transition: background 0.14s ease, text-decoration-color 0.14s ease;
+}
+
+.article .glossary-term:hover,
+.article .glossary-term:focus-visible,
+.article .glossary-term[aria-expanded="true"] {
+  background: var(--accent-soft);
+  text-decoration-color: var(--accent);
+}
+
+.article .glossary-term:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* Single floating glossary popover */
+.glossary-tooltip {
+  position: fixed;
+  z-index: 200;
+  max-width: min(340px, calc(100vw - 24px));
+  padding: 0.72rem 0.9rem;
+  background: var(--surface-elev);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.22);
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  line-height: 1.48;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.glossary-tooltip.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.glossary-tooltip-title {
+  display: block;
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.24rem;
+  line-height: 1.3;
+}
+
+.glossary-tooltip-body {
+  display: block;
+  color: var(--ink);
 }
 
 /* Blockquotes */
